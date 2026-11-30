@@ -1,6 +1,6 @@
 # PLAN: excel-assessment-grading rebuild
 
-Handover checklist. Anyone picking this up, human or AI, should be able to continue from here. Last updated 30 November 2026 (pre-skill audit, branch `audit-fixes`).
+Handover checklist. Anyone picking this up, human or AI, should be able to continue from here. Last updated 30 November 2026, after the pre-skill audit was merged (PR #2). **Stage 2 is ready to start.**
 
 ## 1. What this project is
 
@@ -78,10 +78,10 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 - [x] Select, download, anonymise and verify the test set: **19 submissions** (9 Yes / 10 No, 6 held back), covering every file route
 - [x] Code the reviewers, replace pronouns, use month-only dates; full rescan of `tests/` clean
 - [x] Copy the original skill to `resources/old-skill/`
-- [x] Toby: push `test-set` and merge it into `main` (PR #1, 30 Nov). The `test-set` branch can now be deleted (locally and on GitHub)
+- [x] Toby: push `test-set` and merge it into `main` (PR #1, 30 Nov); branch deleted
 - [ ] *Later, after consulting Jeremy and Joni:* add the 2 flagged AI-use cases (one spotted, one suspected; K11, Q17) and Jeremy's 3 hand-graded assessments (K10, Q15). Prefer the candidates' original attachments (C13)
 
-### Pre-skill audit ✅ (30 Nov, branch `audit-fixes`, awaiting Toby's review)
+### Pre-skill audit ✅ (30 Nov, merged in PR #2)
 
 - [x] Audit the whole repo for inconsistencies and omissions
 - [x] Correct the file-route finding: decide check by check from what the file contains (C11); record file provenance (C13), the older template (C14, new `template_variant` column in `verdicts.csv`) and the Sprint-only wording in the old key (C15)
@@ -89,9 +89,12 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 - [x] Draft the output spec (`notes/output-spec.md`); write `tests/scripts/evaluate.py`; git-ignore `tests/outputs/`; add `tests/results/`
 - [x] Record how results will be judged given noisy reviewer scores (`test-set-plan.md` §2b, Q25)
 - [x] Fix stale and contradictory statements; rename the template defects TD-1…TD-9; put the codes in order
-- [ ] Toby: review the diff, commit, push and merge `audit-fixes`
+- [x] Toby: review, commit, push and merge `audit-fixes` (PR #2, 30 Nov); branch deleted
+- [x] Recheck after merge: `main` matches GitHub, no candidate data tracked, scripts compile, local-only inputs present
 
-### Stage 2: Rebuild brief (next)
+### Stage 2: Rebuild brief (**ready to start**)
+
+Nothing blocks it: all materials needed for the brief are in the repo, and the open questions feed Stage 3, not the brief. Start from a fresh branch off `main`.
 
 - [ ] Create a branch (e.g. `brief`)
 - [ ] Write `notes/brief.md`, one document:
