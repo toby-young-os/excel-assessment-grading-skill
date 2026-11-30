@@ -10,7 +10,10 @@ tests/inputs/submissions/*
 private/
 
 # ID-to-name mapping and anything that re-identifies a candidate
-*mapping*
+# (narrowed 30 Nov: a bare *mapping* would also hide legitimate skill files such as chart_mapping.py)
+manifest.tsv
+*-mapping.tsv
+*_mapping.tsv
 *.mapping.*
 *-pii*
 *_pii*
@@ -27,6 +30,11 @@ originals/
 
 # Anonymiser per-file reports sit next to the submissions
 tests/inputs/submissions/*.report.json
+
+# Skill outputs per submission may quote candidates' (anonymised) written answers: local only.
+# Evaluation summaries (IDs and numbers only) go to tests/results/ and ARE committed.
+tests/outputs/*
+!tests/outputs/.gitkeep
 
 # ------------------------------------------------------------------
 # Confidential Opensignal material ("DO NOT DISTRIBUTE")

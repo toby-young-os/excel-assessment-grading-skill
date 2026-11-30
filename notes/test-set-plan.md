@@ -6,7 +6,7 @@ How the test set is chosen, anonymised and checked. Written 26 November 2026. Co
 
 ## 1. Source data: the scoring form responses (K7)
 
-Read with counts only: no names, emails or comments were displayed. The export used for counting was kept only in a temporary sandbox folder, never in the project.
+Read with counts only: no names, emails or comments were displayed. The export used for counting is now kept at `private/form-responses-2026-11-26.xlsx`: inside the project folder but git-ignored, never committed.
 
 - **240 responses**, 13 Nov 2025 to 19 Nov 2026, from **20 reviewers**.
 - **Recommendation:** 137 Yes (57%), 103 No. This doesn't fit Joni's "30% or less pass the assessment" (17 Nov); see Q23.
@@ -49,6 +49,8 @@ Q1 (filtering) has the most 1s. Q4 to Q6 have the most partial scores.
 
 ## 2. Sampling plan (about 20 submissions)
 
+*This was the original plan. What was actually built is in §2a: 19 submissions, no AI-use or hand-graded cases yet, and no "low score but Yes" group.*
+
 The data is unbalanced, so sampling in proportion would give mostly near-perfect submissions and miss the cases that test judgement. Sample deliberately by group:
 
 | Group | Count | Why |
@@ -59,7 +61,7 @@ The data is unbalanced, so sampling in proportion would give mostly near-perfect
 | Near-perfect (17–18, Yes) | 3 | Check it doesn't invent errors |
 | High score but No | 2 | Probably AI suspicion or sloppiness; tests the parts beyond correct answers |
 | Low score but Yes | 1 | A reviewer overrode the scores; useful edge case |
-| Confirmed AI-use cases | 2 | The Aug 2026 and Dec 2025 threads (K11, Q17) |
+| Flagged AI-use cases | 2 | The Aug 2026 thread (AI use spotted by a reviewer) and the Dec 2025 thread (suspected) (K11, Q17) |
 | Jeremy's 3 hand-graded assessments | (overlap) | Slot them into whichever groups they fit (K10, Q15) |
 
 **Rules for picking within each group:**
@@ -75,7 +77,7 @@ The data is unbalanced, so sampling in proportion would give mostly near-perfect
 
 ## 2a. Test set as built (26 Nov 2026)
 
-Toby decided on **exactly 20** submissions. The confirmed AI-use cases and Jeremy's three hand-graded assessments will be added later, after consulting Jeremy and Joni. "High score but No" was raised to 3 as the best stand-in for AI-suspected cases until then.
+Toby decided on **exactly 20** submissions. The two flagged AI-use cases (one spotted, one suspected) and Jeremy's three hand-graded assessments will be added later, after consulting Jeremy and Joni. "High score but No" was raised to 3 as the best stand-in for AI-suspected cases until then.
 
 **Amended to 19 (Toby, 26 Nov):** the one "low score but Yes" submission was removed as an outlier, and the group was dropped. The reviewer's note shows the scores were entered wrongly: the reviewer meant 3s, not 1s. The other two "low score but Yes" reviews in the form are likely data-entry errors too, so the pattern isn't treated as a genuine judgement. The exclusion is recorded in `private/excluded.tsv`. `select_test_set.py` is unchanged, so the original selection still reproduces.
 
@@ -92,7 +94,7 @@ Toby decided on **exactly 20** submissions. The confirmed AI-use cases and Jerem
 **Files:**
 
 - **Verdicts (committed):** `tests/inputs/verdicts.csv`, one row per submission:
-  - ID, group, whether it's held back, review month, reviewer
+  - ID, group, whether it's held back, review month, reviewer, template variant (C14)
   - source and detected route, with pivot and chart counts
   - the six scores, the total and the recommendation
   - the reviewer comments, anonymised
@@ -111,12 +113,12 @@ Toby decided on **exactly 20** submissions. The confirmed AI-use cases and Jerem
 - **Titles** such as Mr/Ms followed by a name become `[CANDIDATE]`.
 - **A scan for other identifying details** (universities, employers, emails, phone numbers, URLs) found none.
 
-**Scripts:** `tests/scripts/select_test_set.py` picks the 20, and `build_test_set.py` anonymises them and writes the verdicts. Selection is reproducible (seed 26):
+**Scripts:** `tests/scripts/select_test_set.py` made the first 20 picks, and `build_test_set.py` anonymises the final set and writes the verdicts. **`private/manifest.tsv` is what defines the test set.** The script reproduces only the first picks (seed 26), not the four manual replacements or the sub-104 exclusion. The selection rules were:
 
 - half-point totals fall into the band below;
 - the scarcest groups are filled first;
 - at most 2 per reviewer;
-- reviews on or after 24 Aug 2026 are preferred (16 of the original 20 picks).
+- reviews on or after 24 Aug 2026 are preferred (16 of the first 20 picks; **14 of the final 19**).
 
 **How each file arrived (detected from markers in the file):**
 
@@ -153,6 +155,25 @@ All three routes from §4 are covered.
 - OCR found no names or emails in any image;
 - `verdicts.csv` contains 0 candidate-name hits, 0 reviewer names and 0 gendered pronouns.
 
+## 2b. How results will be judged (added 30 Nov)
+
+**Reviewer scores are noisy ground truth:**
+
+- one test case was dropped because its scores were entered wrongly (sub-104);
+- about 20 reviewers, trained by pairing, aren't calibrated against each other;
+- the form's "2" isn't defined (Q12).
+
+So the skill isn't expected to match every score exactly.
+
+- **The tool:** `tests/scripts/evaluate.py` compares the skill's structured results (`tests/outputs/<id>.json`, format in `notes/output-spec.md`) with `verdicts.csv`.
+- **What it reports:**
+  - Yes/No agreement, overall and per group;
+  - per-question agreement at three tolerances (exact, within 0.5, within 1), plus the mean difference;
+  - a list for human review: every score more than 1 point off, and every recommendation mismatch.
+- **Working vs held back:** run on the 13 working submissions while iterating (`--set working`). Use the 6 held-back ones (`--set held-back`) only for the final check.
+- **What gets committed:** skill outputs stay local (git-ignored, because they may quote candidates' written answers). Summaries saved with `--save` go to `tests/results/`, which is committed; they contain IDs and numbers only.
+- **A possible check pass (Q25):** you or Joni re-check the reviewer scores on the 19 before the final run, so the skill is measured against confirmed scores.
+
 ---
 
 ## 3. Anonymisation procedure
@@ -184,7 +205,7 @@ All three routes from §4 are covered.
 - **Text from the blank template is never altered**, and the template author's name is excluded from the name list.
 - **Images are OCR-checked** for names and emails. Any hit is flagged for manual redaction.
 - **Sheet names containing a name are flagged, not renamed**, because renaming would break formulas.
-- **The ID-to-name mapping is kept outside the project folder.**
+- **The ID-to-name mapping is never committed.** It lives in `private/manifest.tsv`, which is git-ignored (move `private/` outside the project folder if preferred).
 
 **Checks run on every output:**
 
@@ -215,24 +236,32 @@ The samples were chosen to test the procedure; they are not the test set.
 
 ---
 
-## 4. Important: how a file arrives changes what can be graded
+## 4. Important: what a file contains decides what can be graded
 
-The same exercise looks very different inside the file depending on how it reached us:
+**Corrected 30 Nov.** The first version of this section was based on the 6-file trial, and it overstated things. It implied each route has a fixed profile: "Google exports have no pivots" and "Drive-stored Excel has no pivot data and saves charts as pictures". The 19 test files show that isn't true.
 
-| Route | Pivot tables | Pivot data | Charts | Author metadata |
-|---|---|---|---|---|
-| Native Excel (subs 001–004) | Present | Present | Readable chart objects | Present |
-| Google Sheets export (sub-005) | **None** | None | Readable chart objects | Stripped |
-| Excel file stored in Drive (sub-006) | Present | **Missing** | **Saved as pictures** (`Chart1.png`, etc.) | Partial |
+| Detected route | Files | With pivot tables | With pivot data (records) | With chart objects | With chart pictures |
+|---|---|---|---|---|---|
+| Native Excel | 11 | 7 | **3** | 11 | 0 |
+| Excel via Google | 4 | 4 | 0 | 4 | 4 (alongside chart objects) |
+| Google Sheets export | 4 | **2** | 0 | 4 | 1 |
+| **All** | **19** | 13 | **3** | 19 | 5 |
+
+**Findings:**
+
+- **Google Sheets exports can contain pivot tables**, as definitions without the data behind them (2 of 4).
+- **Native Excel files often have no pivot data either.** 4 of the 7 native files with pivots have no stored records, probably because of Excel's "save source data with file" setting. Missing pivot data isn't a sign of Google.
+- **Only 3 of 19 files have pivot data at all**, so the old skill's hidden-row pivot check could run on very few submissions.
+- **Every file has readable chart objects.** Five also contain chart pictures, so chart checks can usually run, but some charts may only exist as pictures.
+- **6 files have no pivot tables at all.** From the file alone, "the candidate didn't use pivots" can't be told apart from "the pivots were lost on export".
 
 **What this means for the skill:**
 
-- For a Drive-stored file, the skill can't read chart series, so the Q2 and Q6 chart checks can't run. Its hidden-row pivot check also has no pivot data to work with.
-- For a Google Sheets export, there are no pivots to inspect. "No pivot tables" may be how the file was exported, not proof that the candidate hardcoded values. Reviewers treat hardcoding as a red flag, so a wrong inference here would be unfair to the candidate.
-- This is the same Excel-vs-Google-Sheets problem reviewers have reported (D3, OQ6).
+- **Decide check by check from what the file contains**, not from a single route label: pivot definitions, pivot records, chart objects, chart pictures, author metadata and Google markers.
+- **Report every check it couldn't run, and why**, in the "not verified" section.
+- **Never treat missing pivots or missing pivot data as hardcoding** unless the cells themselves show hardcoded values with no formulas.
+- This is the same Excel-vs-Google-Sheets problem reviewers have reported (D3, OQ6, Q9).
 
-**Requirements:**
+**Where the files came from (C13):** 12 of the 19 were downloaded from Lisette's Drive copies, 3 from Slack attachments and 4 as Google Sheets exports. A Drive copy may have been rewritten if it was opened in Google Sheets, which would explain the chart pictures. So the test files may differ from what the candidate emailed. Treat route effects as properties of the copy reviewers actually see, and prefer original attachments when adding test files (Q9).
 
-- The rebuilt skill must detect the route from markers in the file.
-- It must say which checks it couldn't run, and it must not penalise anything missing because of the export.
-- The test set must include each route on purpose.
+**Template version (C14):** 5 of the 19 (sub-101, 102, 112, 116, 120) were built on an older template. Compared with the current template, their instructions differ only in the missing **"Do not use AI" rule**, plus the old "Comlinkdata" brand name in some files. The Sprint comma, Q4 and 4b wording already match. The skill must not count AI use as an instruction breach for those candidates. `verdicts.csv` records this in the `template_variant` column, detected from the file. Drive keeps only the current revision of the template, so older versions can't be recovered.

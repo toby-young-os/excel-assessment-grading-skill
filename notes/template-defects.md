@@ -1,6 +1,6 @@
 # Excel exercise template: defects to report
 
-For Joni, who owns the template. Found while comparing the current candidate template with the 2021 answer key on 26 November 2026. Not yet reported; Toby to send.
+For Joni, who owns the template. Defects are numbered TD-1 to TD-9 (renamed from D-1…D-9 on 30 Nov, so they don't clash with decisions D1…D6). Found while comparing the current candidate template with the 2021 answer key on 26 November 2026. Not yet reported; Toby to send.
 
 **Files compared**
 
@@ -13,7 +13,7 @@ The raw data in both files is identical, and every expected answer recomputes co
 
 ## High priority
 
-### D-1. The formulas on the Resources tab are missing
+### TD-1. The formulas on the Resources tab are missing
 
 The 2021 key shows both definitions as equations. In the current template the equations have been removed, so candidates see unfinished sentences:
 
@@ -28,31 +28,31 @@ The 2021 key shows both definitions as equations. In the current template the eq
 
 ## Medium priority
 
-### D-2. The instructions name a tab that no longer exists
+### TD-2. The instructions name a tab that no longer exists
 
 The Instructions tab says to put answers in the "'Part A - Answers' tab", and again in the "'Part - A Answers' tab". The tab is now called **Answers (New)**. Candidates who follow the text literally may look for the wrong tab.
 
 **Suggested fix:** change both references to "Answers (New)", or rename the tab to match.
 
-### D-3. Wrong question count
+### TD-3. Wrong question count
 
 The Exercise text says "please answer the following 5 questions", but there are 6.
 
 **Suggested fix:** change it to "6 questions".
 
-### D-4. Q2 points to two different workbooks
+### TD-4. Q2 points to two different workbooks
 
 The Instructions tab says "Please show work in 'Workbook 2'". The Answers tab says "Please show work on 'Workbook 1'". The 2021 key has the same inconsistency.
 
 **Suggested fix:** use "Workbook 2" in both places.
 
-### D-5. Q4 workbook instruction is inconsistent
+### TD-5. Q4 workbook instruction is inconsistent
 
 The 2021 wording of Q4 ended "Please show your work in 'Workbook 4'". The current Instructions tab dropped that sentence, but the Answers tab still says "show work on 'Workbook 4'". Reviewers mark down missing work, so candidates should be told consistently where it goes.
 
 **Suggested fix:** restore "Please show your work in 'Workbook 4'" to Q4 on the Instructions tab.
 
-### D-6. Q6 wording is unclear on how many comparisons are expected
+### TD-6. Q6 wording is unclear on how many comparisons are expected
 
 The text reads "graphically show some comparisons". Reviewers expect two or more and dock a point for one chart, but agree the wording is unclear ([Aug 2026](https://comlinkdata.slack.com/archives/C066X0ACWAU/p1787163750599169)).
 
@@ -60,19 +60,19 @@ The text reads "graphically show some comparisons". Reviewers expect two or more
 
 ## Low priority
 
-### D-7. Welcome tab mentions "three exercises"
+### TD-7. Welcome tab mentions "three exercises"
 
 The Welcome tab says "Please use this data to complete the following three exercises". The workbook now contains one exercise (Part A, Q1–Q6).
 
 **Suggested fix:** change it to "the following exercise".
 
-### D-8. Leftover "Part A" labels
+### TD-8. Leftover "Part A" labels
 
 The Resources tab heading reads "PART A" and the Answers tab heading reads "PART A)", but there is no Part B.
 
 **Suggested fix:** remove the labels, or keep them consistently if a Part B is planned.
 
-### D-9. Typo on the Answers tab
+### TD-9. Typo on the Answers tab
 
 The Q4 heading reads "Top 5 Underperforming Sprint Markets in **Notheast**".
 
