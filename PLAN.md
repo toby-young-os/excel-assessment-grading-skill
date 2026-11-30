@@ -1,6 +1,6 @@
 # PLAN: excel-assessment-grading rebuild
 
-Handover checklist. Anyone picking this up, human or AI, should be able to continue from here. Last updated 26 November 2026 (end of day 1).
+Handover checklist. Anyone picking this up, human or AI, should be able to continue from here. Last updated 30 November 2026 (pre-skill audit, branch `audit-fixes`).
 
 ## 1. What this project is
 
@@ -36,18 +36,21 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 |---|---|---|
 | `PLAN.md` | This file | Yes |
 | `README.md` | Layout, data rules, how to anonymise and rebuild the test set | Yes |
-| `excel-assessment-grading/` | **The new skill** (what ships). Still empty: `references/` and `scripts/` hold only `.gitkeep` | Yes |
+| `excel-assessment-grading/` | **The new skill** (what ships). No `SKILL.md` yet; `references/exercise-instructions.md` holds the verbatim candidate instructions; `scripts/` is empty | Yes |
 | `resources/old-skill/excel-assessment-grading/` | Unmodified copy of the original skill, for reference | Yes |
 | `resources/answer-key-2021-05-31.xlsx` | 2021 answer key ("DO NOT DISTRIBUTE"; ask Joni for a copy) | **No** |
 | `templates/exercise-template-2026-08-24.xlsx` | Current candidate template (Drive link in README) | **No** |
 | `tests/inputs/verdicts.csv` | Reviewer scores and anonymised comments for the 19 test submissions | Yes |
 | `tests/inputs/submissions/` | Anonymised `sub-101` to `sub-120` (no `sub-104`) | **No** |
-| `tests/scripts/` | `survey_xlsx.py`, `anonymise_xlsx.py`, `select_test_set.py`, `build_test_set.py` | Yes |
+| `tests/scripts/` | `survey_xlsx.py`, `anonymise_xlsx.py`, `select_test_set.py`, `build_test_set.py`, `evaluate.py` | Yes |
+| `tests/outputs/` | The skill's structured result per submission (`<id>.json`); may quote candidates' answers | **No** |
+| `tests/results/` | Evaluation summaries from `evaluate.py --save` (IDs and numbers only) | Yes |
 | `private/` | Originals, `manifest.tsv` (ID ↔ form row ↔ candidate), `excluded.tsv`, `reviewers.tsv`, `staff.txt`, form export, `selection.csv` | **No**, on Toby's machine only |
 | `notes/excel-assessment-grading-review.md` | Toby's review of the original skill (the main reference) | Yes |
 | `notes/knowledge-inventory.md` | Every item needed (K), decisions (D), conflicts (C) | Yes |
-| `notes/open-questions.md` | Questions for Joni, Lisette, Jeremy and Allyson (Q1–Q24) | Yes |
-| `notes/template-defects.md` | 9 defects in the candidate template, to report to Joni | Yes |
+| `notes/open-questions.md` | Questions for Joni, Lisette, Jeremy, Allyson and Toby (Q1–Q25) | Yes |
+| `notes/output-spec.md` | Draft of the skill's report and structured result, used for evaluation | Yes |
+| `notes/template-defects.md` | 9 defects in the candidate template (TD-1…TD-9), to report to Joni | Yes |
 | `notes/test-set-plan.md` | Form statistics, sampling plan, anonymisation procedure, test set as built, file-route finding | Yes |
 | `notes/archive/` | Slack extracts (stakeholder replies, #excelassessment channel history) | Yes |
 
@@ -75,9 +78,18 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 - [x] Select, download, anonymise and verify the test set: **19 submissions** (9 Yes / 10 No, 6 held back), covering every file route
 - [x] Code the reviewers, replace pronouns, use month-only dates; full rescan of `tests/` clean
 - [x] Copy the original skill to `resources/old-skill/`
-- [ ] **Toby: push `test-set`** from his Mac (`git push -u origin test-set`). Pushing is blocked inside Cowork. Two commits are waiting: `23f04d5` and `564b6d3`
-- [ ] Toby: review and merge `test-set` into `main`
-- [ ] *Later, after consulting Jeremy and Joni:* add the 2 confirmed AI-use cases (K11, Q17) and Jeremy's 3 hand-graded assessments (K10, Q15)
+- [x] Toby: push `test-set` and merge it into `main` (PR #1, 30 Nov). The `test-set` branch can now be deleted (locally and on GitHub)
+- [ ] *Later, after consulting Jeremy and Joni:* add the 2 flagged AI-use cases (one spotted, one suspected; K11, Q17) and Jeremy's 3 hand-graded assessments (K10, Q15). Prefer the candidates' original attachments (C13)
+
+### Pre-skill audit ✅ (30 Nov, branch `audit-fixes`, awaiting Toby's review)
+
+- [x] Audit the whole repo for inconsistencies and omissions
+- [x] Correct the file-route finding: decide check by check from what the file contains (C11); record file provenance (C13), the older template (C14, new `template_variant` column in `verdicts.csv`) and the Sprint-only wording in the old key (C15)
+- [x] Extract the verbatim instructions to `excel-assessment-grading/references/exercise-instructions.md`
+- [x] Draft the output spec (`notes/output-spec.md`); write `tests/scripts/evaluate.py`; git-ignore `tests/outputs/`; add `tests/results/`
+- [x] Record how results will be judged given noisy reviewer scores (`test-set-plan.md` §2b, Q25)
+- [x] Fix stale and contradictory statements; rename the template defects TD-1…TD-9; put the codes in order
+- [ ] Toby: review the diff, commit, push and merge `audit-fixes`
 
 ### Stage 2: Rebuild brief (next)
 
@@ -85,9 +97,11 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 - [ ] Write `notes/brief.md`, one document:
   - your review as the structure;
   - the Slack material and the reference findings;
-  - links to the conflicts (C1–C12) and decisions (D1–D6);
+  - links to the conflicts (C1–C15) and decisions (D1–D6);
   - Joni's weighting of the competencies (`notes/archive/excel-assessment-slack-responses.md` §8);
-  - the file-route requirement (C11)
+  - the file-check requirement (C11, as corrected 30 Nov), file provenance (C13), the older template (C14) and the Sprint-only wording (C15);
+  - the output spec (`notes/output-spec.md`)
+- [ ] Don't inherit statements from the review that are now superseded: "the skill gives no score" (D1); "a Part B exists" (K5); gap 6 (C9); the installed path `/mnt/skills/plugins/...`; its §8 prompt (use PLAN §7 instead)
 - [ ] Reframe the review's gap 6: Q2 has no answer cells; check the Workbook 2 values (C9)
 - [ ] Move `notes/excel-assessment-grading-review.md` to `notes/archive/` (decision D5)
 - [ ] Toby reviews and commits
@@ -97,19 +111,21 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 - [ ] Use the `skill-creator` skill; keep the name `excel-assessment-grading`
 - [ ] `references/`:
   - a rebuilt `answer-key.md`, salvaging the old one's "wrong path" figures;
-  - the exact exercise instructions as text, unless D2 decides to fetch them at run time
+  - [x] the exact exercise instructions (`references/exercise-instructions.md`, done 30 Nov). D2 can still decide to also fetch the live template at run time
+  - reword the client scope (C15): client = Sprint; data = all carriers
 - [ ] `scripts/`:
   - verification rewritten from `verify_candidate.py`, hardened against the review's §3 list;
-  - file-route detection (from `tests/scripts/build_test_set.py`);
+  - per-file capability checks (pivot definitions, pivot records, chart objects, chart pictures, Google markers) and template-variant detection, adapted from `tests/scripts/build_test_set.py` (C11, C14);
   - dump script and shared helpers, with a proper XML parser
-- [ ] Output that matches the scoring form: Q1–Q6 scores 1–3, comments, Yes/No, plus traced root causes, AI-use concern and a "not verified" section
+- [ ] Output as in `notes/output-spec.md`: Q1–Q6 scores 1–3, comments, Yes/No, traced root causes, AI-use concern, file checks and a "not verified" section, plus the structured JSON result
 - [ ] Decide D2 (fetch the instructions at run time, or build them in) and D6 (anonymise before grading)
 
 ### Stage 4: Evaluate
 
-- [ ] Run the skill on the 13 working submissions; save reports to `tests/outputs/`
-- [ ] Measure agreement for each group and each question, not overall
-- [ ] Iterate, then a final check on the 6 held-back submissions
+- [ ] Run the skill on the 13 working submissions; save each structured result to `tests/outputs/<id>.json`
+- [ ] Run `tests/scripts/evaluate.py --set working`: agreement per group and per question at three tolerances, plus a list for human review (`test-set-plan.md` §2b)
+- [ ] Decide Q25 (re-check reviewer scores before the final run)
+- [ ] Iterate, then a final check on the 6 held-back submissions (`--set held-back --save`)
 
 ### Stage 5: Package and hand over
 
@@ -127,15 +143,18 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 | Jeremy | His 4 screenshots and 3 hand-graded assessments | Q15 |
 | Lisette / Nizar | Permission to use the AI-use cases; a shared folder of submissions; keeping original emailed files | Q9, Q14, Q17 |
 | Joni | Use of the "Hired" tab; older form responses | Q13, Q20 |
+| Toby / Joni | Re-check the reviewer scores on the 19 test submissions? | Q25 |
 
-**Monday sync (30 Nov):** a good chance to clear the grading rulings and get the missing materials. Jeremy is free from midday only.
+**Stakeholder sync:** planned for Monday 30 Nov, **now delayed** (no new date yet). It's the best chance to clear the grading rulings and get the missing materials. Jeremy is free from midday only.
 
 ## 6. Things that will trip you up
 
 - **Pushing to GitHub is blocked in Cowork.** Commits work; push from a terminal on your own machine.
 - **Many Slack "files" are Drive previews, not uploads.** `file_content_unavailable` means: use the Drive link in the same Slack message.
 - **The Drive connector can't download files over 10 MB.** OneDrive links can't be downloaded at all.
-- **Native Google Sheets** have to be exported as xlsx; they lose their pivots. Excel files that went through Google save charts as pictures. The skill must detect this and not penalise it (C11).
+- **What a file contains decides which checks can run** (C11). Routes don't have fixed profiles: Google exports can contain pivot definitions, native Excel files often lack pivot data (only 3 of 19 test files have it), and some charts exist only as pictures. The skill must decide check by check, report what it couldn't check, and never read missing pivots as hardcoding.
+- **Test files may differ from what candidates sent** (C13): 12 of 19 came from Drive copies.
+- **5 test submissions used an older template with no AI rule** (C14, `template_variant` column). Don't count AI use as an instruction breach for them.
 - **The scoring-form export contains candidate names and emails.** Only ever read it by column, or inside a script that prints counts.
 - **Short names collide with exercise data** (e.g. a three-letter first name inside a city name). Use whole-word matching and ignore template text.
 

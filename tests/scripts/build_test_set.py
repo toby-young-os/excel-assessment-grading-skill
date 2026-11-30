@@ -52,6 +52,21 @@ def detect_route(path: Path) -> dict:
             "chart_objects": charts, "chart_pictures": chart_pics}
 
 
+def detect_template_variant(path: Path) -> str:
+    """Which version of the candidate instructions the file was built on.
+
+    Compared 30 Nov against the current template (2026-08-24): older submissions differ only
+    by the missing "Do not use AI" rule (and sometimes the old Comlinkdata brand name); the
+    Sprint comma, Q4 and 4b wording already match. Returns a label, never any text.
+    """
+    z = zipfile.ZipFile(path)
+    text = " ".join(" ".join(re.findall(r"<a:t>([^<]*)</a:t>", z.read(n).decode("utf-8", "ignore")))
+                    for n in z.namelist() if re.match(r"xl/drawings/drawing\d+\.xml$", n))
+    if "regional strategist" not in text:
+        return "unknown (instructions not found)"
+    return "current (AI rule)" if "Do not use AI" in text else "older (no AI rule)"
+
+
 def scrub(text: str, names: list) -> str:
     """Replace candidate names (full, first, last, whole word) in reviewer comments."""
     if not isinstance(text, str) or not text.strip():
@@ -234,6 +249,7 @@ def main():
             "id": m["id"], "group": m["group"], "held_back": "yes" if m["held_back"] == "1" else "no",
             "review_month": pd.to_datetime(r[c[0]]).strftime("%Y-%m"),
             "reviewer": codes[str(r[c[2]]).strip()],
+            "template_variant": detect_template_variant(out_dir / f"{m['id']}.xlsx") if verdict == "PASS" else "",
             "source": m["method"], "route_detected": route.get("route", ""),
             "pivot_tables": route.get("pivot_tables", ""), "pivot_records": route.get("pivot_records", ""),
             "chart_objects": route.get("chart_objects", ""), "chart_pictures": route.get("chart_pictures", ""),
