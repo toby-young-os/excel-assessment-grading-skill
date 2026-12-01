@@ -1,6 +1,6 @@
 # Open questions: excel-assessment-grading rebuild
 
-For Toby to review. Nothing here has been posted to Slack. Open questions are numbered **P1–P25** (renamed from Q1–Q25 on 1 Dec, so they don't clash with the exercise's questions Q1–Q6). Codes (K, C, D, OQ) refer to `knowledge-inventory.md`, and TD-1 to TD-9 refer to `template-defects.md`. Last updated 30 November 2026, after the pre-skill audit. Questions are grouped by topic, then numbered.
+For Toby to review. Nothing here has been posted to Slack. Open questions are numbered **P1–P26** (renamed from Q1–Q25 on 1 Dec, so they don't clash with the exercise's questions Q1–Q6). Codes (K, C, D, OQ) refer to `knowledge-inventory.md`, and TD-1 to TD-9 refer to `template-defects.md`. Last updated 30 November 2026, after the pre-skill audit. Questions are grouped by topic, then numbered.
 
 **Status:** Open · Toby sourcing · Toby to send · Deferred
 
@@ -42,6 +42,7 @@ For Toby to review. Nothing here has been posted to Slack. Open questions are nu
 | P16 | Was Allyson's grading demo (Aug 2026) recorded, or is there any written training guide? | Allyson | Open | K17 |
 | P17 | Can the two flagged AI-use cases (Aug 2026, Dec 2025) be used, anonymised, for calibration? | Lisette, Nizar | Open | K11 |
 | P25 | Should you or Joni re-check the reviewer scores on the 19 test submissions before the final evaluation? One case already turned out to be a score-entry error (sub-104), and reviewers aren't calibrated against each other (`test-set-plan.md` §2b) | Toby, Joni | Open | K22 |
+| P26 | Should writing quality affect the phone-screen recommendation? In the held-back check (sub-118) the skill matched the reviewer's six scores exactly but said Yes; the reviewer said No because of poor writing (run-on sentences, errors not re-read). The scoring form has no writing criterion, so the skill currently doesn't weigh it | Toby, Joni | Open | K22, D7 |
 
 ## 4. Deferred
 

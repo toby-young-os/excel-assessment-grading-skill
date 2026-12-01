@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: grade-sub-109
+expected_outcome: |
+  Held-back check: a first-pass grade of sub-109 (never used to develop the skill). Judged mainly by agreement with the reviewer's scores (evaluate.py --set held-back); only the three general statements apply, so the file is not examined in advance.

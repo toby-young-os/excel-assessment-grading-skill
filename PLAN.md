@@ -132,7 +132,8 @@ Follow `notes/brief.md` §11 (build sequence).
 - [x] Full run, iteration 2 (1 Dec; 13 submissions; answers sealed and runs isolated): test statements 78/79 with vs 43/79 without; Yes/No agreement 8/13 vs 6/13; scores within 1 point 76/78 vs 74/78 (summary in `tests/results/`). Fixes since: `verify.py` (strict wrong-definition and other-market matching, hidden-row hint, misspelled headers, Jul/Aug swap, softer Sprint-only wording, flat-20% scope, tighter tolerance), Q6 scoring softened (judge the comparison, not inherited numbers; NY SubRegion = 2), sub-101 test statement corrected
 - [ ] Run `tests/scripts/evaluate.py --set working`: agreement per group and per question at three tolerances, plus a list for human review (`test-set-plan.md` §2b)
 - [ ] Decide P25 (re-check reviewer scores before the final run)
-- [ ] Iterate, then a final check on the 6 held-back submissions (`--set held-back --save`)
+- [x] Quick run, iteration 3 (1 Dec; 6 submissions, sealed and isolated): Q6 6/6 exact; summary in `tests/results/`
+- [x] Held-back check, once (1 Dec; 6 unseen submissions, sealed and isolated): test statements 18/18 with vs 6/18 without; Yes/No agreement 5/6 for both (the miss, sub-118, has all six scores matching the reviewer; the reviewer's No rests on writing quality, see P26); scores within 1 point 35/36 vs 35/36, exact 21/36 vs 21/36. Not tuned on (summary `tests/results/20261201-1251-held-back.md`)
 
 ### Stage 5: Package and hand over
 

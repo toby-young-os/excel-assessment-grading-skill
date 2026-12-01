@@ -4,7 +4,7 @@ Test cases for `excel-assessment-grading`, in the case-folder layout skill-creat
 
 - **Quick run** (`quick.txt`): 6 working submissions, one per group.
 - **Full run** (`full.txt`): all 13 working submissions.
-- The 6 held-back submissions have no cases here; they're kept for the final check.
+- **Held-back check** (`holdout.txt`): the 6 held-back submissions, run **once**, at the end. They have only the three general statements, so the files aren't examined in advance; the main measure is `evaluate.py --set held-back --save`. Don't tune the skill on their results.
 
 Run results go to `tests/skill-evals-workspace/` (git-ignored). Each run saves `report.md` and `result.json`. Copy each `result.json` to `tests/outputs/<id>.json` and run `tests/scripts/evaluate.py` to compare with reviewer scores.
 
