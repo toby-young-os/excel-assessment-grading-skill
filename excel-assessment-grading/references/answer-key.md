@@ -3,7 +3,7 @@
 Expected answers for the Opensignal Excel exercise (Part A, Q1–Q6), plus reference figures for recognising the common wrong paths.
 
 - **Use as a reference, not a copy-check.** The scripts recompute the answers from each candidate's own raw data, which catches altered or mis-pasted data. Use these figures to interpret what the candidate did, and to work out *which* mistake a wrong number comes from.
-- **Verified:** 1 Dec 2026 by recomputing every figure from the current template's raw data (`tests/scripts/verify_answer_key.py`, in the development repo). The figures match the 2021 answer key, apart from the corrections listed in §7.
+- **Verified:** 1 Dec 2026 by recomputing every figure from the current template's raw data (`tests/scripts/verify_answer_key.py` in the development repo, removed after use; recover it from commit `5979010`). The figures match the 2021 answer key, apart from the corrections listed in §7.
 - **Exact candidate wording:** see `exercise-instructions.md`.
 
 ## 1. Setup

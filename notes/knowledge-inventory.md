@@ -1,10 +1,10 @@
 # Knowledge inventory: excel-assessment-grading rebuild
 
-Working file. Lists everything the rebuild needs, where it is, and who owns it. It feeds the single rebuild brief and the stakeholder sync agenda. Started 26 November 2026; updated 30 November after the pre-skill audit.
+Working file. Lists everything the rebuild needs, where it is, and who owns it. It feeds `brief.md` and the stakeholder sync agenda. Started 26 November 2026; condensed 1 December after the skill was built and tested.
 
 **Status key:** Have = readable now · Linked = location known, not yet pulled · Missing = location unknown or not yet provided · Decision = needs a team call, not a document
 
-**Gap and question codes:** G1 to G9 are the gaps in `notes/archive/excel-assessment-grading-review.md` section 2. P1 to P25 are the open questions in `notes/open-questions.md` (renamed from Q1–Q25 on 1 Dec); Q1 to Q6 always mean the exercise's questions. OQ1 to OQ6 are the open questions in `notes/archive/excelassessment-channel-extract.md` Part 4.
+**Gap and question codes:** G1 to G9 are the gaps in `notes/archive/excel-assessment-grading-review.md` section 2. P1 to P26 are the open questions in `notes/open-questions.md`; Q1 to Q6 always mean the exercise's questions. OQ1 to OQ6 are the open questions in `notes/archive/excelassessment-channel-extract.md` Part 4.
 
 ---
 
@@ -44,12 +44,12 @@ Working file. Lists everything the rebuild needs, where it is, and who owns it. 
 | K18 | Gina's request sheet (AI Training Workshop Requests) | Linked | [Google Sheet](https://docs.google.com/spreadsheets/d/1dh7KH5LvTy7oXUUmx0VFAPd24eeI6nwLpR_0X247RbM/edit?gid=458942398#gid=458942398) | Gina | Scope (low priority) | No |
 | K19 | Template defects list | Have | `template-defects.md` (9 defects; to report to Joni) | Toby | G1, G7 | No |
 | K20 | Form response statistics, sampling plan, anonymisation procedure and trial results | Have | `test-set-plan.md` | Toby | G3, G5, G9 | No |
-| K21 | Survey and anonymisation scripts | Have | `tests/scripts/survey_xlsx.py`, `tests/scripts/anonymise_xlsx.py` (tested on 6 submissions, all PASS) | Toby | G9 | No |
+| K21 | Anonymisation script | Have | `tests/scripts/anonymise_xlsx.py` (the survey script was removed 1 Dec; in git history) | Toby | G9 | No |
 | K22 | Test set (19 submissions) and verdicts | **Have** | `tests/inputs/verdicts.csv` (reviewers coded, pronouns replaced); anonymised files in `tests/inputs/submissions/` (git-ignored); built 26 Nov, all 19 PASS. The one "low score but Yes" case was removed as an outlier (score-entry error) (`test-set-plan.md` §2a). AI-use cases (K11) and Jeremy's three (K10) to be added after consulting Jeremy and Joni | Toby | G3, G9 | Submissions: anonymised |
 | K23 | Verbatim exercise instructions | **Have** | `excel-assessment-grading/references/exercise-instructions.md` (extracted 30 Nov from K1; committed with Toby's approval) | Toby | G1 | No |
-| K24 | Skill output spec (draft) | **Have (draft)** | `notes/output-spec.md` | Toby | Stage 3, 4 | No |
-| K25 | Evaluation script | **Have** | `tests/scripts/evaluate.py` (tested on simulated results); summaries to `tests/results/` | Toby | G9 | No |
-| K26 | Rebuild brief | **Have (draft)** | `notes/brief.md` (1 Dec): the single reference for Stage 3 | Toby | All gaps | No |
+| K24 | Skill output format | **Have** | The report sections and JSON block in `excel-assessment-grading/SKILL.md` (the draft spec was folded in and removed 1 Dec) | Toby | Stage 3, 4 | No |
+| K25 | Evaluation scripts | **Have** | `tests/scripts/post_run.py`, `tests/scripts/evaluate.py`; summaries in `tests/results/` | Toby | G9 | No |
+| K26 | Rebuild brief | **Have** | `notes/brief.md`: what the skill must do and the defaults for open questions | Toby | All gaps | No |
 
 ### Decisions (not documents)
 
@@ -78,24 +78,31 @@ Working file. Lists everything the rebuild needs, where it is, and who owns it. 
 
 ---
 
-## 3. Conflicts log (point 5)
+## 3. Conflicts log
 
-Recorded, not resolved. When sources disagree, the review file outranks the Slack responses, which outrank the channel extract. These are still flagged here for the team to decide.
+When sources disagree, the review file outranks the Slack responses, which outrank the channel extract. Condensed 1 Dec: resolved conflicts are in the second table, with where the resolution lives. Their full original wording is in git history (commit `5979010`).
+
+### Open
 
 | # | Conflict | Source A | Source B | Needed to resolve |
 |---|---|---|---|---|
-| C1 | **Resolved by D1 (trace and score).** Was: **Tracer or scorer.** The skill was built never to score and "only ever work in the candidate's favor". The goal is now rollout to scorers with fewer reviewers | Jeremy, 17 and 25 Nov; current SKILL.md | Joni, 17 Nov; Gina's question, 25 Nov | D1, K16 |
 | C2 | **Percent change.** Heavily penalised (some reviewers treat it as an automatic No), but one reviewer gave full marks for simple difference because the Resources-tab formula didn't display. **Confirmed 26 Nov:** the equation is missing from the current template, so candidates never see the formula (`template-defects.md` TD-1) | Joni, 25 Nov | Ethan MacRae, Jul 2025; K1 | Joni's ruling on grading until the template is fixed |
 | C3 | **Q6 needs two or more comparisons.** Treated as an instruction that's docked when missed, but reviewers say the wording is unclear, and every early submission gave one chart. **Confirmed 26 Nov:** wording unchanged since 2021 ("graphically show some comparisons") | Joni, 25 Nov; Allyson's demo | Jeremy and Allyson, Aug 2026; K1 | Joni's ruling (TD-6) |
-| C4 | **Resolved 26 Nov.** Was: **answer-key currency.** The raw data is identical and every number in K2 and the skill's answer key recomputes from K1. Exceptions: the K2 4b model answer (old "worse" wording) and the K2 Q6 commentary (direction wrong). The skill's answer-key.md already corrects both | Review §3; Jeremy, 24 Nov | K1, K2, K3 comparison | Done |
 | C5 | **Partly resolved 26 Nov.** Was: **the Sprint-only filter trap.** The comma after "Sprint Wireless" that Jay suggested has since been added to K1, so the wording was softened, not kept as a deliberate trap. Still open: how to grade candidates who make the mistake anyway | Joni, 25 Nov | Jay Frongillo, Aug 2025; K1 | Grading ruling only |
-| C6 | **Questions change often vs rarely.** Gina's working assumption was a semi-monthly cycle and a general-purpose grader. Stakeholders say the questions rarely change | Gina, 24 Nov | Joni, Jeremy, Lisette, 24 Nov | Settled by K14 (rarely); affects D2 only |
 | C7 | **A correct answer with no work shown.** Some reviewers give 3 plus a flag, while a missing workbook can be read as a single slip. Joni treats hardcoded values as a consistent red flag. The scale is now known (1–3 per question), but what a 2 means is not | Allyson, Nizar, Aug 2026 | Joni, 25 Nov | Joni's ruling |
-| C8 | **The Q6 reference figure in the 2021 key is wrong.** The K2 commentary says NY is "15.2% lower" than overall. In fact NY is 13.2% below overall (overall is 15.2% above NY). Reviewers grading against K2 may mark correct captions wrong | K2 | K3 answer-key.md; recomputed 26 Nov | Tell reviewers; the skill uses the corrected figure |
-| C9 | **Review gap 6 ("Q2 not checked through the answer cells") is misframed.** Q2 has no answer cells: the answer is a line chart on the Answers tab. The real check is the chart series plus the Workbook 2 pivot or formula values | Review §2 gap 6, §4 item 5 | K1, K2 Answers tab | Reframe in the brief |
 | C10 | **Where Q2 and Q4 work belongs.** For Q2, the Instructions say Workbook 2 and the Answers tab says Workbook 1. For Q4, the Instructions no longer name Workbook 4 but the Answers tab does. Reviewers mark down missing work | K1 Instructions | K1 Answers tab | Joni's ruling. Suggestion: don't penalise placement until the template is fixed (TD-4, TD-5) |
-| C11 | **Important: what a file contains decides which checks can run** (corrected 30 Nov). Routes don't have fixed profiles: Google exports can contain pivot definitions; native Excel files often have no pivot data; only 3 of 19 test files have pivot data at all; every file has chart objects, and 5 also have chart pictures. The skill could wrongly read missing pivots as hardcoding. Reviewers see the same problem | 19-file test set (`test-set-plan.md` §4) | Review §3 (assumes native Excel); 6-file trial (overstated) | The skill decides check by check from what's in the file and reports checks it couldn't run; D3 decides which version counts |
 | C12 | **Pass rate.** Joni says "30% or less pass", but 57% of form recommendations are Yes | Joni, 17 Nov | K7 counts (137/240) | P23 |
 | C13 | **Test files may not be what candidates sent.** 12 of 19 came from Lisette's Drive copies, which may have been rewritten if opened in Google Sheets (a likely cause of the chart pictures); 3 came from Slack attachments; 4 are Google exports | Test set (`verdicts.csv` `source` column) | Assumption that test files equal the candidates' originals | Record as a test-set caveat; prefer original attachments when adding test files (P9) |
-| C14 | **5 of 19 test submissions used an older template.** Their instructions lack the "Do not use AI" rule (the only wording difference found besides the brand name). Older template versions can't be recovered from Drive. The older files also have the blank formula (TD-1), so TD-1 affects all 19 tests | `verdicts.csv` `template_variant` column (detected 30 Nov) | Grading against the current template only | The skill must not treat AI use as an instruction breach when the file has no AI rule; detect the variant from the file |
-| C15 | **The old answer key repeats the Sprint-only trap.** Line 8 of `resources/old-skill/.../answer-key.md` says "Client scope: Sprint Wireless only", the same ambiguity that leads candidates to filter to Sprint only. Its numbers correctly use all carriers | Old `answer-key.md` | Joni, 25 Nov (Sprint-only is the most common Q1 error); all-carrier denominators | Reword when rebuilding the key: client = Sprint; data scope = all carriers in NE + MW CMAs with population > 500,000 |
+
+### Resolved or built into the skill
+
+| # | Conflict | Resolution | Where |
+|---|---|---|---|
+| C1 | Tracer or scorer | D1: it traces and scores; the reviewer decides | `SKILL.md` |
+| C4 | Is the answer key current? | Yes; every figure recomputes from the template, with the 4b and Q6 corrections | `references/answer-key.md` |
+| C6 | Do the questions change often? | Rarely (K14); affects D2 only | brief §6 (D2 default) |
+| C8 | The 2021 key's Q6 figure has the direction wrong | NY is 13.2% below overall; the skill uses the corrected figure. Reviewers grading against the 2021 key still need telling | `references/answer-key.md` |
+| C9 | Review gap 6 misframed (Q2 has no answer cells) | Check the chart series plus the Workbook 2 values | `verify.py`, `SKILL.md` |
+| C11 | What a file contains decides which checks can run | Checks are decided per file; missing pivots are never read as hardcoding; unchecked items are listed | `verify.py`, `SKILL.md`, `test-set-plan.md` §4 |
+| C14 | 5 test files use an older template with no AI rule | The variant is detected from the file; AI use isn't an instruction breach when there's no rule | `verify.py`, `SKILL.md` |
+| C15 | The old key repeats the Sprint-only wording | Reworded: client = Sprint; data = all carriers in NE + MW CMAs over 500,000 | `references/answer-key.md` |

@@ -1,71 +1,46 @@
 # ------------------------------------------------------------------
-# Candidate data: never commit (repo is pushed to a shared remote)
+# Candidate data: never commit (the repo is pushed to a shared remote)
 # ------------------------------------------------------------------
 
-# Anonymised submissions: still candidates' work, kept local only
+# Private working folder: originals, ID-to-name mapping, reviewer codes, form export
+private/
+
+# Anonymised submissions (still candidates' work) and the anonymiser's per-file reports
 tests/inputs/submissions/*
 !tests/inputs/submissions/.gitkeep
 
-# Private working folder: originals, mapping, form export (move outside the repo if you prefer)
-private/
-
-# ID-to-name mapping and anything that re-identifies a candidate
-# (narrowed 30 Nov: a bare *mapping* would also hide legitimate skill files such as chart_mapping.py)
+# Safety nets in case such files end up outside private/
 manifest.tsv
 *-mapping.tsv
 *_mapping.tsv
-*.mapping.*
 *-pii*
 *_pii*
-pii/
-
-# Original (un-anonymised) downloads, whatever their name
 originals/
 *.original.xlsx
-
-# Raw scoring-form exports (contain candidate names and emails)
-*form-responses*.xlsx
-*form-responses*.csv
+*form-responses*
 *Form Responses*
 
-# Anonymiser per-file reports sit next to the submissions
-tests/inputs/submissions/*.report.json
-
-# Skill outputs per submission may quote candidates' (anonymised) written answers: local only.
+# Skill results quote candidates' (anonymised) answers: local only.
 # Evaluation summaries (IDs and numbers only) go to tests/results/ and ARE committed.
 tests/outputs/*
 !tests/outputs/.gitkeep
+tests/skill-evals-workspace/
+
+# Sealed (encrypted) answers during test runs; the key is never stored
+tests/.sealed/
 
 # ------------------------------------------------------------------
-# Confidential Opensignal material ("DO NOT DISTRIBUTE")
-# Kept locally only; the shipped skill doesn't need them. See README for sources.
+# Confidential Opensignal material ("DO NOT DISTRIBUTE"); see README for sources
 # ------------------------------------------------------------------
 templates/*.xlsx
-templates/archive/*.xlsx
 resources/answer-key-*.xlsx
 
 # ------------------------------------------------------------------
 # Working files
 # ------------------------------------------------------------------
-scratch.md
-*.tmp
 ~$*
 .~lock.*
-
-# Python
 __pycache__/
 *.py[cod]
 .venv/
-venv/
-
-# OS / editor
 .DS_Store
-Thumbs.db
-.idea/
-.vscode/
-
-# skill-creator run results (reports quote candidates' anonymised answers)
-tests/skill-evals-workspace/
-
-# Sealed (encrypted) answers during skill test runs; key is never stored
-tests/.sealed/
