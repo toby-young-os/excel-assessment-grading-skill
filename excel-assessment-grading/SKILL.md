@@ -146,9 +146,11 @@ Use whole points (1, 2 or 3). 2 means partly correct. Reviewers vary, so aim for
 | **Q3** Lowest five | The right five CMAs, with correct shares | 3–4 right; the right markets with value issues; the population filter missed but the metric right | A wrong win-share definition; the wrong unit; 2 or fewer right |
 | **Q4** % change | Correct change for each market (judge the method on the candidate's own markets if Q3 went wrong). A consistent percentage-point difference also scores 3 for now, with a note (TD-1) | Some values wrong or misaligned; Q3/Q4 August values inconsistent | Ratio, wrong base, or values that can't be explained |
 | **Q5** Best SubRegion | Illinois/Wisconsin, 2Q 28.59%, 3Q 30.07%, +5.15% | The right SubRegion but values off (averaged monthly shares, no population filter), or the pick misread as "biggest change" | The wrong unit; a wrong metric; no answer |
-| **Q6** NY vs overall | Sensible comparison(s) of the NY CMA with the client-filtered overall; numbers and captions check out | A weaker baseline (nationwide, Northeast-only); caption errors; a thin comparison | Missing; the wrong metric; the NY Metro SubRegion used instead of the CMA |
+| **Q6** NY vs overall | Sensible comparison(s) of New York with the overall picture; the design and reasoning are sound given the candidate's own inputs; the captions check out against their numbers | A weaker baseline (nationwide, Northeast-only); New York defined as the SubRegion(s) instead of the CMA; a caption error that changes the conclusion; a thin comparison | Missing; no real comparison; an error that starts in Q6 itself (e.g. plotting raw counts as win share when earlier answers used shares correctly) |
 
 **When an early mistake cascades** (for example, a Sprint-only filter): score Q1 for the mistake. Score each later question by its own correctness, but say in the report that it's one root cause. Give credit where the method was sound on the wrong input.
+
+**Q6 is the exception: judge the comparison, not the inherited numbers.** Q6 is open-ended ("feel free to show off your creativity"), and reviewers grade it on the comparison itself. If its numbers are wrong only because of an earlier root cause (a Q1 filter or a win-share error), don't score Q6 a 1 for that. Score its design and reasoning on the candidate's own inputs (usually 2–3), and note the knock-on effect. The root cause is penalised where it started.
 
 **Correct answer, no work shown:** score the answer, and note the missing workings under instruction following.
 
@@ -178,7 +180,7 @@ There's no required chart. Check:
 3. **Is "overall"** the Q1 client-filtered data? Nationwide and Northeast-only are weaker comparisons; say so.
 4. **Do the workings produce what the charts and captions claim?** Check captions against the numbers, including direction and base. New York is 13.2% *below* overall, while overall is 15.2% *above* New York.
 
-Missing commentary isn't an error (it's optional), but mention an empty text box.
+Missing commentary isn't an error (it's optional), but mention an empty text box. Minor caption slips are noted; only a caption error that changes the conclusion lowers the score.
 
 ## Checking for AI use
 

@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from xlsx_reader import Workbook, parse_range, num_to_col  # noqa: E402
 
 SPRINT = "sprint"
-TOL = 0.15          # percentage points, for comparing shares and % changes
+TOL = 0.06          # percentage points, for comparing shares (stored values are exact; this allows typed values rounded to 0.1)
 SERIES_TOL = 0.35   # max abs difference (pp) for a 12-month series to count as a match
 PLACEHOLDERS = ("short answer here", "written answer here")
 ADVANCED_FUNCS = {"LET", "LAMBDA", "FILTER", "CHOOSECOLS", "CHOOSEROWS", "VSTACK", "HSTACK", "SORTBY",
@@ -61,21 +61,34 @@ def series_pct(vals):
 
 
 def find_header(cells_by_row, wanted, max_rows=40):
-    """Find a header row containing the wanted column names. Returns (row, {key: col}) or (None, {})."""
-    best = (None, {})
+    """Find a header row containing the wanted column names. Returns (row, {key: col}) or (None, {}).
+
+    Near-miss spellings (e.g. 'Suibregion') are accepted; they are listed in
+    find_header.loose as {key: header text} so the output can say a header was matched loosely.
+    """
+    best, best_loose = (None, {}), {}
     for r in sorted(cells_by_row)[:max_rows]:
-        found = {}
+        found, loose = {}, {}
         for c in cells_by_row[r]:
             if isinstance(c.value, str):
                 n = norm(c.value).replace(" ", "")
                 for key, aliases in wanted.items():
-                    if key not in found and any(n == a for a in aliases):
+                    if key in found:
+                        continue
+                    if any(n == a for a in aliases):
                         found[key] = c.col
+                    elif len(n) >= 5 and difflib.get_close_matches(n, [a for a in aliases if len(a) >= 5], n=1, cutoff=0.85):
+                        found[key] = c.col
+                        loose[key] = c.value
         if len(found) > len(best[1]):
-            best = (r, found)
+            best, best_loose = (r, found), loose
         if len(found) == len(wanted):
             break
+    find_header.loose = best_loose
     return best
+
+
+find_header.loose = {}
 
 
 def rows_of(wb, sheet):
@@ -292,6 +305,8 @@ def check_q1(wb, data, names):
     hr, cols = find_header(by_row, wanted)
     res["header_row"] = hr
     res["columns_found"] = sorted(cols)
+    res["headers_matched_loosely"] = dict(find_header.loose)
+    res["total_columns"] = sorted({str(c.value) for c in by_row.get(hr, []) if isinstance(c.value, str) and "total" in c.value.lower()}) if hr else []
     res["subregion_present"] = "sub" in cols
     res["autofilter"] = info["autofilter"]
     if hr is None or "winner" not in cols:
@@ -324,7 +339,9 @@ def check_q1(wb, data, names):
     res["min_population_visible"] = min(pops) if pops else None
     issues = []
     if res["sprint_only"]:
-        issues.append("Sprint rows only (win share can't be computed from this)")
+        issues.append("Sprint rows only: win share needs all carriers' wins, so check whether the candidate kept "
+                      "carrier totals elsewhere (a helper column or another tab) before concluding"
+                      + (f" (possible totals column: {', '.join(res['total_columns'])})" if res.get("total_columns") else ""))
     if pops and min(pops) <= 500000:
         issues.append("population filter missing or wrong (smallest population %s)" % format(int(min(pops)), ","))
     if set(regs) - {"northeast", "midwest", None}:
@@ -368,7 +385,7 @@ def row_items(grid_rows, r):
     return cells
 
 
-def check_tables(wb, data, names, sheet, labels):
+def check_tables(wb, data, names, sheet, labels, data_sheets=None):
     out = {}
     by_row = rows_of(wb, sheet) if sheet else {}
     client = data.scope()
@@ -401,16 +418,26 @@ def check_tables(wb, data, names, sheet, labels):
     jul_all = data.cma_shares(ne_all, 7)
     wrong_aug, wrong_jul = data.wrong_share_definitions(ne, 8), data.wrong_share_definitions(ne, 7)
 
+    # Hidden rows anywhere in the working tabs: SUM/SUMIF over a filtered range also counts them.
+    hidden_sheets = [s["name"] for s in wb.sheets
+                     if s["name"] not in (data_sheets or ()) and wb.cells(s["name"])["hidden_rows"]]
+
     def diagnose(v, cid, correct, wrong, other):
-        """Why doesn't value v match this market? Checks other markets' values and wrong definitions."""
+        """Why doesn't value v match this market? Checks wrong definitions, other markets' values,
+        and hidden-row effects. Matching is strict (relative 1%), so tiny values can't match by chance."""
         if v is None or close(v, correct.get(cid)):
             return None
+        p = as_pct(v)
         for name, val in wrong.get(cid, {}).items():
-            if val is not None and abs(as_pct(v) - val) <= max(0.02, 0.02 * abs(val)) or (val is not None and abs(v - val) <= 1e-4):
+            if val and abs(p - val) <= 0.01 * abs(val):
                 return name
-        for k, val in other.items():
-            if k != cid and close(v, val, 0.02):
-                return f"value belongs to another market: {data.cma_names.get(k)} (labels and values misaligned?)"
+        if p >= 1:      # only realistic shares can 'belong' to another market
+            hits = [k for k, val in other.items() if k != cid and val and val >= 1 and abs(p - val) <= 0.01]
+            if len(hits) == 1:
+                return f"value belongs to another market: {data.cma_names.get(hits[0])} (labels and values misaligned?)"
+        if hidden_sheets and (p < 1 or p > 60):
+            return ("impossible value; the workbook has hidden rows (" + ", ".join(hidden_sheets[:3]) +
+                    "), and SUM/SUMIF over a filtered range also counts hidden rows")
         return None
 
     # Q3
@@ -457,8 +484,12 @@ def check_tables(wb, data, names, sheet, labels):
             it["jul_matches"] = close(vals[0], j) if len(vals) >= 2 else None
             it["aug_matches"] = close(vals[1], a) if len(vals) >= 2 else None
             if len(vals) >= 2:
-                it["jul_diagnosis"] = diagnose(vals[0], cid, jul_all, wrong_jul, jul_all)
-                it["aug_diagnosis"] = diagnose(vals[1], cid, aug_all, wrong_aug, aug_all)
+                # July and August swapped on this row? Check before blaming other markets.
+                it["jul_aug_swapped"] = (not it["jul_matches"] and not it["aug_matches"]
+                                         and close(vals[0], a) and close(vals[1], j))
+                if not it["jul_aug_swapped"]:
+                    it["jul_diagnosis"] = diagnose(vals[0], cid, jul_all, wrong_jul, jul_all)
+                    it["aug_diagnosis"] = diagnose(vals[1], cid, aug_all, wrong_aug, aug_all)
             # Which formula did the candidate apply to THEIR OWN Jul/Aug values?
             if len(vals) >= 3 and vals[0]:
                 J, A, C = vals[0], vals[1], vals[2]
@@ -608,7 +639,7 @@ def find_series_runs(wb, sheets, refs):
                     run.append(x)
                 if len(run) == 12:
                     kind = classify_series([x.value for x in run], refs)
-                    if kind in refs or kind.startswith("flat"):
+                    if kind in refs or (kind.startswith("flat") and not re.match(r"^(work\s*book|wb)\s*1\b", sh, re.I)):
                         end = run[-1].ref
                         hits.append({"sheet": sh, "range": f"{cell.ref}:{end}", "matches": kind,
                                      "formulas": sum(1 for x in run if x.formula),
@@ -812,7 +843,7 @@ def run(path, with_text=True):
     result["answers_sheet"] = sheet
     result["question_label_rows"] = labels
     result["q1"] = check_q1(wb, data, names)
-    tables = check_tables(wb, data, names, sheet, labels) if sheet else {}
+    tables = check_tables(wb, data, names, sheet, labels, data_sheets=raw_sheets) if sheet else {}
     result.update(tables)
     charts = check_charts(wb, data, sheet, labels)
     result["charts"] = charts
@@ -842,6 +873,8 @@ def summary(r):
     if "visible_rows" in q1:
         L.append(f"   rows: {q1['visible_rows']:,} visible of {q1['data_rows']:,} (expected {q1['expected_rows']:,}); "
                  f"SubRegion column: {q1['subregion_present']}; regions: {q1['regions_visible']}; min population: {q1['min_population_visible']}")
+    if q1.get("headers_matched_loosely"):
+        L.append(f"   headers matched despite spelling: {q1['headers_matched_loosely']}")
     for i in q1.get("issues", []):
         L.append(f"   - {i}")
     ch = r.get("charts", {})
@@ -875,6 +908,7 @@ def summary(r):
             L.append(f"   {it.get('cma') or it.get('wrong_unit_subregion')}: values {it.get('values')} | Jul ok {it.get('jul_matches')}, "
                      f"Aug ok {it.get('aug_matches')} | change {it.get('change_value')} -> {it.get('change_kind')} "
                      f"(expected {it.get('expected_pct_change')}%) | formula on own values: {it.get('formula_on_own_values')}"
+                     + (" | July and August columns swapped on this row" if it.get("jul_aug_swapped") else "")
                      + "".join(f" | {k}: {it[k]}" for k in ("jul_diagnosis", "aug_diagnosis") if it.get(k)))
         e5 = r.get("expected_q5") or {}
         L.append(f"\n== Q5: expected {e5.get('subregion')} {e5.get('q2')}% -> {e5.get('q3')}% ({e5.get('pct_change'):+}%)" if e5 else "\n== Q5")

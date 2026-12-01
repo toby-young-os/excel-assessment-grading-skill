@@ -129,7 +129,7 @@ Follow `notes/brief.md` §11 (build sequence).
 ### Stage 4: Evaluate
 
 - [x] Quick run, iteration 1 (1 Dec; 6 submissions, with and without the skill): test statements 36/36 with vs 18/36 without; Yes/No agreement with reviewers 4/6 vs 3/6; scores within 1 point 36/36 vs 35/36. Toby reviewed with no comments. Changes since: AI-use concern never affects scores or recommendation (D7); `verify.py` reads written answers typed into cells and no longer matches sentences as market names
-- [ ] Run the skill on the 13 working submissions; save each structured result to `tests/outputs/<id>.json`
+- [x] Full run, iteration 2 (1 Dec; 13 submissions; answers sealed and runs isolated): test statements 78/79 with vs 43/79 without; Yes/No agreement 8/13 vs 6/13; scores within 1 point 76/78 vs 74/78 (summary in `tests/results/`). Fixes since: `verify.py` (strict wrong-definition and other-market matching, hidden-row hint, misspelled headers, Jul/Aug swap, softer Sprint-only wording, flat-20% scope, tighter tolerance), Q6 scoring softened (judge the comparison, not inherited numbers; NY SubRegion = 2), sub-101 test statement corrected
 - [ ] Run `tests/scripts/evaluate.py --set working`: agreement per group and per question at three tolerances, plus a list for human review (`test-set-plan.md` §2b)
 - [ ] Decide P25 (re-check reviewer scores before the final run)
 - [ ] Iterate, then a final check on the 6 held-back submissions (`--set held-back --save`)
