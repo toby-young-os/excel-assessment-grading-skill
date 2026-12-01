@@ -66,3 +66,6 @@ Thumbs.db
 
 # skill-creator run results (reports quote candidates' anonymised answers)
 tests/skill-evals-workspace/
+
+# Sealed (encrypted) answers during skill test runs; key is never stored
+tests/.sealed/

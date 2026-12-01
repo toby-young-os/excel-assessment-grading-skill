@@ -29,7 +29,8 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 4. **Scripts print counts only.** No one should need to open a candidate's sheet or see a name to anonymise it.
 5. **Place names in the exercise data are not personal data.** They're exercise content; never alter them.
 6. **Question codes:** Q1–Q6 are the exercise's questions; P1–P25 are the open questions in `notes/open-questions.md` (renamed from Q1–Q25 on 1 Dec).
-7. **Staff names in `notes/` are acceptable for now** (Toby, 26 Nov). They're not acceptable in `tests/` or the skill.
+7. **Grading runs never see the answers.** For every skill test run, seal the test statements, verdicts and earlier results, and run each grading agent in an isolated folder outside the repo (procedure: `tests/skill-evals/README.md`).
+8. **Staff names in `notes/` are acceptable for now** (Toby, 26 Nov). They're not acceptable in `tests/` or the skill.
 
 ## 3. Where things are
 
