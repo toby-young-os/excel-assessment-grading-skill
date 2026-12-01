@@ -18,7 +18,7 @@ A Claude skill that grades a candidate's completed Opensignal Excel exercise (Pa
 | `tests/results/` | Evaluation summaries from `evaluate.py --save` (IDs and numbers only; committed) |
 | `tests/scripts/` | `survey_xlsx.py` (where personal data sits; counts only), `anonymise_xlsx.py` (replace and verify), `select_test_set.py` (pick the test set from the form export), `build_test_set.py` (anonymise the picks and write `verdicts.csv`) and `evaluate.py` (compare skill results with reviewer verdicts) |
 | `private/` | Git-ignored: `originals/`, `manifest.tsv` (ID ↔ candidate), `excluded.tsv`, `reviewers.tsv` (reviewer code ↔ name), `staff.txt` (coordinator names to scrub), `sources.tsv`, `selection.csv`, the form export. Never commit; move outside the repo if you prefer |
-| `notes/` | Review, knowledge inventory, open questions, template defects, test-set plan, output spec; `notes/archive/` holds the Slack extracts |
+| `notes/` | **`brief.md` (the rebuild brief, start here for Stage 3)**, knowledge inventory, open questions, template defects, test-set plan, output spec; `notes/archive/` holds the original review and the Slack extracts |
 
 ## Confidential source files (not in the repo)
 
