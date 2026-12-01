@@ -1,6 +1,6 @@
 # Open questions: excel-assessment-grading rebuild
 
-For Toby to review. Nothing here has been posted to Slack. Open questions are numbered **P1–P26** (renamed from Q1–Q25 on 1 Dec, so they don't clash with the exercise's questions Q1–Q6). Codes (K, C, D, OQ) refer to `knowledge-inventory.md`, and TD-1 to TD-9 refer to `template-defects.md`. Last updated 30 November 2026, after the pre-skill audit. Questions are grouped by topic, then numbered.
+For Toby to review. Nothing here has been posted to Slack. Open questions are numbered **P1–P27** (renamed from Q1–Q25 on 1 Dec, so they don't clash with the exercise's questions Q1–Q6). Codes (K, C, D, OQ) refer to `knowledge-inventory.md`, and TD-1 to TD-9 refer to `template-defects.md`. Last updated 1 December 2026. Questions are grouped by topic, then numbered.
 
 **Status:** Open · Toby sourcing · Toby to send · Deferred
 
@@ -50,6 +50,7 @@ For Toby to review. Nothing here has been posted to Slack. Open questions are nu
 |---|---|---|---|
 | P18 | Should the skill fetch the candidate instructions when it runs, or have them built in? | Deferred until the skill is written | D2 |
 | P24 | Adopt the "anonymise before grading" design (D6)? Depends on whether the AI policy (P1) requires it, and on where reviewers want the results: pasted into the scoring form, or a separate results sheet | Deferred until P1 is answered and the skill is written | D6 |
+| P27 | Should the skill fill in the scoring form (a Google Form) itself, rather than only giving a chat report plus a JSON block to copy? Options: **(a)** the skill builds a pre-filled form link from its scores and comments, and the reviewer checks it and presses submit (a human stays in the loop; no extra access needed); **(b)** the skill writes directly to the form's responses sheet through the Google Sheets connector (fully automatic, but the AI records the verdict, which the AI policy may not allow). Raised by Toby, 1 Dec | Open; depends on P1, and goes with P24 | D6, P24 |
 
 ---
 

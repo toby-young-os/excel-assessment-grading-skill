@@ -28,7 +28,7 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
    - Details: `notes/test-set-plan.md` §2a and §3.
 4. **Scripts print counts only.** No one should need to open a candidate's sheet or see a name.
 5. **Place names in the exercise data are not personal data.** Never alter them.
-6. **Question codes:** Q1–Q6 are the exercise's questions; P1–P26 are the open questions in `notes/open-questions.md`.
+6. **Question codes:** Q1–Q6 are the exercise's questions; P1–P27 are the open questions in `notes/open-questions.md`.
 7. **Grading runs never see the answers.** Seal the statements, verdicts and earlier results, and run each grading agent in an isolated folder outside the repo (`tests/skill-evals/README.md`).
 8. **Staff names in `notes/` are acceptable for now** (Toby, 26 Nov), but not in `tests/` or the skill.
 9. **Slack:** read only #excelassessment and the stakeholder group DM; never post. Open questions go into `notes/open-questions.md`.
@@ -41,7 +41,7 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 | `excel-assessment-grading/` | **The skill** (what ships): `SKILL.md`, `references/` (`answer-key.md`, `exercise-instructions.md`), `scripts/` (`verify.py`, `xlsx_reader.py`, `dump.py`; standard library only) | Yes |
 | `notes/brief.md` | What the skill must do and why; the defaults for open questions (§6) | Yes |
 | `notes/knowledge-inventory.md` | Every item needed (K), decisions (D), conflicts (C) | Yes |
-| `notes/open-questions.md` | Questions for Joni, Lisette, Jeremy, Allyson and Toby (P1–P26) | Yes |
+| `notes/open-questions.md` | Questions for Joni, Lisette, Jeremy, Allyson and Toby (P1–P27) | Yes |
 | `notes/template-defects.md` | 9 defects in the candidate template (TD-1…TD-9), to send to Joni | Yes |
 | `notes/test-set-plan.md` | How the test set was chosen and anonymised, and how results are judged | Yes |
 | `notes/archive/` | Frozen source material: the original review and the Slack extracts | Yes |
