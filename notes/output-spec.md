@@ -20,7 +20,7 @@ What the rebuilt skill produces for each submission. Written 30 Nov 2026, before
 | Field | Type | Meaning |
 |---|---|---|
 | `id` | string | Submission label. In tests, the `sub-NNN` ID; in real use, whatever the reviewer supplied (see D6) |
-| `scores` | object `q1`…`q6` → number | One score per question on the form's scale: **1 = no, 3 = perfect**. **OPEN (Q12):** whole points only, or halves too (reviewers used 1.5 and 2.5 fourteen times) |
+| `scores` | object `q1`…`q6` → number | One score per question on the form's scale: **1 = no, 3 = perfect**. **OPEN (P12):** whole points only, or halves too (reviewers used 1.5 and 2.5 fourteen times) |
 | `comments` | object `q1`…`q6` → string | One short comment per question, answering the form's prompt (Q1: filtering; Q2: the win share chart; Q3: the win share calculation; Q4: the percent-change calculation; Q5, Q6: general) |
 | `recommendation` | `"Yes"` / `"No"` | Move to a phone screen? This is a first-pass suggestion; the reviewer decides (D1) |
 | `recommendation_reason` | string | One or two sentences, using Joni's weighting: conceptual understanding > instruction following > attention to detail and storytelling > Excel skills |
@@ -50,9 +50,9 @@ What the rebuilt skill produces for each submission. Written 30 Nov 2026, before
 - **Never state an unverified finding as fact.** Anything inferred is labelled as inference; anything that couldn't be checked goes in `not_verified`.
 - **Missing pivots or missing pivot data are not hardcoding** (C11). Only cells that hold typed values where formulas or pivots were expected count as hardcoding.
 - **Don't penalise defects in the template** while they're unfixed, pending Joni's rulings:
-  - the missing percent-change formula (TD-1, Q5);
-  - where Q2 and Q4 work goes (TD-4, TD-5, Q21);
-  - the number of Q6 comparisons (TD-6, Q6).
+  - the missing percent-change formula (TD-1, P5);
+  - where Q2 and Q4 work goes (TD-4, TD-5, P21);
+  - the number of Q6 comparisons (TD-6, P6).
 
   The report notes the issue without docking points. **OPEN:** replace this rule with Joni's rulings when they arrive.
 - **AI use is flagged, never decided.** It's not an instruction breach when the file's template has no AI rule (C14).
@@ -62,7 +62,7 @@ What the rebuilt skill produces for each submission. Written 30 Nov 2026, before
 
 | Point | Depends on |
 |---|---|
-| Whole or half scores | Q12 |
-| How the "not penalised" template defects are scored (e.g. full marks, or the score with a note) | Q5, Q6, Q21 |
-| Where the result goes in real use (pasted into the scoring form, a results sheet, or chat only) | Q24, D6 |
-| Whether the Yes/No should be calibrated to a target pass rate | Q23 |
+| Whole or half scores | P12 |
+| How the "not penalised" template defects are scored (e.g. full marks, or the score with a note) | P5, P6, P21 |
+| Where the result goes in real use (pasted into the scoring form, a results sheet, or chat only) | P24, D6 |
+| Whether the Yes/No should be calibrated to a target pass rate | P23 |

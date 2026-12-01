@@ -9,11 +9,11 @@ How the test set is chosen, anonymised and checked. Written 26 November 2026. Co
 Read with counts only: no names, emails or comments were displayed. The export used for counting is now kept at `private/form-responses-2026-11-26.xlsx`: inside the project folder but git-ignored, never committed.
 
 - **240 responses**, 13 Nov 2025 to 19 Nov 2026, from **20 reviewers**.
-- **Recommendation:** 137 Yes (57%), 103 No. This doesn't fit Joni's "30% or less pass the assessment" (17 Nov); see Q23.
+- **Recommendation:** 137 Yes (57%), 103 No. This doesn't fit Joni's "30% or less pass the assessment" (17 Nov); see P23.
 - **141 responses date from Jul–Nov 2026.** The current template (with the AI rule) was last modified on 24 Aug 2026.
-- **Reviewers use half-points:** scores of 1.5 and 2.5 appear 14 times, although the form says "1 - no, 3 - perfect" (see Q12).
+- **Reviewers use half-points:** scores of 1.5 and 2.5 appear 14 times, although the form says "1 - no, 3 - perfect" (see P12).
 - **9 score cells contain text** (reviewer comments) instead of numbers, across 6 rows.
-- **A "Hired" tab has 15 rows**, possibly real hiring outcomes. Not opened (see Q20).
+- **A "Hired" tab has 15 rows**, possibly real hiring outcomes. Not opened (see P20).
 
 **Total score vs recommendation.** The total is the sum of the six question scores (6–18). It's our own measure; reviewers don't calculate it. Six rows with text scores are excluded:
 
@@ -61,8 +61,8 @@ The data is unbalanced, so sampling in proportion would give mostly near-perfect
 | Near-perfect (17–18, Yes) | 3 | Check it doesn't invent errors |
 | High score but No | 2 | Probably AI suspicion or sloppiness; tests the parts beyond correct answers |
 | Low score but Yes | 1 | A reviewer overrode the scores; useful edge case |
-| Flagged AI-use cases | 2 | The Aug 2026 thread (AI use spotted by a reviewer) and the Dec 2025 thread (suspected) (K11, Q17) |
-| Jeremy's 3 hand-graded assessments | (overlap) | Slot them into whichever groups they fit (K10, Q15) |
+| Flagged AI-use cases | 2 | The Aug 2026 thread (AI use spotted by a reviewer) and the Dec 2025 thread (suspected) (K11, P17) |
+| Jeremy's 3 hand-graded assessments | (overlap) | Slot them into whichever groups they fit (K10, P15) |
 
 **Rules for picking within each group:**
 
@@ -161,7 +161,7 @@ All three routes from §4 are covered.
 
 - one test case was dropped because its scores were entered wrongly (sub-104);
 - about 20 reviewers, trained by pairing, aren't calibrated against each other;
-- the form's "2" isn't defined (Q12).
+- the form's "2" isn't defined (P12).
 
 So the skill isn't expected to match every score exactly.
 
@@ -172,7 +172,7 @@ So the skill isn't expected to match every score exactly.
   - a list for human review: every score more than 1 point off, and every recommendation mismatch.
 - **Working vs held back:** run on the 13 working submissions while iterating (`--set working`). Use the 6 held-back ones (`--set held-back`) only for the final check.
 - **What gets committed:** skill outputs stay local (git-ignored, because they may quote candidates' written answers). Summaries saved with `--save` go to `tests/results/`, which is committed; they contain IDs and numbers only.
-- **A possible check pass (Q25):** you or Joni re-check the reviewer scores on the 19 before the final run, so the skill is measured against confirmed scores.
+- **A possible check pass (P25):** you or Joni re-check the reviewer scores on the 19 before the final run, so the skill is measured against confirmed scores.
 
 ---
 
@@ -260,8 +260,8 @@ The samples were chosen to test the procedure; they are not the test set.
 - **Decide check by check from what the file contains**, not from a single route label: pivot definitions, pivot records, chart objects, chart pictures, author metadata and Google markers.
 - **Report every check it couldn't run, and why**, in the "not verified" section.
 - **Never treat missing pivots or missing pivot data as hardcoding** unless the cells themselves show hardcoded values with no formulas.
-- This is the same Excel-vs-Google-Sheets problem reviewers have reported (D3, OQ6, Q9).
+- This is the same Excel-vs-Google-Sheets problem reviewers have reported (D3, OQ6, P9).
 
-**Where the files came from (C13):** 12 of the 19 were downloaded from Lisette's Drive copies, 3 from Slack attachments and 4 as Google Sheets exports. A Drive copy may have been rewritten if it was opened in Google Sheets, which would explain the chart pictures. So the test files may differ from what the candidate emailed. Treat route effects as properties of the copy reviewers actually see, and prefer original attachments when adding test files (Q9).
+**Where the files came from (C13):** 12 of the 19 were downloaded from Lisette's Drive copies, 3 from Slack attachments and 4 as Google Sheets exports. A Drive copy may have been rewritten if it was opened in Google Sheets, which would explain the chart pictures. So the test files may differ from what the candidate emailed. Treat route effects as properties of the copy reviewers actually see, and prefer original attachments when adding test files (P9).
 
 **Template version (C14):** 5 of the 19 (sub-101, 102, 112, 116, 120) were built on an older template. Compared with the current template, their instructions differ only in the missing **"Do not use AI" rule**, plus the old "Comlinkdata" brand name in some files. The Sprint comma, Q4 and 4b wording already match. The skill must not count AI use as an instruction breach for those candidates. `verdicts.csv` records this in the `template_variant` column, detected from the file. Drive keeps only the current revision of the template, so older versions can't be recovered.

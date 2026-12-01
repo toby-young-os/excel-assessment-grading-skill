@@ -1,6 +1,6 @@
 # PLAN: excel-assessment-grading rebuild
 
-Handover checklist. Anyone picking this up, human or AI, should be able to continue from here. Last updated 30 November 2026, after the pre-skill audit was merged (PR #2). **Stage 2 is ready to start.**
+Handover checklist. Anyone picking this up, human or AI, should be able to continue from here. Last updated 1 December 2026. **Stage 2 (rebuild brief) drafted on branch `brief`, awaiting Toby's review.**
 
 ## 1. What this project is
 
@@ -28,7 +28,8 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
    - Details: `notes/test-set-plan.md` §2a and §3.
 4. **Scripts print counts only.** No one should need to open a candidate's sheet or see a name to anonymise it.
 5. **Place names in the exercise data are not personal data.** They're exercise content; never alter them.
-6. **Staff names in `notes/` are acceptable for now** (Toby, 26 Nov). They're not acceptable in `tests/` or the skill.
+6. **Question codes:** Q1–Q6 are the exercise's questions; P1–P25 are the open questions in `notes/open-questions.md` (renamed from Q1–Q25 on 1 Dec).
+7. **Staff names in `notes/` are acceptable for now** (Toby, 26 Nov). They're not acceptable in `tests/` or the skill.
 
 ## 3. Where things are
 
@@ -46,13 +47,13 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 | `tests/outputs/` | The skill's structured result per submission (`<id>.json`); may quote candidates' answers | **No** |
 | `tests/results/` | Evaluation summaries from `evaluate.py --save` (IDs and numbers only) | Yes |
 | `private/` | Originals, `manifest.tsv` (ID ↔ form row ↔ candidate), `excluded.tsv`, `reviewers.tsv`, `staff.txt`, form export, `selection.csv` | **No**, on Toby's machine only |
-| `notes/excel-assessment-grading-review.md` | Toby's review of the original skill (the main reference) | Yes |
+| `notes/brief.md` | **The rebuild brief: the single reference for Stage 3** | Yes |
 | `notes/knowledge-inventory.md` | Every item needed (K), decisions (D), conflicts (C) | Yes |
-| `notes/open-questions.md` | Questions for Joni, Lisette, Jeremy, Allyson and Toby (Q1–Q25) | Yes |
+| `notes/open-questions.md` | Questions for Joni, Lisette, Jeremy, Allyson and Toby (P1–P25) | Yes |
 | `notes/output-spec.md` | Draft of the skill's report and structured result, used for evaluation | Yes |
 | `notes/template-defects.md` | 9 defects in the candidate template (TD-1…TD-9), to report to Joni | Yes |
 | `notes/test-set-plan.md` | Form statistics, sampling plan, anonymisation procedure, test set as built, file-route finding | Yes |
-| `notes/archive/` | Slack extracts (stakeholder replies, #excelassessment channel history) | Yes |
+| `notes/archive/` | Toby's original review of the old skill (`excel-assessment-grading-review.md`), and the Slack extracts (stakeholder replies, #excelassessment channel history) | Yes |
 
 **Someone without Toby's machine** won't have the git-ignored files. They need:
 
@@ -64,7 +65,7 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 
 ### Stage 0: Review and setup ✅
 
-- [x] Review the original skill (`notes/excel-assessment-grading-review.md`)
+- [x] Review the original skill (now `notes/archive/excel-assessment-grading-review.md`)
 - [x] Gather stakeholder input from Slack (`notes/archive/`)
 - [x] Build the knowledge inventory, conflicts log and open questions
 - [x] Download and compare the template and the 2021 key. Every number recomputes; nine template defects were found, including a **missing percent-change formula**
@@ -79,7 +80,7 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 - [x] Code the reviewers, replace pronouns, use month-only dates; full rescan of `tests/` clean
 - [x] Copy the original skill to `resources/old-skill/`
 - [x] Toby: push `test-set` and merge it into `main` (PR #1, 30 Nov); branch deleted
-- [ ] *Later, after consulting Jeremy and Joni:* add the 2 flagged AI-use cases (one spotted, one suspected; K11, Q17) and Jeremy's 3 hand-graded assessments (K10, Q15). Prefer the candidates' original attachments (C13)
+- [ ] *Later, after consulting Jeremy and Joni:* add the 2 flagged AI-use cases (one spotted, one suspected; K11, P17) and Jeremy's 3 hand-graded assessments (K10, P15). Prefer the candidates' original attachments (C13)
 
 ### Pre-skill audit ✅ (30 Nov, merged in PR #2)
 
@@ -87,29 +88,30 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 - [x] Correct the file-route finding: decide check by check from what the file contains (C11); record file provenance (C13), the older template (C14, new `template_variant` column in `verdicts.csv`) and the Sprint-only wording in the old key (C15)
 - [x] Extract the verbatim instructions to `excel-assessment-grading/references/exercise-instructions.md`
 - [x] Draft the output spec (`notes/output-spec.md`); write `tests/scripts/evaluate.py`; git-ignore `tests/outputs/`; add `tests/results/`
-- [x] Record how results will be judged given noisy reviewer scores (`test-set-plan.md` §2b, Q25)
+- [x] Record how results will be judged given noisy reviewer scores (`test-set-plan.md` §2b, P25)
 - [x] Fix stale and contradictory statements; rename the template defects TD-1…TD-9; put the codes in order
 - [x] Toby: review, commit, push and merge `audit-fixes` (PR #2, 30 Nov); branch deleted
 - [x] Recheck after merge: `main` matches GitHub, no candidate data tracked, scripts compile, local-only inputs present
 
-### Stage 2: Rebuild brief (**ready to start**)
+### Stage 2: Rebuild brief (drafted 1 Dec, awaiting review)
 
-Nothing blocks it: all materials needed for the brief are in the repo, and the open questions feed Stage 3, not the brief. Start from a fresh branch off `main`.
-
-- [ ] Create a branch (e.g. `brief`)
-- [ ] Write `notes/brief.md`, one document:
+- [x] Create a branch (`brief`)
+- [x] Write `notes/brief.md`, one document:
   - your review as the structure;
   - the Slack material and the reference findings;
   - links to the conflicts (C1–C15) and decisions (D1–D6);
   - Joni's weighting of the competencies (`notes/archive/excel-assessment-slack-responses.md` §8);
   - the file-check requirement (C11, as corrected 30 Nov), file provenance (C13), the older template (C14) and the Sprint-only wording (C15);
   - the output spec (`notes/output-spec.md`)
-- [ ] Don't inherit statements from the review that are now superseded: "the skill gives no score" (D1); "a Part B exists" (K5); gap 6 (C9); the installed path `/mnt/skills/plugins/...`; its §8 prompt (use PLAN §7 instead)
-- [ ] Reframe the review's gap 6: Q2 has no answer cells; check the Workbook 2 values (C9)
-- [ ] Move `notes/excel-assessment-grading-review.md` to `notes/archive/` (decision D5)
-- [ ] Toby reviews and commits
+- [x] Don't inherit statements from the review that are now superseded (brief §8): "the skill gives no score" (D1); "a Part B exists" (K5); gap 6 (C9); the installed path `/mnt/skills/plugins/...`; its §8 prompt (use PLAN §7 instead)
+- [x] Reframe the review's gap 6: Q2 has no answer cells; check the Workbook 2 values (C9; brief §6.2)
+- [x] Move `notes/excel-assessment-grading-review.md` to `notes/archive/` (decision D5), unchanged
+- [x] Set a default for each open question until it's answered (brief §9)
+- [ ] Toby reviews, commits, pushes and merges `brief`
 
 ### Stage 3: Rebuild the skill
+
+Follow `notes/brief.md` §11 (build sequence).
 
 - [ ] Use the `skill-creator` skill; keep the name `excel-assessment-grading`
 - [ ] `references/`:
@@ -127,26 +129,26 @@ Nothing blocks it: all materials needed for the brief are in the repo, and the o
 
 - [ ] Run the skill on the 13 working submissions; save each structured result to `tests/outputs/<id>.json`
 - [ ] Run `tests/scripts/evaluate.py --set working`: agreement per group and per question at three tolerances, plus a list for human review (`test-set-plan.md` §2b)
-- [ ] Decide Q25 (re-check reviewer scores before the final run)
+- [ ] Decide P25 (re-check reviewer scores before the final run)
 - [ ] Iterate, then a final check on the 6 held-back submissions (`--set held-back --save`)
 
 ### Stage 5: Package and hand over
 
 - [ ] Package `excel-assessment-grading.skill`; update the README
-- [ ] Send `notes/template-defects.md` to Joni (Q19)
-- [ ] Confirm the AI policy allows a skill that scores and recommends (Q1)
+- [ ] Send `notes/template-defects.md` to Joni (P19)
+- [ ] Confirm the AI policy allows a skill that scores and recommends (P1)
 
 ## 5. Waiting on people (see `notes/open-questions.md`)
 
 | Who | What | Questions |
 |---|---|---|
-| Toby | Internal AI policy for applicant assessment | Q1 |
-| Joni | Grading rulings: percent change (formula missing), Q6 "comparisons", Sprint-only cascade, no work shown, Excel vs Google Sheets, work placement | Q5–Q9, Q21, Q22 |
-| Joni | Model answers for 3a, 4a, an updated 4b and 5a; what a score of 2 means; success measures; the 57% vs "30% pass" question | Q2, Q11, Q12, Q23 |
-| Jeremy | His 4 screenshots and 3 hand-graded assessments | Q15 |
-| Lisette / Nizar | Permission to use the AI-use cases; a shared folder of submissions; keeping original emailed files | Q9, Q14, Q17 |
-| Joni | Use of the "Hired" tab; older form responses | Q13, Q20 |
-| Toby / Joni | Re-check the reviewer scores on the 19 test submissions? | Q25 |
+| Toby | Internal AI policy for applicant assessment | P1 |
+| Joni | Grading rulings: percent change (formula missing), Q6 "comparisons", Sprint-only cascade, no work shown, Excel vs Google Sheets, work placement | P5–P9, P21, P22 |
+| Joni | Model answers for 3a, 4a, an updated 4b and 5a; what a score of 2 means; success measures; the 57% vs "30% pass" question | P2, P11, P12, P23 |
+| Jeremy | His 4 screenshots and 3 hand-graded assessments | P15 |
+| Lisette / Nizar | Permission to use the AI-use cases; a shared folder of submissions; keeping original emailed files | P9, P14, P17 |
+| Joni | Use of the "Hired" tab; older form responses | P13, P20 |
+| Toby / Joni | Re-check the reviewer scores on the 19 test submissions? | P25 |
 
 **Stakeholder sync:** planned for Monday 30 Nov, **now delayed** (no new date yet). It's the best chance to clear the grading rulings and get the missing materials. Jeremy is free from midday only.
 
@@ -163,4 +165,4 @@ Nothing blocks it: all materials needed for the brief are in the repo, and the o
 
 ## 7. Prompt to resume in a new AI session
 
-> I'm continuing the rebuild of the `excel-assessment-grading` Claude skill in this repository. Read `PLAN.md` first, then `README.md`, `notes/knowledge-inventory.md` and `notes/open-questions.md`. Follow the working rules in PLAN.md §2: in particular, never commit or push without my review, and never put candidate data in git. We're at Stage 2: write the rebuild brief (`notes/brief.md`). Ask me before making any decisions listed as open.
+> I'm continuing the rebuild of the `excel-assessment-grading` Claude skill in this repository. Read `PLAN.md` first (§4 shows the current stage), then `notes/brief.md` (the single reference for building the skill), `README.md`, `notes/knowledge-inventory.md` and `notes/open-questions.md`. Follow the working rules in PLAN.md §2: in particular, never commit or push without my review, and never put candidate data in git. Ask me before making any decisions listed as open; until they're answered, use the defaults in brief §9.
