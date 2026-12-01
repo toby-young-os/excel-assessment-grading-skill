@@ -37,7 +37,7 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 |---|---|---|
 | `PLAN.md` | This file | Yes |
 | `README.md` | Layout, data rules, how to anonymise and rebuild the test set | Yes |
-| `excel-assessment-grading/` | **The new skill** (what ships). No `SKILL.md` yet; `references/` holds `exercise-instructions.md` (verbatim candidate instructions) and `answer-key.md` (expected answers and diagnostics); `scripts/` is empty | Yes |
+| `excel-assessment-grading/` | **The new skill** (what ships). No `SKILL.md` yet; `references/` holds `exercise-instructions.md` and `answer-key.md`; `scripts/` holds `xlsx_reader.py`, `verify.py` and `dump.py` | Yes |
 | `resources/old-skill/excel-assessment-grading/` | Unmodified copy of the original skill, for reference | Yes |
 | `resources/answer-key-2021-05-31.xlsx` | 2021 answer key ("DO NOT DISTRIBUTE"; ask Joni for a copy) | **No** |
 | `templates/exercise-template-2026-08-24.xlsx` | Current candidate template (Drive link in README) | **No** |
@@ -118,10 +118,10 @@ Follow `notes/brief.md` §11 (build sequence).
   - [x] a rebuilt `answer-key.md` (1 Dec, branch `stage3`): every figure recomputed from the template by `tests/scripts/verify_answer_key.py`, with the C8, C15 and 4b corrections; awaiting review
   - [x] the exact exercise instructions (`references/exercise-instructions.md`, done 30 Nov). D2 can still decide to also fetch the live template at run time
   - reword the client scope (C15): client = Sprint; data = all carriers
-- [ ] `scripts/`:
-  - verification rewritten from `verify_candidate.py`, hardened against the review's §3 list;
-  - per-file capability checks (pivot definitions, pivot records, chart objects, chart pictures, Google markers) and template-variant detection, adapted from `tests/scripts/build_test_set.py` (C11, C14);
-  - dump script and shared helpers, with a proper XML parser
+- [x] `scripts/` (1 Dec, branch `stage3`; standard library only, tested on the 13 working submissions; awaiting review):
+  - `xlsx_reader.py`: reads the file with a real XML parser, never re-saves it (cells, hidden rows, filters, text boxes, charts with cached values, chart pictures, pivots and their caches, Excel tables, properties, Google markers)
+  - `verify.py`: recomputes every answer from the candidate's own data and checks Q1–Q6, charts (with cell fallback when a chart stores no values), Q2/Q6 workings, pivots, formulas, written answers, file checks and template variant (C11, C14); lists what couldn't be checked. Diagnoses common mistakes (Sprint-only filter, missing population filter, wrong unit, wrong share definitions, values belonging to another market, the formula used on the candidate's own values)
+  - `dump.py`: a readable text dump (answers tab in full; large tabs summarised)
 - [ ] Output as in `notes/output-spec.md`: Q1–Q6 scores 1–3, comments, Yes/No, traced root causes, AI-use concern, file checks and a "not verified" section, plus the structured JSON result
 - [ ] Decide D2 (fetch the instructions at run time, or build them in) and D6 (anonymise before grading)
 
