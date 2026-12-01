@@ -10,13 +10,13 @@ A Claude skill that grades a candidate's completed Opensignal Excel exercise (Pa
 
 | Path | What it holds |
 |---|---|
-| `excel-assessment-grading/` | The skill itself: `SKILL.md` (to be written), `references/` (`exercise-instructions.md`: the verbatim candidate instructions), `scripts/`. Only this folder ships to reviewers |
+| `excel-assessment-grading/` | The skill itself: `SKILL.md` (to be written), `references/` (`exercise-instructions.md`: the verbatim candidate instructions; `answer-key.md`: expected answers and wrong-path figures), `scripts/`. Only this folder ships to reviewers |
 | `resources/` | Source material the skill is built from: the 2021 answer key (git-ignored) and `old-skill/`, an unmodified copy of the original `excel-assessment-grading` skill (by Jeremy White) for reference during the rebuild |
 | `templates/` | The candidate exercise template, dated; older versions go in `templates/archive/` |
 | `tests/inputs/` | Anonymised submissions (`submissions/`, git-ignored) and reviewer verdicts (`verdicts.csv`) |
 | `tests/outputs/` | The skill's structured result per submission (`<id>.json`, see `notes/output-spec.md`). Git-ignored: may quote candidates' answers |
 | `tests/results/` | Evaluation summaries from `evaluate.py --save` (IDs and numbers only; committed) |
-| `tests/scripts/` | `survey_xlsx.py` (where personal data sits; counts only), `anonymise_xlsx.py` (replace and verify), `select_test_set.py` (pick the test set from the form export), `build_test_set.py` (anonymise the picks and write `verdicts.csv`) and `evaluate.py` (compare skill results with reviewer verdicts) |
+| `tests/scripts/` | `survey_xlsx.py` (where personal data sits; counts only), `anonymise_xlsx.py` (replace and verify), `select_test_set.py` (pick the test set from the form export), `build_test_set.py` (anonymise the picks and write `verdicts.csv`), `evaluate.py` (compare skill results with reviewer verdicts) and `verify_answer_key.py` (recompute every figure in the skill's answer key from the template) |
 | `private/` | Git-ignored: `originals/`, `manifest.tsv` (ID ↔ candidate), `excluded.tsv`, `reviewers.tsv` (reviewer code ↔ name), `staff.txt` (coordinator names to scrub), `sources.tsv`, `selection.csv`, the form export. Never commit; move outside the repo if you prefer |
 | `notes/` | **`brief.md` (the rebuild brief, start here for Stage 3)**, knowledge inventory, open questions, template defects, test-set plan, output spec; `notes/archive/` holds the original review and the Slack extracts |
 

@@ -37,7 +37,7 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 |---|---|---|
 | `PLAN.md` | This file | Yes |
 | `README.md` | Layout, data rules, how to anonymise and rebuild the test set | Yes |
-| `excel-assessment-grading/` | **The new skill** (what ships). No `SKILL.md` yet; `references/exercise-instructions.md` holds the verbatim candidate instructions; `scripts/` is empty | Yes |
+| `excel-assessment-grading/` | **The new skill** (what ships). No `SKILL.md` yet; `references/` holds `exercise-instructions.md` (verbatim candidate instructions) and `answer-key.md` (expected answers and diagnostics); `scripts/` is empty | Yes |
 | `resources/old-skill/excel-assessment-grading/` | Unmodified copy of the original skill, for reference | Yes |
 | `resources/answer-key-2021-05-31.xlsx` | 2021 answer key ("DO NOT DISTRIBUTE"; ask Joni for a copy) | **No** |
 | `templates/exercise-template-2026-08-24.xlsx` | Current candidate template (Drive link in README) | **No** |
@@ -115,7 +115,7 @@ Follow `notes/brief.md` §11 (build sequence).
 
 - [ ] Use the `skill-creator` skill; keep the name `excel-assessment-grading`
 - [ ] `references/`:
-  - a rebuilt `answer-key.md`, salvaging the old one's "wrong path" figures;
+  - [x] a rebuilt `answer-key.md` (1 Dec, branch `stage3`): every figure recomputed from the template by `tests/scripts/verify_answer_key.py`, with the C8, C15 and 4b corrections; awaiting review
   - [x] the exact exercise instructions (`references/exercise-instructions.md`, done 30 Nov). D2 can still decide to also fetch the live template at run time
   - reword the client scope (C15): client = Sprint; data = all carriers
 - [ ] `scripts/`:
