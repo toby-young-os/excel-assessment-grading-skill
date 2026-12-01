@@ -55,7 +55,7 @@ What the rebuilt skill produces for each submission. Written 30 Nov 2026, before
   - the number of Q6 comparisons (TD-6, P6).
 
   The report notes the issue without docking points. **OPEN:** replace this rule with Joni's rulings when they arrive.
-- **AI use is flagged, never decided.** It's not an instruction breach when the file's template has no AI rule (C14).
+- **AI use is flagged, never decided, and never changes the scores or the recommendation (D7).** A medium or high concern opens the report with a marked line. It's not an instruction breach when the file's template has no AI rule (C14).
 - **No candidate names in the structured result.** Use the supplied label.
 
 ## 4. Open points

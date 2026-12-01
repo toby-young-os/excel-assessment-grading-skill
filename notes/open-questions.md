@@ -56,6 +56,7 @@ For Toby to review. Nothing here has been posted to Slack. Open questions are nu
 
 | Question | Answer | Date |
 |---|---|---|
+| Does AI-use concern affect scores or the recommendation? | No (D7). Scores and Yes/No are based on the work alone; a medium or high concern is highlighted at the top of the report for the reviewer to decide | 1 Dec (Toby) |
 | Tracer or scorer? | Both: trace mistakes as now, and act as a first-pass grader that scores and recommends | 26 Nov (Toby) |
 | Archive the review file? | Yes, once the brief is written | 26 Nov (Toby) |
 | Post questions in Slack? | No. Open questions go in this file | 26 Nov (Toby) |

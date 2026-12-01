@@ -127,6 +127,7 @@ Follow `notes/brief.md` §11 (build sequence).
 
 ### Stage 4: Evaluate
 
+- [x] Quick run, iteration 1 (1 Dec; 6 submissions, with and without the skill): test statements 36/36 with vs 18/36 without; Yes/No agreement with reviewers 4/6 vs 3/6; scores within 1 point 36/36 vs 35/36. Toby reviewed with no comments. Changes since: AI-use concern never affects scores or recommendation (D7); `verify.py` reads written answers typed into cells and no longer matches sentences as market names
 - [ ] Run the skill on the 13 working submissions; save each structured result to `tests/outputs/<id>.json`
 - [ ] Run `tests/scripts/evaluate.py --set working`: agreement per group and per question at three tolerances, plus a list for human review (`test-set-plan.md` §2b)
 - [ ] Decide P25 (re-check reviewer scores before the final run)

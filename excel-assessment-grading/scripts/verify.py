@@ -246,7 +246,8 @@ class Names:
 
     def match_cma(self, text):
         n = norm(text)
-        if not n:
+        # Market names are short; long text is a sentence (e.g. a written answer typed into a cell).
+        if not n or len(str(text)) > 70 or len(n.split()) > 9:
             return None
         if n in self.cmas:
             return self.cmas[n]
@@ -262,6 +263,8 @@ class Names:
 
     def match_sub(self, text):
         n = norm(text)
+        if len(str(text)) > 70:
+            return None
         if n in self.subs:
             return self.subs[n]
         c = [v for k, v in self.subs.items() if k.startswith(n) or n.startswith(k)] if len(n) > 4 else []
@@ -687,14 +690,33 @@ def check_written(wb, sheet, labels, with_text=True):
     if not sheet:
         return {"status": "no answers sheet"}
     boxes = sorted([o for o in wb.drawing_objects(sheet) if o["type"] == "textbox"], key=lambda o: (o["row"] or 0))
-    slots, current, q6row = defaultdict(list), None, labels.get("6")
+    q6row, q3row = labels.get("6"), labels.get("3")
     prompt_re = re.compile(r"^\s*(3a|3b|4a|4b|5a)\)", re.I)
+    # Prompt positions (from the template's prompt text boxes, or prompt text typed in cells).
+    prompts = [(b["row"] or 0, prompt_re.match(b["text"]).group(1).lower()) for b in boxes if prompt_re.match(b["text"])]
+    # Written answers can also be typed into cells: long text on the answers tab below Q3's label.
+    cell_answers = []
+    for c in wb.cells(sheet)["cells"]:
+        if isinstance(c.value, str) and not c.formula:
+            if prompt_re.match(c.value):
+                prompts.append((c.row, prompt_re.match(c.value).group(1).lower()))
+            elif len(c.value.strip()) >= 40 and len(c.value.split()) >= 8 and (q3row is None or c.row > q3row) \
+                    and not re.match(r"^\s*[1-6]\)", c.value):
+                cell_answers.append({"type": "cell", "row": c.row, "ref": c.ref, "text": c.value.strip()})
+    prompts.sort()
+
+    def slot_for(row):
+        if q6row and row >= q6row:
+            return "q6_commentary"
+        before = [p for r, p in prompts if r <= row]
+        return before[-1] if before else "unassigned"
+
+    slots = defaultdict(list)
     for b in boxes:
-        m = prompt_re.match(b["text"])
-        if m:
-            current = m.group(1).lower(); continue
-        slot = "q6_commentary" if q6row and (b["row"] or 0) >= q6row else (current or "unassigned")
-        slots[slot].append(b)
+        if not prompt_re.match(b["text"]):
+            slots[slot_for(b["row"] or 0)].append(b)
+    for c in cell_answers:
+        slots[slot_for(c["row"])].append(c)
     out = {}
     for slot in ("3a", "3b", "4a", "4b", "5a", "q6_commentary", "unassigned"):
         bs = slots.get(slot, [])
@@ -702,7 +724,8 @@ def check_written(wb, sheet, labels, with_text=True):
         placeholder = bool(text) and norm(text).startswith(PLACEHOLDERS) and len(text) < 40
         words = len(text.split()) if text and not placeholder else 0
         entry = {"present": bool(words), "placeholder_left": placeholder, "words": words,
-                 "rows": [b["row"] for b in bs]}
+                 "rows": [b["row"] for b in bs],
+                 "sources": sorted({("cell " + b["ref"]) if b["type"] == "cell" else "text box" for b in bs})}
         if with_text and words:
             entry["text"] = text
         if bs or slot not in ("unassigned",):
@@ -845,7 +868,8 @@ def summary(r):
                      + (f" | {it['diagnosis']}" if it.get("diagnosis") else ""))
         L.append(f"   expected: " + "; ".join(f"{n} {v}%" for n, v in r["expected_q3"]))
         q4i = r["q4"]["items"]
-        L.append(f"\n== Q4: {r['q4']['rows_found']} rows; {sum(1 for it in q4i if it.get('in_expected_five'))}/5 are the expected markets; "
+        L.append(f"\n== Q4 (market names as written on the Answers tab): {r['q4']['rows_found']} rows; "
+                 f"{sum(1 for it in q4i if it.get('in_expected_five'))}/5 are the expected markets; "
                  f"Aug values consistent with Q3: {r.get('q3_q4_aug_consistent')}")
         for it in q4i:
             L.append(f"   {it.get('cma') or it.get('wrong_unit_subregion')}: values {it.get('values')} | Jul ok {it.get('jul_matches')}, "
@@ -871,11 +895,13 @@ def summary(r):
         L.append(f"   longest: {x['sheet']}!{x['cell']} ({x['length']} chars) {x['formula'][:160]}")
     L.append(f"   typed numbers outside pivots (by tab): {f['typed_numbers_outside_pivots']}")
     w = r["written_answers"]
-    L.append(f"\n== Written answers")
-    for k in ("3a", "3b", "4a", "4b", "5a", "q6_commentary"):
+    L.append(f"\n== Written answers (assigned to a question by position on the Answers tab; read them to confirm)")
+    for k in ("3a", "3b", "4a", "4b", "5a", "q6_commentary", "unassigned"):
         e = w.get(k, {})
+        if k == "unassigned" and not e.get("present"):
+            continue
         L.append(f"   {k}: {'present' if e.get('present') else ('placeholder left' if e.get('placeholder_left') else 'missing')}"
-                 f" ({e.get('words', 0)} words)")
+                 f" ({e.get('words', 0)} words{'; from ' + ', '.join(e['sources']) if e.get('sources') else ''})")
         if e.get("text"):
             L.append("      " + e["text"].replace("\n", "\n      "))
     L.append(f"   near-identical answers: {w.get('near_identical') or 'none'} | style counts: {w.get('style_counts')}")

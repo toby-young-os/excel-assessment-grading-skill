@@ -184,6 +184,8 @@ Missing commentary isn't an error (it's optional), but mention an empty text box
 
 **Flag possible AI use; never decide it.** Give the strongest evidence, or say plainly that you found none.
 
+**AI-use concern never changes the scores or the recommendation.** Score every question and make the recommendation exactly as if no concern existed. A suspicion is not evidence of a skills gap, and the decision about AI use belongs to the human reviewer, who reads your evidence and decides. What a concern *does* change is how prominently you show it: a medium or high concern goes at the very top of the report (see "Report format"), so it can't be missed.
+
 **Signals:**
 
 - formulas far more complex than the task needs (`verify.py` lists the longest ones and any advanced functions: LET, LAMBDA, FILTER with CHOOSECOLS or VSTACK, and so on);
@@ -224,12 +226,18 @@ A suggestion for the reviewer, reasoned in the order reviewers weigh things: **c
   - many careless errors across questions.
 - **Usually Yes:** sound concepts with one or two recoverable slips, or minor Excel or formatting issues. These are "trainable".
 - **The tiebreaker on borderline work:** written quality and sanity checking.
-- **A high AI-use concern** should be stated next to the recommendation, so the reviewer can weigh it.
+- **AI-use concern is not a factor.** The recommendation is based on the work alone. A medium or high concern is highlighted separately at the top of the report for the reviewer to weigh; don't fold it into the Yes/No or its reason.
 - **Don't aim for a pass rate.** Judge each submission on its own.
 
 ## Report format
 
 Write in plain language, factual and neutral toward the candidate. Be exact with numbers and cell references, and skip anything that didn't need flagging.
+
+**If the AI-use concern is medium or high,** open the report with one clearly marked line, before anything else:
+
+> **AI-use concern: HIGH** (or MEDIUM). See the AI-use section for the evidence. Scores and recommendation are not affected; the reviewer decides.
+
+With no or low concern, there's no opening line; the AI-use section covers it.
 
 1. **Bottom line** (2–4 sentences): the overall picture across the four competencies, and the suggested recommendation with its main reason.
 2. **Scores:** a table with one row per question: score (1–3), and a short note on what went wrong or "Correct". For misses, say whether it's isolated, a knock-on effect, or recurring.

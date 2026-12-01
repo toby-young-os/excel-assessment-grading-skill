@@ -227,6 +227,7 @@ Carry over the original skill's guidance, which is good, with these changes:
   - generic or overly specific LLM-style phrasing.
 - **Counter-signals:** report them for balance.
 - **Output:** a concern level (none / low / medium / high) with exact quotes or cell references. **Flag, never decide.**
+- **No effect on grading (D7, 1 Dec):** the concern never changes the scores or the recommendation. A medium or high concern is highlighted at the top of the report for the reviewer.
 - **The template variant changes how it's framed (C14):** with no AI rule in the file, it isn't an instruction breach.
 - **No baseline yet (gap 5):** the two flagged AI-use cases (K11, P17) will be added to the test set later. Until then, keep the flags cautious.
 

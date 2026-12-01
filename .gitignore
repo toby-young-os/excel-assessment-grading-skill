@@ -63,3 +63,6 @@ venv/
 Thumbs.db
 .idea/
 .vscode/
+
+# skill-creator run results (reports quote candidates' anonymised answers)
+tests/skill-evals-workspace/
