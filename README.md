@@ -4,13 +4,13 @@ A Claude skill that grades a candidate's completed Opensignal Excel exercise (Pa
 
 **Start here:** `PLAN.md` has the checklist of what's done and what's next, the working rules, and a prompt to resume in a new AI session.
 
-**Status:** rebuild in progress. The materials are gathered, the test set is built (19 submissions) and the evaluation tooling is ready; `SKILL.md` hasn't been written yet. See `PLAN.md` for the current state.
+**Status:** rebuild in progress. The materials are gathered, the test set is built (19 submissions) and the evaluation tooling is ready; a first `SKILL.md` is drafted and about to be evaluated. See `PLAN.md` for the current state.
 
 ## Layout
 
 | Path | What it holds |
 |---|---|
-| `excel-assessment-grading/` | The skill itself: `SKILL.md` (to be written), `references/` (`exercise-instructions.md`: the verbatim candidate instructions; `answer-key.md`: expected answers and wrong-path figures), `scripts/` (`verify.py`: checks a submission; `dump.py`: text dump; `xlsx_reader.py`: shared reader; standard library only). Only this folder ships to reviewers |
+| `excel-assessment-grading/` | The skill itself: `SKILL.md` (draft, under evaluation), `references/` (`exercise-instructions.md`: the verbatim candidate instructions; `answer-key.md`: expected answers and wrong-path figures), `scripts/` (`verify.py`: checks a submission; `dump.py`: text dump; `xlsx_reader.py`: shared reader; standard library only). Only this folder ships to reviewers |
 | `resources/` | Source material the skill is built from: the 2021 answer key (git-ignored) and `old-skill/`, an unmodified copy of the original `excel-assessment-grading` skill (by Jeremy White) for reference during the rebuild |
 | `templates/` | The candidate exercise template, dated; older versions go in `templates/archive/` |
 | `tests/inputs/` | Anonymised submissions (`submissions/`, git-ignored) and reviewer verdicts (`verdicts.csv`) |

@@ -122,7 +122,7 @@ Follow `notes/brief.md` §11 (build sequence).
   - `xlsx_reader.py`: reads the file with a real XML parser, never re-saves it (cells, hidden rows, filters, text boxes, charts with cached values, chart pictures, pivots and their caches, Excel tables, properties, Google markers)
   - `verify.py`: recomputes every answer from the candidate's own data and checks Q1–Q6, charts (with cell fallback when a chart stores no values), Q2/Q6 workings, pivots, formulas, written answers, file checks and template variant (C11, C14); lists what couldn't be checked. Diagnoses common mistakes (Sprint-only filter, missing population filter, wrong unit, wrong share definitions, values belonging to another market, the formula used on the candidate's own values)
   - `dump.py`: a readable text dump (answers tab in full; large tabs summarised)
-- [ ] Output as in `notes/output-spec.md`: Q1–Q6 scores 1–3, comments, Yes/No, traced root causes, AI-use concern, file checks and a "not verified" section, plus the structured JSON result
+- [x] `SKILL.md` (1 Dec, branch `stage3`; 262 lines; passes skill-creator validation; awaiting review): workflow, file-content rules (C11, C14), template-defect defaults (brief §9), error rules, scoring guide per question, written answers, Q6, AI-use flags, recommendation, report format and the structured JSON result from `notes/output-spec.md`
 - [ ] Decide D2 (fetch the instructions at run time, or build them in) and D6 (anonymise before grading)
 
 ### Stage 4: Evaluate
