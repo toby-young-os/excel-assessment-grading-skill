@@ -3,7 +3,7 @@
 
 Inputs:
     tests/inputs/verdicts.csv        reviewer scores and recommendation per submission
-    tests/outputs/<id>.json          the skill's structured result (notes/output-spec.md)
+    tests/outputs/<id>.json          the skill's structured result (the JSON block in SKILL.md; post_run.py writes these)
 
 Output:
     A markdown summary (IDs and numbers only, no candidate text) printed and, with --save,

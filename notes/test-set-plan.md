@@ -1,77 +1,45 @@
 # Test set plan: excel-assessment-grading rebuild
 
-How the test set is chosen, anonymised and checked. Written 26 November 2026. Codes (K, C, Q) refer to `knowledge-inventory.md` and `open-questions.md`.
+How the test set was chosen, anonymised and checked, and how results are judged. Written 26 November 2026 and condensed on 1 Dec, once the set was built. The full original sampling plan and per-question score counts are in git history (commit `5979010`). Codes (K, C, P) refer to `knowledge-inventory.md` and `open-questions.md`.
 
 ---
 
 ## 1. Source data: the scoring form responses (K7)
 
-Read with counts only: no names, emails or comments were displayed. The export used for counting is now kept at `private/form-responses-2026-11-26.xlsx`: inside the project folder but git-ignored, never committed.
+This was read with counts only. The export is at `private/form-responses-2026-11-26.xlsx` (git-ignored).
 
-- **240 responses**, 13 Nov 2025 to 19 Nov 2026, from **20 reviewers**.
-- **Recommendation:** 137 Yes (57%), 103 No. This doesn't fit Joni's "30% or less pass the assessment" (17 Nov); see P23.
-- **141 responses date from Jul–Nov 2026.** The current template (with the AI rule) was last modified on 24 Aug 2026.
-- **Reviewers use half-points:** scores of 1.5 and 2.5 appear 14 times, although the form says "1 - no, 3 - perfect" (see P12).
-- **9 score cells contain text** (reviewer comments) instead of numbers, across 6 rows.
-- **A "Hired" tab has 15 rows**, possibly real hiring outcomes. Not opened (see P20).
+- **Size:** 240 responses (13 Nov 2025 – 19 Nov 2026) from 20 reviewers. 141 date from Jul–Nov 2026.
+- **Recommendations:** 137 Yes (57%), 103 No. This doesn't fit Joni's "30% or less pass", but that no longer matters: each submission is judged on its own merit (P23 dropped).
+- **Scores:** reviewers use half-points (1.5 and 2.5, 14 times) although the form says "1 - no, 3 - perfect" (P12). Q1 has the most 1s; Q4–Q6 have the most partial scores.
+- **Not opened:** a "Hired" tab with 15 rows (P20 dropped: not relevant).
 
-**Total score vs recommendation.** The total is the sum of the six question scores (6–18). It's our own measure; reviewers don't calculate it. Six rows with text scores are excluded:
+**Total score (our own sum, 6–18) vs recommendation:**
 
 | Total | No | Yes | Reading |
 |---|---|---|---|
-| 6–8 | 31 | 2 | Clear fail |
-| 9–11 | 32 | 1 | Clear fail |
+| 6–11 | 63 | 3 | Clear fail |
 | 12–14 | 26 | 27 | **Borderline: an even split** |
 | 15–16 | 6 | 36 | Strong |
-| 17 | 5 | 25 | Near-perfect |
-| 18 | 1 | 42 | Perfect |
-| **All** | 101 | 133 | |
+| 17–18 | 6 | 67 | Near-perfect |
 
-**Per-question score counts** (1 / 2 / 3; half-points omitted):
-
-| Question | 1 | 2 | 3 |
-|---|---|---|---|
-| Q1 | 74 | 45 | 121 |
-| Q2 | 44 | 36 | 157 |
-| Q3 | 52 | 34 | 150 |
-| Q4 | 52 | 69 | 113 |
-| Q5 | 62 | 71 | 100 |
-| Q6 | 56 | 80 | 98 |
-
-Q1 (filtering) has the most 1s. Q4 to Q6 have the most partial scores.
-
-**Notable cases:**
-
-- 12 candidates scored 15 or more but got a No. The likely reasons are suspected AI use or sloppy work.
-- 3 candidates scored 11 or less but got a Yes.
+12 candidates scored 15+ but got a No (likely AI suspicion or sloppy work); 3 scored 11 or less but got a Yes.
 
 ---
 
-## 2. Sampling plan (about 20 submissions)
+## 2. Sampling approach
 
-*This was the original plan. What was actually built is in §2a: 19 submissions, no AI-use or hand-graded cases yet, and no "low score but Yes" group.*
+The data is unbalanced, so the set was sampled deliberately by group rather than in proportion: fail, borderline Yes and No, strong, top, and high-score-but-No.
 
-The data is unbalanced, so sampling in proportion would give mostly near-perfect submissions and miss the cases that test judgement. Sample deliberately by group:
+The rules:
 
-| Group | Count | Why |
-|---|---|---|
-| Clear fail (6–11, No) | 4 | Pick different root causes: Sprint-only cascade, wrong win share metric, no work shown |
-| Borderline (12–14) | 6, split 3 Yes / 3 No | The hardest calls, where a first-pass grader adds most value |
-| Strong (15–16, Yes) | 3 | Check the skill doesn't over-penalise small slips |
-| Near-perfect (17–18, Yes) | 3 | Check it doesn't invent errors |
-| High score but No | 2 | Probably AI suspicion or sloppiness; tests the parts beyond correct answers |
-| Low score but Yes | 1 | A reviewer overrode the scores; useful edge case |
-| Flagged AI-use cases | 2 | The Aug 2026 thread (AI use spotted by a reviewer) and the Dec 2025 thread (suspected) (K11, P17) |
-| Jeremy's 3 hand-graded assessments | (overlap) | Slot them into whichever groups they fit (K10, P15) |
+- prefer submissions after Aug 2026;
+- at most 2 per reviewer;
+- cover every route a file can arrive by;
+- hold about 6 back for a final check.
 
-**Rules for picking within each group:**
+The planned "low score but Yes" group was dropped as a score-entry error (§2a). The AI-use cases and Jeremy's hand-graded assessments are still to be added (K10, K11).
 
-1. **Prefer submissions from after Aug 2026**, so they match the current template.
-2. **No more than 2 per reviewer**, so no single reviewer's leniency or strictness skews the set.
-3. **Cover every route a file can arrive by:** native Excel, Google Sheets export, and Excel file stored in Drive (see section 4).
-4. **Keep about 6 of the 20 back** for a final check, so the skill isn't tuned to the very examples it's tested on.
-
-**When reporting results**, measure agreement for each group and each question, not overall. Because 57% of verdicts are Yes, a skill that says Yes to everything would still look 57% accurate.
+**When reporting results**, measure agreement per group and per question. Because 57% of verdicts are Yes, a skill that always says Yes would look 57% accurate.
 
 ---
 
@@ -79,7 +47,7 @@ The data is unbalanced, so sampling in proportion would give mostly near-perfect
 
 Toby decided on **exactly 20** submissions. The two flagged AI-use cases (one spotted, one suspected) and Jeremy's three hand-graded assessments will be added later, after consulting Jeremy and Joni. "High score but No" was raised to 3 as the best stand-in for AI-suspected cases until then.
 
-**Amended to 19 (Toby, 26 Nov):** the one "low score but Yes" submission was removed as an outlier, and the group was dropped. The reviewer's note shows the scores were entered wrongly: the reviewer meant 3s, not 1s. The other two "low score but Yes" reviews in the form are likely data-entry errors too, so the pattern isn't treated as a genuine judgement. The exclusion is recorded in `private/excluded.tsv`. `select_test_set.py` is unchanged, so the original selection still reproduces.
+**Amended to 19 (Toby, 26 Nov):** the one "low score but Yes" submission was removed as an outlier, and the group was dropped. The reviewer's note shows the scores were entered wrongly: the reviewer meant 3s, not 1s. The other two "low score but Yes" reviews in the form are likely data-entry errors too, so the pattern isn't treated as a genuine judgement. The exclusion was recorded in `private/excluded.tsv` (deleted 1 Dec; this note is the record).
 
 | Group | Count | Held back |
 |---|---|---|
@@ -99,7 +67,7 @@ Toby decided on **exactly 20** submissions. The two flagged AI-use cases (one sp
   - the six scores, the total and the recommendation
   - the reviewer comments, anonymised
 - **Submissions (git-ignored):** `tests/inputs/submissions/sub-101.xlsx` to `sub-120.xlsx`, with no `sub-104` (excluded). IDs were assigned in shuffled order, so an ID doesn't reveal the group.
-- **Private (git-ignored `private/`):** the manifest (ID ↔ form row ↔ candidate), `excluded.tsv`, `reviewers.tsv` (reviewer code ↔ name), the originals, the form export and the selection.
+- **Private (git-ignored `private/`):** the manifest (ID ↔ form row ↔ candidate), `reviewers.tsv` (reviewer code ↔ name), `staff.txt`, the originals and the form export.
 
 **How the verdict comments are anonymised (added 26 Nov):**
 
@@ -113,7 +81,7 @@ Toby decided on **exactly 20** submissions. The two flagged AI-use cases (one sp
 - **Titles** such as Mr/Ms followed by a name become `[CANDIDATE]`.
 - **A scan for other identifying details** (universities, employers, emails, phone numbers, URLs) found none.
 
-**Scripts:** `tests/scripts/select_test_set.py` made the first 20 picks, and `build_test_set.py` anonymises the final set and writes the verdicts. **`private/manifest.tsv` is what defines the test set.** The script reproduces only the first picks (seed 26), not the four manual replacements or the sub-104 exclusion. The selection rules were:
+**Scripts:** `select_test_set.py` (removed 1 Dec; in git history at commit `5979010`) made the first 20 picks with seed 26. `build_test_set.py` anonymises the final set and writes the verdicts. **`private/manifest.tsv` is what defines the test set**, including the four manual replacements and the sub-104 exclusion. The selection rules were:
 
 - half-point totals fall into the band below;
 - the scarcest groups are filled first;
@@ -165,14 +133,14 @@ All three routes from §4 are covered.
 
 So the skill isn't expected to match every score exactly.
 
-- **The tool:** `tests/scripts/evaluate.py` compares the skill's structured results (`tests/outputs/<id>.json`, format in `notes/output-spec.md`) with `verdicts.csv`.
+- **The tool:** `tests/scripts/evaluate.py` compares the skill's structured results (`tests/outputs/<id>.json`, the JSON block defined in `SKILL.md`, written by `post_run.py`) with `verdicts.csv`.
 - **What it reports:**
   - Yes/No agreement, overall and per group;
   - per-question agreement at three tolerances (exact, within 0.5, within 1), plus the mean difference;
   - a list for human review: every score more than 1 point off, and every recommendation mismatch.
-- **Working vs held back:** run on the 13 working submissions while iterating (`--set working`). Use the 6 held-back ones (`--set held-back`) only for the final check.
+- **Working vs held back:** run on the 13 working submissions while iterating (`--set working`). The 6 held-back ones (`--set held-back`) were used for the final check on 1 Dec, and shouldn't be tuned on.
 - **What gets committed:** skill outputs stay local (git-ignored, because they may quote candidates' written answers). Summaries saved with `--save` go to `tests/results/`, which is committed; they contain IDs and numbers only.
-- **A possible check pass (P25):** you or Joni re-check the reviewer scores on the 19 before the final run, so the skill is measured against confirmed scores.
+- **Reviewer scores are taken as given** (P25 dropped, 2 Dec): they are the reviewers' decisions, so the skill is measured against them as they stand.
 
 ---
 
@@ -180,7 +148,7 @@ So the skill isn't expected to match every score exactly.
 
 **Scripts** (in `tests/scripts/`):
 
-- **`survey_xlsx.py`:** reports where personal data could sit in a submission. Counts only.
+- **`survey_xlsx.py`** (removed 1 Dec; in git history at commit `5979010`): reported where personal data could sit in a submission. Counts only.
 - **`anonymise_xlsx.py`:** replaces identity data and verifies the result. Counts only.
 
 **Policy (option C, agreed 26 Nov):** replace identity data, never empty it. Several identity fields are also evidence of how the candidate worked (desktop Excel vs Google Sheets, pivots refreshed locally, OS and folder), so they must keep their shape.
@@ -264,4 +232,4 @@ The samples were chosen to test the procedure; they are not the test set.
 
 **Where the files came from (C13):** 12 of the 19 were downloaded from Lisette's Drive copies, 3 from Slack attachments and 4 as Google Sheets exports. A Drive copy may have been rewritten if it was opened in Google Sheets, which would explain the chart pictures. So the test files may differ from what the candidate emailed. Treat route effects as properties of the copy reviewers actually see, and prefer original attachments when adding test files (P9).
 
-**Template version (C14):** 5 of the 19 (sub-101, 102, 112, 116, 120) were built on an older template. Compared with the current template, their instructions differ only in the missing **"Do not use AI" rule**, plus the old "Comlinkdata" brand name in some files. The Sprint comma, Q4 and 4b wording already match. The skill must not count AI use as an instruction breach for those candidates. `verdicts.csv` records this in the `template_variant` column, detected from the file. Drive keeps only the current revision of the template, so older versions can't be recovered.
+**Template version (C14):** 5 of the 19 (sub-101, 102, 112, 116, 120) were built on an older template. Compared with the current template, their instructions differ only in the missing **"Do not use AI" rule**, plus the old "Comlinkdata" brand name in some files. The Sprint comma, Q4 and 4b wording already match. The skill must not count AI use as an instruction breach for those candidates. **Checked 1 Dec:** the older files also show the blank percent-change formula (TD-1), so the missing formula affects all 19 test candidates, not just recent ones. Older template versions before Dec 2025 (2021-era wording: "worse" in 4b, "Part A - …" tab names, the Workbook 4 sentence in Q4) don't occur in the test set. `verdicts.csv` records this in the `template_variant` column, detected from the file. Drive keeps only the current revision of the template, so older versions can't be recovered.
