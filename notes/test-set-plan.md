@@ -9,9 +9,9 @@ How the test set was chosen, anonymised and checked, and how results are judged.
 This was read with counts only. The export is at `private/form-responses-2026-11-26.xlsx` (git-ignored).
 
 - **Size:** 240 responses (13 Nov 2025 – 19 Nov 2026) from 20 reviewers. 141 date from Jul–Nov 2026.
-- **Recommendations:** 137 Yes (57%), 103 No. This doesn't fit Joni's "30% or less pass" (P23).
+- **Recommendations:** 137 Yes (57%), 103 No. This doesn't fit Joni's "30% or less pass", but that no longer matters: each submission is judged on its own merit (P23 dropped).
 - **Scores:** reviewers use half-points (1.5 and 2.5, 14 times) although the form says "1 - no, 3 - perfect" (P12). Q1 has the most 1s; Q4–Q6 have the most partial scores.
-- **Not opened:** a "Hired" tab with 15 rows (P20).
+- **Not opened:** a "Hired" tab with 15 rows (P20 dropped: not relevant).
 
 **Total score (our own sum, 6–18) vs recommendation:**
 
@@ -140,7 +140,7 @@ So the skill isn't expected to match every score exactly.
   - a list for human review: every score more than 1 point off, and every recommendation mismatch.
 - **Working vs held back:** run on the 13 working submissions while iterating (`--set working`). The 6 held-back ones (`--set held-back`) were used for the final check on 1 Dec, and shouldn't be tuned on.
 - **What gets committed:** skill outputs stay local (git-ignored, because they may quote candidates' written answers). Summaries saved with `--save` go to `tests/results/`, which is committed; they contain IDs and numbers only.
-- **A possible check pass (P25):** you or Joni re-check the reviewer scores on the 19 before the final run, so the skill is measured against confirmed scores.
+- **Reviewer scores are taken as given** (P25 dropped, 2 Dec): they are the reviewers' decisions, so the skill is measured against them as they stand.
 
 ---
 

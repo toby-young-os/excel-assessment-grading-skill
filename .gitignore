@@ -26,6 +26,9 @@ tests/outputs/*
 !tests/outputs/.gitkeep
 tests/skill-evals-workspace/
 
+# Report drafts and mock-ups built from skill output
+reports/
+
 # Sealed (encrypted) answers during test runs; the key is never stored
 tests/.sealed/
 

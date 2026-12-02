@@ -40,7 +40,7 @@ Working file. Lists everything the rebuild needs, where it is, and who owns it. 
 | K14 | How often the exercise changes | Have | Group DM 24 Nov: questions unchanged for 10+ years, instructions slightly reworded since the 2021 key, no changes in at least a year | Joni, Jeremy, Lisette | G7 | No |
 | K15 | Role context: seniority, time allowed | Missing | No time limit found in the K1 instruction text | Joni | G2 | No |
 | K16 | AI policy for applicant assessment | Missing (Toby sourcing) | Cited by Jeremy (17 and 25 Nov). The K1 Instructions say "Do not use AI for this exercise" and link to the public [careers page](https://www.opensignal.com/about/opensignal-careers) for Opensignal's AI-in-hiring philosophy. The internal policy is still needed | Toby | Constraints on D1 | No |
-| K17 | Reviewer training material (Allyson's demo, Aug 2026) | Missing | Training is done by pairing; no written guide found | Allyson | G3 | No |
+| K17 | Reviewer training material (Allyson's demo, Aug 2026) | Have (transcript) | A transcript of the demo exists (Toby, 2 Dec); not yet in the repo | Allyson | G3 | No |
 | K18 | Gina's request sheet (AI Training Workshop Requests) | Linked | [Google Sheet](https://docs.google.com/spreadsheets/d/1dh7KH5LvTy7oXUUmx0VFAPd24eeI6nwLpR_0X247RbM/edit?gid=458942398#gid=458942398) | Gina | Scope (low priority) | No |
 | K19 | Template defects list | Have | `template-defects.md` (9 defects; to report to Joni) | Toby | G1, G7 | No |
 | K20 | Form response statistics, sampling plan, anonymisation procedure and trial results | Have | `test-set-plan.md` | Toby | G3, G5, G9 | No |
@@ -56,9 +56,9 @@ Working file. Lists everything the rebuild needs, where it is, and who owns it. 
 | # | Decision | Depends on | Who decides |
 |---|---|---|---|
 | D1 | **Decided (Toby, 26 Nov):** the new skill traces mistakes as now *and* acts as a first-pass grader that scores and recommends. The AI policy (K16) may still constrain how this is worded or rolled out | — | Done |
-| D2 | Fetch instructions at run time (step 0) or bundle them in the skill? **Deferred** until the skill is written | K1, K14 | Toby |
+| D2 | Fetch instructions at run time (step 0) or bundle them in the skill? **Open** (P18, kept 2 Dec); built in for now | K1, K14 | Toby |
 | D3 | Which version counts when Excel and Google Sheets differ? | OQ6 | Joni, Lisette |
-| D4 | Is Part B in scope? | K5 | Joni |
+| D4 | Is Part B in scope? | **Decided (Toby, 2 Dec): out of scope** | K5 | Done |
 | D5 | **Decided (Toby, 26 Nov); done 1 Dec:** once the brief is written, `excel-assessment-grading-review.md` moves to `notes/archive/` unchanged, alongside the two Slack files | — | Done |
 | D6 | **Design option (Toby's idea, 26 Nov; assessed as viable): anonymise before grading.** The skill downloads the submission, runs `anonymise_xlsx.py` as step 0, grades only the anonymised `sub-NNN` copy, and returns results under the ID, never reading the candidate's name. **Why it works:** the trial showed grading content stays byte-identical, and replacing identity fields (not emptying them) keeps the file-origin evidence. **Adjustments:** (1) return results under the ID (a block to paste into the scoring form, or a separate results sheet) rather than writing into the candidate's sheet, which reviewers can only view and which would alter the evidence; the reviewer links the result back to the candidate. (2) Claim it *minimises* exposure: the name still arrives in the filename, Slack message or Drive title before the script runs, so the design must make sure Claude never opens the original or repeats the name. **If adopted,** a slimmed-down anonymiser becomes part of the skill | P1 (AI policy), P24 | Toby, Joni, policy owner |
 | D7 | **Decided (Toby, 1 Dec): AI-use concern never changes the scores or the recommendation.** The skill scores and recommends on the work alone. A medium or high concern is highlighted at the very top of the report, with evidence, for the human reviewer to decide | — | Done |
@@ -88,10 +88,8 @@ When sources disagree, the review file outranks the Slack responses, which outra
 |---|---|---|---|---|
 | C2 | **Percent change.** Heavily penalised (some reviewers treat it as an automatic No), but one reviewer gave full marks for simple difference because the Resources-tab formula didn't display. **Confirmed 26 Nov:** the equation is missing from the current template, so candidates never see the formula (`template-defects.md` TD-1) | Joni, 25 Nov | Ethan MacRae, Jul 2025; K1 | Joni's ruling on grading until the template is fixed |
 | C3 | **Q6 needs two or more comparisons.** Treated as an instruction that's docked when missed, but reviewers say the wording is unclear, and every early submission gave one chart. **Confirmed 26 Nov:** wording unchanged since 2021 ("graphically show some comparisons") | Joni, 25 Nov; Allyson's demo | Jeremy and Allyson, Aug 2026; K1 | Joni's ruling (TD-6) |
-| C5 | **Partly resolved 26 Nov.** Was: **the Sprint-only filter trap.** The comma after "Sprint Wireless" that Jay suggested has since been added to K1, so the wording was softened, not kept as a deliberate trap. Still open: how to grade candidates who make the mistake anyway | Joni, 25 Nov | Jay Frongillo, Aug 2025; K1 | Grading ruling only |
 | C7 | **A correct answer with no work shown.** Some reviewers give 3 plus a flag, while a missing workbook can be read as a single slip. Joni treats hardcoded values as a consistent red flag. The scale is now known (1–3 per question), but what a 2 means is not | Allyson, Nizar, Aug 2026 | Joni, 25 Nov | Joni's ruling |
 | C10 | **Where Q2 and Q4 work belongs.** For Q2, the Instructions say Workbook 2 and the Answers tab says Workbook 1. For Q4, the Instructions no longer name Workbook 4 but the Answers tab does. Reviewers mark down missing work | K1 Instructions | K1 Answers tab | Joni's ruling. Suggestion: don't penalise placement until the template is fixed (TD-4, TD-5) |
-| C12 | **Pass rate.** Joni says "30% or less pass", but 57% of form recommendations are Yes | Joni, 17 Nov | K7 counts (137/240) | P23 |
 | C13 | **Test files may not be what candidates sent.** 12 of 19 came from Lisette's Drive copies, which may have been rewritten if opened in Google Sheets (a likely cause of the chart pictures); 3 came from Slack attachments; 4 are Google exports | Test set (`verdicts.csv` `source` column) | Assumption that test files equal the candidates' originals | Record as a test-set caveat; prefer original attachments when adding test files (P9) |
 
 ### Resolved or built into the skill
@@ -101,8 +99,10 @@ When sources disagree, the review file outranks the Slack responses, which outra
 | C1 | Tracer or scorer | D1: it traces and scores; the reviewer decides | `SKILL.md` |
 | C4 | Is the answer key current? | Yes; every figure recomputes from the template, with the 4b and Q6 corrections | `references/answer-key.md` |
 | C6 | Do the questions change often? | Rarely (K14); affects D2 only | brief §6 (D2 default) |
-| C8 | The 2021 key's Q6 figure has the direction wrong | NY is 13.2% below overall; the skill uses the corrected figure. Reviewers grading against the 2021 key still need telling | `references/answer-key.md` |
+| C5 | The Sprint-only filter trap | Wording softened (comma added); grading follows Joni's 25 Nov description of practice (P7 resolved, 2 Dec) | `SKILL.md` |
+| C8 | The 2021 key's Q6 figure has the direction wrong | NY is 13.2% below overall; the original skill's key and the new one both use the corrected figure (P22 dropped, 2 Dec) | `references/answer-key.md` |
 | C9 | Review gap 6 misframed (Q2 has no answer cells) | Check the chart series plus the Workbook 2 values | `verify.py`, `SKILL.md` |
 | C11 | What a file contains decides which checks can run | Checks are decided per file; missing pivots are never read as hardcoding; unchecked items are listed | `verify.py`, `SKILL.md`, `test-set-plan.md` §4 |
 | C14 | 5 test files use an older template with no AI rule | The variant is detected from the file; AI use isn't an instruction breach when there's no rule | `verify.py`, `SKILL.md` |
+| C12 | Pass rate: Joni's "30% or less" vs 57% Yes in the form | Not relevant: each submission is judged on its own merit; no calibration (P23 dropped, 2 Dec) | `open-questions.md` |
 | C15 | The old key repeats the Sprint-only wording | Reworded: client = Sprint; data = all carriers in NE + MW CMAs over 500,000 | `references/answer-key.md` |

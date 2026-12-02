@@ -18,7 +18,7 @@ Written 1 December 2026 and condensed the same day, once the skill was built and
 - **Who uses it:** reviewers, who already know which candidate they're grading.
 - **What ships:** only `excel-assessment-grading/`. Keep that name so the new version installs as an update.
 - **Out of scope:**
-  - Part B (the current template has none; P3);
+  - Part B (the current template has none; out of scope, P3 resolved 2 Dec);
   - hiring decisions;
   - deciding whether a candidate used AI (it only flags);
   - other exercises.
@@ -99,10 +99,12 @@ It ends with "Would you recommend moving this candidate onto the next round (pho
 
 **Reviewer practice from the channel:**
 
-- A correct answer with no work shown gets a 3 plus a flag (P8).
+- A correct answer with no work shown gets a 3 plus a flag; the skill does the same (P8, resolved 2 Dec).
 - IFERROR in simple formulas looks odd.
 - Some reviewers check both the Excel and the Google Sheets version (D3, P9).
-- **Ground truth is noisy:** about 20 reviewers, trained by pairing, aren't calibrated against each other (P25).
+- **Sprint-only filter (P7, resolved 2 Dec):** dock Q1; score each later question on its own correctness; name one root cause (Joni's 25 Nov description of practice).
+- **Each submission is judged on its own merit** (Toby, 2 Dec): never calibrated to a pass rate or to hiring outcomes.
+- **Ground truth is noisy:** about 20 reviewers, trained by pairing, aren't calibrated against each other. Their scores are taken as given (P25 dropped, 2 Dec).
 
 ---
 
@@ -139,14 +141,11 @@ From the 19-file test set (`notes/test-set-plan.md` §4):
 | P1 | AI policy | Build as specified; keep D6 possible; don't roll out before it's seen |
 | P5 | Percentage-point difference vs percent change, while the formula is missing (TD-1) | Score the calculation as done, without docking for the definition; note it |
 | P6 | Are 2+ Q6 comparisons required? | Note a single comparison; don't dock. Judge Q6 on the comparison, not on numbers inherited from earlier mistakes |
-| P7 | Sprint-only filter: dock Q1 only, or cascade? | Dock Q1; if it runs through Q2–Q6, score each question on its own and name the one root cause |
-| P8 | Correct answer, no work shown | Score the answer; flag the missing work |
 | P9 / D3 | Excel vs Google Sheets version | Grade the file given; list route losses under "not verified" |
-| P12 | Whole or half points; what a 2 means | Whole points; 2 = partly correct |
+| P12 | Whole or half points; what a 2 means (question dropped 2 Dec; check the demo transcript) | Whole points; 2 = partly correct |
 | P21 | Where Q2/Q4 work goes | Accept any Workbook tab |
-| P23 | Calibrate Yes/No to a pass rate? | No |
 | P24 / D6 | Where results go; anonymise first? | Chat report plus JSON block. If D6 is adopted, reuse `tests/scripts/anonymise_xlsx.py` as step 0 |
-| P26 | Should writing quality affect Yes/No? | Not weighed beyond the scores |
+| P26 | Should writing quality affect Yes/No? | Tiebreaker only, for now. Proposed (Toby, 2 Dec): flag the writing level at the top of the report like AI use; Yes/No stays on the work |
 | D2 | Fetch the live template at run time? | Use `references/exercise-instructions.md`; re-extract when the template changes |
 
 ---

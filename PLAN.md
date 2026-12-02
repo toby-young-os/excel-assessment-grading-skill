@@ -1,6 +1,6 @@
 # PLAN: excel-assessment-grading rebuild
 
-Handover checklist. Anyone picking this up, human or AI, should be able to continue from here. Last updated 1 December 2026. **The skill is built and tested (Stages 0–4). Next: open decisions, then packaging (Stage 5).**
+Handover checklist. Anyone picking this up, human or AI, should be able to continue from here. Last updated 2 December 2026. **The skill is built and tested (Stages 0–4), and the open questions were reviewed on 2 Dec (12 left; reviewer copy in `reports/`). Next: send the questions, then packaging (Stage 5).**
 
 ## 1. What this project is
 
@@ -54,6 +54,7 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 | `tests/scripts/` | `anonymise_xlsx.py`, `build_test_set.py`, `prepare_isolated_runs.sh`, `seal_eval_answers.sh`, `post_run.py`, `evaluate.py` | Yes |
 | `tests/results/` | Evaluation summaries (IDs and numbers only) | Yes |
 | `tests/outputs/`, `tests/skill-evals-workspace/` | Per-run results and reports; they quote candidates' answers | **No** |
+| `reports/` | Report drafts for analysts, mock-ups built from skill output, and the open questions for reviewers (`open-questions-for-reviewers.md`) | **No** |
 | `private/` | Originals, `manifest.tsv`, `reviewers.tsv`, `staff.txt`, form export | **No**, on Toby's machine only |
 
 **Someone without Toby's machine** won't have the git-ignored files. They need the template (Drive link in README), the 2021 key (from Joni), and the test submissions plus `private/` (from Toby, never via git).
@@ -85,14 +86,16 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
     - Test statements 18/18 vs 6/18.
     - Yes/No 5/6 for both. The miss, sub-118, matched all six reviewer scores; the reviewer's No rests on writing quality (P26).
     - Scores within 1 point 35/36 for both. Not tuned on.
+  - **Iteration 4, full run on the current skill** (13 working, 2 Dec): the reference numbers. Test statements 79/79 with the skill vs 39/79 without; Yes/No 7/13 for both; scores within 1 point 78/78 vs 76/78, exact 60/78 vs 58/78 (`tests/results/20261202-0857-working.md`).
+  - **Current skill, all 19 submissions** (iteration 4 plus the held-back check): test statements 97/97 vs 45/97; Yes/No 12/19 for both; scores within 1 point 113/114 vs 111/114.
 
 ### Open
 
-- [ ] **Decisions:** P26 (writing quality and Yes/No), P25 (re-check reviewer scores), D2 (fetch the instructions at run time), D6/P24 (anonymise before grading; where results go). The other P-questions wait on Joni (§5).
+- [ ] **Decisions:** P26 (writing quality and Yes/No), D2 (fetch the instructions at run time), D6/P24 (anonymise before grading; where results go). The other P-questions wait on Joni (§5).
 - [ ] **Stage 5, package and hand over:** build `excel-assessment-grading.skill`, update the README, do a final handover check.
 - [ ] Send `notes/template-defects.md` to Joni (P19).
 - [ ] Confirm the AI policy allows a skill that scores and recommends (P1). Don't roll out before this.
-- [ ] *After consulting Jeremy and Joni:* add the 2 flagged AI-use cases (K11, P17) and Jeremy's 3 hand-graded assessments (K10, P15), preferably from the candidates' original attachments (C13). Iterate on the working set only.
+- [ ] *After consulting Jeremy and Joni:* add the 2 flagged AI-use cases (K11; permission granted, P17 resolved 2 Dec) and Jeremy's 3 hand-graded assessments (K10, P15), preferably from the candidates' original attachments (C13). Iterate on the working set only.
 - [ ] Minor: `verify.py` assigns written answers to questions by position.
 - [ ] Parked: sub-112 strictness.
 
@@ -101,12 +104,11 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 | Who | What | Questions |
 |---|---|---|
 | Toby | Internal AI policy for applicant assessment | P1 |
-| Joni | Grading rulings: percent change (formula missing), Q6 "comparisons", Sprint-only cascade, no work shown, Excel vs Google Sheets, work placement | P5–P9, P21, P22 |
-| Joni | Model answers for 3a, 4a, an updated 4b and 5a; what a score of 2 means; success measures; the 57% vs "30% pass" question | P2, P11, P12, P23 |
+| Joni | Grading rulings: percent change (formula missing), Q6 "comparisons", Excel vs Google Sheets, work placement | P5, P6, P9, P21 |
+| Joni | Model answers for 3a, 4a, an updated 4b and 5a; the 2023 answer guide | P11 |
 | Jeremy | His 4 screenshots and 3 hand-graded assessments | P15 |
-| Lisette / Nizar | Permission to use the AI-use cases; a shared folder of submissions; keeping original emailed files | P9, P14, P17 |
-| Joni | Use of the "Hired" tab; older form responses | P13, P20 |
-| Toby / Joni | Re-check reviewer scores; does writing quality affect Yes/No? | P25, P26 |
+| Lisette | Keeping original emailed files | P9 |
+| Toby / Joni | Does writing quality affect Yes/No? | P26 |
 
 **Stakeholder sync:** planned for 30 Nov, delayed (no new date). It's the best chance to clear the grading rulings.
 

@@ -19,6 +19,7 @@ A Claude skill that grades a candidate's completed Opensignal Excel exercise (Pa
 | `tests/scripts/` | `anonymise_xlsx.py` (replace and verify), `build_test_set.py` (rebuild the test set and `verdicts.csv`), `prepare_isolated_runs.sh` and `seal_eval_answers.sh` (keep answers away from grading runs), `post_run.py` (metadata, normalised results, scripted checks), `evaluate.py` (compare with reviewer verdicts) |
 | `tests/results/` | Evaluation summaries (IDs and numbers only; committed) |
 | `tests/outputs/`, `tests/skill-evals-workspace/` | Per-run results and reports (git-ignored; they quote candidates' answers) |
+| `reports/` | Report drafts, mock-ups built from skill output and the reviewer copy of the open questions (git-ignored) |
 | `private/` | Git-ignored: `originals/`, `manifest.tsv` (ID ↔ candidate), `reviewers.tsv` (reviewer code ↔ name), `staff.txt` (coordinator names to scrub), the form export. Never commit |
 
 ## Confidential source files (not in the repo)
