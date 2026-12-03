@@ -64,6 +64,13 @@ def detect_template_variant(path: Path) -> str:
     text = " ".join(" ".join(re.findall(r"<a:t>([^<]*)</a:t>", z.read(n).decode("utf-8", "ignore")))
                     for n in z.namelist() if re.match(r"xl/drawings/drawing\d+\.xml$", n))
     if "regional strategist" not in text:
+        # Some exports (e.g. via Google Sheets) turn the instruction text boxes into cells.
+        # Cell text lives in the shared-strings part or inline in the sheets, depending on the app that saved it.
+        for n in z.namelist():
+            if re.search(r"sharedStrings\d*\.xml$", n, re.I) or re.match(r"xl/worksheets/sheet\d+\.xml$", n):
+                text += " " + " ".join(re.findall(r"<(?:\w+:)?t[^>]*>([^<]*)</(?:\w+:)?t>",
+                                                  z.read(n).decode("utf-8", "ignore")))
+    if "regional strategist" not in text:
         return "unknown (instructions not found)"
     return "current (AI rule)" if "Do not use AI" in text else "older (no AI rule)"
 

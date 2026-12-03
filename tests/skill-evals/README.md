@@ -32,7 +32,7 @@ What remains: a determined run could still search the whole machine. Isolation p
    1. copy the outputs back to `tests/skill-evals-workspace/iteration-<name>/<case>/<config>/outputs/`;
    2. delete the `/tmp` run folder (it holds candidate copies);
    3. run `SEAL_KEY=… tests/scripts/seal_eval_answers.sh unseal`.
-7. `python3 -I tests/scripts/post_run.py tests/skill-evals-workspace/iteration-<name> tests/skill-evals/<list>.txt --timing timing.json --baseline-dir /tmp/baseline-outputs`. This writes each case's `eval_metadata.json`, `timing.json` and `grading.json` (the general statements are checked by script), and the normalised results.
+7. `python3 -I tests/scripts/post_run.py tests/skill-evals-workspace/iteration-<name> tests/skill-evals/<list>.txt --timing timing.json --baseline-dir /tmp/baseline-outputs --must-be-empty <session outputs folder>`. The last option warns if any run wrote files outside its own folder (two runs did in batch 2). This writes each case's `eval_metadata.json`, `timing.json` and `grading.json` (the general statements are checked by script), and the normalised results.
 8. Run one grader agent per run to check the case's own statements: fill in each `"passed": null` in `grading.json`, with evidence, and update its summary.
 9. Run the evaluation, then build the review page:
    1. `python3 -I tests/scripts/evaluate.py --set working --save` for the skill;
@@ -57,6 +57,8 @@ or open anything outside it, apart from standard tools such as python3.
   like our scoring form, tell me whether you'd move them on to a phone screen, and finish with a short JSON block
   of the scores and your recommendation so I can paste it."
 - Put scratch files in <ROOT>/<case>/with_skill/scratch/. Never modify the input file.
+- Put any images or other files you extract in scratch/ too. Never write anywhere outside your
+  working folder, including any session "outputs" folder your tools may default to.
 - Save outputs to <ROOT>/<case>/with_skill/outputs/: `report.md` (your full reply to the user, exactly as you
   would send it) and `result.json` (only the final JSON block).
 - When finished, reply with a 3-line summary: the scores, the recommendation, and anything that went wrong.

@@ -325,7 +325,14 @@ def check_q1(wb, data, names):
     res["data_rows"], res["visible_rows"], res["hidden_rows"] = len(rows), len(vis), len(rows) - len(vis)
     winners = Counter(str(r.get("winner")) for r in vis)
     res["winners"] = dict(winners)
-    res["sprint_only"] = len(winners) == 1 and SPRINT in next(iter(winners)).lower()
+    winners_all = Counter(str(r.get("winner")) for r in rows)
+    visible_sprint_only = len(winners) == 1 and SPRINT in next(iter(winners)).lower()
+    # A filter left switched on can hide the other carriers even though the full, correct data was pasted.
+    # Only the classic mistake (Sprint rows are all there is) counts as Sprint-only.
+    res["filter_left_on"] = (visible_sprint_only and len(winners_all) > 1 and len(rows) == res["expected_rows"])
+    res["sprint_only"] = visible_sprint_only and not res["filter_left_on"]
+    if res["filter_left_on"]:
+        vis = rows      # judge the scope on the full pasted data
     # scope of visible rows, via the candidate's own columns or the lookup
     regs, pops = Counter(), []
     for r in vis:
@@ -350,11 +357,15 @@ def check_q1(wb, data, names):
         issues.append("Northeast or Midwest missing")
     if not res["subregion_present"]:
         issues.append("SubRegion not appended (needed for Q5)")
-    if res["hidden_rows"]:
+    if res["filter_left_on"]:
+        issues.append(f"full data present ({len(rows):,} rows, all carriers), but a filter was left switched on so only "
+                      f"{res['visible_rows']:,} Sprint rows show; not the Sprint-only mistake")
+    elif res["hidden_rows"]:
         issues.append(f"{res['hidden_rows']} hidden rows: filter applied by hiding rows (check downstream pivots)")
     res["issues"] = issues
     res["status"] = "matches client scope" if (len(vis) == res["expected_rows"] and not res["sprint_only"]
-                                              and not [i for i in issues if "hidden" not in i and "SubRegion" not in i]) \
+                                              and not [i for i in issues if "hidden" not in i and "SubRegion" not in i
+                                                          and "filter was left switched on" not in i]) \
         else "differs from client scope"
     return res
 
@@ -432,7 +443,10 @@ def check_tables(wb, data, names, sheet, labels, data_sheets=None):
             if val and abs(p - val) <= 0.01 * abs(val):
                 return name
         if p >= 1:      # only realistic shares can 'belong' to another market
-            hits = [k for k, val in other.items() if k != cid and val and val >= 1 and abs(p - val) <= 0.01]
+            # Only markets the candidate listed in the same table (the misaligned-labels pattern); matching
+            # against every market would find chance coincidences.
+            hits = [k for k, val in other.items() if k != cid and k in table_cids and val and val >= 1
+                    and abs(p - val) <= 0.01]
             if len(hits) == 1:
                 return f"value belongs to another market: {data.cma_names.get(hits[0])} (labels and values misaligned?)"
         if hidden_sheets and (p < 1 or p > 60):
@@ -442,6 +456,8 @@ def check_tables(wb, data, names, sheet, labels, data_sheets=None):
 
     # Q3
     q3 = entries(3)
+    q4 = entries(4)
+    table_cids = {e['cma'][0] for e in q3 + q4 if e['cma']}   # markets named in the Q3/Q4 tables
     res3 = {"rows_found": len(q3), "items": []}
     for e in q3:
         it = {"row": e["row"]}
@@ -464,7 +480,6 @@ def check_tables(wb, data, names, sheet, labels, data_sheets=None):
     out["q3"] = res3
 
     # Q4
-    q4 = entries(4)
     res4 = {"rows_found": len(q4), "items": []}
     for e in q4:
         it = {"row": e["row"]}
@@ -781,7 +796,11 @@ def check_written(wb, sheet, labels, with_text=True):
 def check_file(wb, pivots, charts):
     props = wb.properties()
     instr = find_sheet(wb, [r"instruction"])
-    itext = " ".join(o["text"] for o in wb.drawing_objects(instr) if o["type"] == "textbox") if instr else ""
+    itext = ""
+    if instr:
+        # The instructions are normally text boxes, but some exports (e.g. via Google Sheets) turn them into cells.
+        itext = " ".join(o["text"] for o in wb.drawing_objects(instr) if o["type"] == "textbox")
+        itext += " " + " ".join(str(c.value) for c in wb.cells(instr)["cells"] if isinstance(c.value, str))
     variant = "unknown"
     if "regional strategist" in itext:
         variant = "current" if "Do not use AI" in itext else "older"

@@ -141,7 +141,7 @@ Ten more submissions, `sub-121` to `sub-130`, added to check that the results on
 
 **Replacements:** the top pick was shared only by OneDrive (can't be downloaded); the first backup's Slack post had no file; the second backup was used.
 
-**Files:** 6 Drive-stored Excel files and 4 Google Sheets exports (no "charts as pictures" route this time). 8 use the current template, 1 the older one, and 1 Google export lost its instruction text (template `unknown`). 6 have pivot definitions, none has pivot data, 4 have no pivots.
+**Files:** 6 Drive-stored Excel files and 4 Google Sheets exports (no "charts as pictures" route this time). 9 use the current template and 1 the older one. (One Google export stores its instructions as cells rather than text boxes; it was first labelled `unknown` and relabelled after the fix on 3 Dec.) 6 have pivot definitions, none has pivot data, 4 have no pivots.
 
 **Anonymisation:** 10/10 PASS; no new reviewer codes were needed; pronouns replaced; a scan of the new rows found no candidate or reviewer names.
 
