@@ -123,6 +123,30 @@ All three routes from §4 are covered.
 - OCR found no names or emails in any image;
 - `verdicts.csv` contains 0 candidate-name hits, 0 reviewer names and 0 gendered pronouns.
 
+## 2c. Batch 2 (added 3 Dec 2026)
+
+Ten more submissions, `sub-121` to `sub-130`, added to check that the results on the first 19 still hold on 29. None was used to develop the skill, so they also form a second held-back set (`held_back` = `batch2` in `verdicts.csv`; `evaluate.py --set batch2`). Graded once, sealed and isolated, on 3 Dec.
+
+| Group | Count |
+|---|---|
+| fail | 2 |
+| border_yes | 2 |
+| border_no | 2 |
+| strong | 1 |
+| top | 1 |
+| high_no | 2 |
+| **Total** | **10** (4 Yes / 6 No) |
+
+**Selection:** same rules as the first set (scarcest groups first; reviews on or after 24 Aug 2026 preferred: 9 of 10), excluding every row and candidate already used and the two AI-use cases (kept for a separate test). The reviewer cap was raised from 2 to **3 across all 29**: with a cap of 2 the recent reviewers were used up, every pick fell before 24 Aug and one group came up short. The selection (with names) is in `private/selection-batch2.csv`; the manifest rows have `held_back` = 2.
+
+**Replacements:** the top pick was shared only by OneDrive (can't be downloaded); the first backup's Slack post had no file; the second backup was used.
+
+**Files:** 6 Drive-stored Excel files and 4 Google Sheets exports (no "charts as pictures" route this time). 8 use the current template, 1 the older one, and 1 Google export lost its instruction text (template `unknown`). 6 have pivot definitions, none has pivot data, 4 have no pivots.
+
+**Anonymisation:** 10/10 PASS; no new reviewer codes were needed; pronouns replaced; a scan of the new rows found no candidate or reviewer names.
+
+---
+
 ## 2b. How results will be judged (added 30 Nov)
 
 **Reviewer scores are noisy ground truth:**

@@ -1,6 +1,6 @@
 # PLAN: excel-assessment-grading rebuild
 
-Handover checklist. Anyone picking this up, human or AI, should be able to continue from here. Last updated 2 December 2026. **The skill is built and tested (Stages 0–4), and the open questions were reviewed on 2 Dec (12 left; reviewer copy in `reports/`). Next: send the questions, then packaging (Stage 5).**
+Handover checklist. Anyone picking this up, human or AI, should be able to continue from here. Last updated 3 December 2026. **The skill is built and tested (Stages 0–4), and the open questions were reviewed on 2 Dec (12 left; reviewer copy in `reports/`). Next: send the questions, then packaging (Stage 5).**
 
 ## 1. What this project is
 
@@ -48,7 +48,7 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 | `resources/old-skill/` | Unmodified copy of the original skill, for reference | Yes |
 | `resources/answer-key-2021-05-31.xlsx` | 2021 answer key ("DO NOT DISTRIBUTE"; ask Joni) | **No** |
 | `templates/exercise-template-2026-08-24.xlsx` | Current candidate template (Drive link in README) | **No** |
-| `tests/inputs/verdicts.csv` | Reviewer scores and anonymised comments for the 19 test submissions | Yes |
+| `tests/inputs/verdicts.csv` | Reviewer scores and anonymised comments for the 29 test submissions (19 + batch 2) | Yes |
 | `tests/inputs/submissions/` | Anonymised `sub-101` to `sub-120` (no `sub-104`) | **No** |
 | `tests/skill-evals/` | Test cases, run lists and the run procedure (`README.md`) | Yes |
 | `tests/scripts/` | `anonymise_xlsx.py`, `build_test_set.py`, `prepare_isolated_runs.sh`, `seal_eval_answers.sh`, `post_run.py`, `evaluate.py` | Yes |
@@ -88,6 +88,7 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
     - Scores within 1 point 35/36 for both. Not tuned on.
   - **Iteration 4, full run on the current skill** (13 working, 2 Dec): the reference numbers. Test statements 79/79 with the skill vs 39/79 without; Yes/No 7/13 for both; scores within 1 point 78/78 vs 76/78, exact 60/78 vs 58/78 (`tests/results/20261202-0857-working.md`).
   - **Current skill, all 19 submissions** (iteration 4 plus the held-back check): test statements 97/97 vs 45/97; Yes/No 12/19 for both; scores within 1 point 113/114 vs 111/114.
+  - **Batch 2, 10 new submissions** (3 Dec; never used to develop the skill; `tests/results/20261203-1028-batch2.md`): test statements 30/30 vs 10/30; Yes/No 5/10 vs 6/10; scores within 1 point 59/60 vs 59/60, exact 39/60 vs 42/60. **All 29:** test statements 127/127 vs 55/127; Yes/No 17/29 vs 18/29; within 1 point 172/174 vs 170/174; exact 120/174 vs 121/174 (`tests/results/20261203-1028-all.md`). Of the skill's 12 Yes/No disagreements, 9 follow the rules awaiting answers (AI use 2, writing 4, percent change 3) and in 3 the skill was stricter
 
 ### Open
 
@@ -97,6 +98,8 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 - [ ] Confirm the AI policy allows a skill that scores and recommends (P1). Don't roll out before this.
 - [ ] *After consulting Jeremy and Joni:* add the 2 flagged AI-use cases (K11; permission granted, P17 resolved 2 Dec) and Jeremy's 3 hand-graded assessments (K10, P15), preferably from the candidates' original attachments (C13). Iterate on the working set only.
 - [ ] Minor: `verify.py` assigns written answers to questions by position.
+- [ ] `verify.py` issues seen in batch 2 (fix on the working set, not on batch 2): template variant not detected when the instructions are in cells, not text boxes (sub-121); "Sprint rows only" reported when a Sprint filter was merely left switched on (sub-122); a Q4 value wrongly attributed to another market by coincidence (sub-129). The grading runs caught and corrected all three
+- [ ] Two baseline runs in batch 2 briefly copied an image outside their folder (then deleted it). Tighten the run prompt in `tests/skill-evals/README.md`
 - [ ] Parked: sub-112 strictness.
 
 ## 5. Waiting on people (see `notes/open-questions.md`)

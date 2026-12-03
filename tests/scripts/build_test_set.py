@@ -3,6 +3,7 @@
 
 Inputs (all PRIVATE, never committed):
     MANIFEST.tsv   id, row, group, held_back, method, original_title, extra_names ('|'-separated)
+                   held_back: 0 = working, 1 = held back, 2 = batch 2 (added 3 Dec, held back)
     FORM.xlsx      scoring-form export ("Form Responses 1")
     ORIGINALS/     row-<row>.xlsx, one per manifest row
     staff.txt      coordinator names to scrub from comments (next to the manifest)
@@ -246,7 +247,7 @@ def main():
         scores = [r[sc] for sc in score_cols]
         num = pd.to_numeric(pd.Series(scores), errors="coerce")
         row = {
-            "id": m["id"], "group": m["group"], "held_back": "yes" if m["held_back"] == "1" else "no",
+            "id": m["id"], "group": m["group"], "held_back": {"1": "yes", "2": "batch2"}.get(m["held_back"], "no"),
             "review_month": pd.to_datetime(r[c[0]]).strftime("%Y-%m"),
             "reviewer": codes[str(r[c[2]]).strip()],
             "template_variant": detect_template_variant(out_dir / f"{m['id']}.xlsx") if verdict == "PASS" else "",
