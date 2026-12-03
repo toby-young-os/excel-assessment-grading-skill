@@ -4,7 +4,7 @@ A Claude skill that grades a candidate's completed Opensignal Excel exercise (Pa
 
 **Start here:** `PLAN.md` has what's done and what's open, the working rules, and a prompt to resume in a new AI session.
 
-**Status:** built and tested on 19 real submissions, including a one-time check on 6 held back. Open decisions and packaging remain; see `PLAN.md`.
+**Status:** built and tested on 29 real submissions: 19 in the first set (including a one-time check on 6 held back) and a second batch of 10 added on 3 Dec. Open decisions and packaging remain; see `PLAN.md`.
 
 ## Layout
 
@@ -61,7 +61,7 @@ Run it on a copy that sits outside the repo. It should end with `RESULT: PASS`.
 
 ## Rebuilding the test set
 
-The test set is 19 submissions (`sub-101` to `sub-120`, with no `sub-104`, which was excluded as a score-entry error); see `notes/test-set-plan.md` §2a.
+The test set is 29 submissions: `sub-101` to `sub-120` (no `sub-104`, excluded as a score-entry error; `notes/test-set-plan.md` §2a) and batch 2, `sub-121` to `sub-130` (§2c).
 
 Rebuilding needs `private/manifest.tsv`, `private/originals/`, the form export and `private/staff.txt` (the script warns if it's missing). `private/reviewers.tsv` is reused so the reviewer codes stay stable.
 
