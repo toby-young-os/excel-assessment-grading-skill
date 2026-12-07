@@ -29,6 +29,9 @@ tests/skill-evals-workspace/
 # Report drafts and mock-ups built from skill output
 reports/
 
+# Packaged skill builds (contain the answer key derived from the confidential 2021 key)
+dist/
+
 # Sealed (encrypted) answers during test runs; the key is never stored
 tests/.sealed/
 
