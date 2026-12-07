@@ -15,6 +15,7 @@ agents for any null statements, aggregate_benchmark and generate_review.py --sta
 
 Usage:
     python3 -I tests/scripts/post_run.py ITERATION_DIR LIST_FILE [--timing TIMING.json] [--baseline-dir DIR]
+                                         [--must-be-empty DIR ...]
 
 TIMING.json maps "<case>/<config>" to [total_tokens, duration_ms], taken from each agent's
 usage line, e.g. {"grade-sub-106/with_skill": [98438, 653407], ...}
@@ -79,7 +80,14 @@ def main():
     ap.add_argument("list_file")
     ap.add_argument("--timing")
     ap.add_argument("--baseline-dir", default="/tmp/baseline-outputs")
+    ap.add_argument("--must-be-empty", action="append", default=[],
+                    help="a folder the runs must not write to (e.g. the session outputs folder); warns if not empty")
     a = ap.parse_args()
+
+    for d in a.must_be_empty:
+        left = [p for p in Path(d).rglob("*") if p.is_file()] if Path(d).exists() else []
+        print(f"isolation check {d}: " + ("empty, OK" if not left else
+              f"WARNING, {len(left)} file(s) written outside the run folders; inspect and delete them"))
 
     it = Path(a.iteration_dir)
     timing = json.loads(Path(a.timing).read_text()) if a.timing else {}

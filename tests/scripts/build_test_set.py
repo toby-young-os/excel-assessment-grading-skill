@@ -3,6 +3,7 @@
 
 Inputs (all PRIVATE, never committed):
     MANIFEST.tsv   id, row, group, held_back, method, original_title, extra_names ('|'-separated)
+                   held_back: 0 = working, 1 = held back, 2 = batch 2 (added 3 Dec, held back)
     FORM.xlsx      scoring-form export ("Form Responses 1")
     ORIGINALS/     row-<row>.xlsx, one per manifest row
     staff.txt      coordinator names to scrub from comments (next to the manifest)
@@ -62,6 +63,13 @@ def detect_template_variant(path: Path) -> str:
     z = zipfile.ZipFile(path)
     text = " ".join(" ".join(re.findall(r"<a:t>([^<]*)</a:t>", z.read(n).decode("utf-8", "ignore")))
                     for n in z.namelist() if re.match(r"xl/drawings/drawing\d+\.xml$", n))
+    if "regional strategist" not in text:
+        # Some exports (e.g. via Google Sheets) turn the instruction text boxes into cells.
+        # Cell text lives in the shared-strings part or inline in the sheets, depending on the app that saved it.
+        for n in z.namelist():
+            if re.search(r"sharedStrings\d*\.xml$", n, re.I) or re.match(r"xl/worksheets/sheet\d+\.xml$", n):
+                text += " " + " ".join(re.findall(r"<(?:\w+:)?t[^>]*>([^<]*)</(?:\w+:)?t>",
+                                                  z.read(n).decode("utf-8", "ignore")))
     if "regional strategist" not in text:
         return "unknown (instructions not found)"
     return "current (AI rule)" if "Do not use AI" in text else "older (no AI rule)"
@@ -246,7 +254,7 @@ def main():
         scores = [r[sc] for sc in score_cols]
         num = pd.to_numeric(pd.Series(scores), errors="coerce")
         row = {
-            "id": m["id"], "group": m["group"], "held_back": "yes" if m["held_back"] == "1" else "no",
+            "id": m["id"], "group": m["group"], "held_back": {"1": "yes", "2": "batch2"}.get(m["held_back"], "no"),
             "review_month": pd.to_datetime(r[c[0]]).strftime("%Y-%m"),
             "reviewer": codes[str(r[c[2]]).strip()],
             "template_variant": detect_template_variant(out_dir / f"{m['id']}.xlsx") if verdict == "PASS" else "",

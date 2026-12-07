@@ -152,7 +152,7 @@ From the 19-file test set (`notes/test-set-plan.md` §4):
 
 ## 7. Testing
 
-- **Test set:** 19 anonymised submissions (13 working, 6 held back) with reviewer scores in `tests/inputs/verdicts.csv`. Groups: fail, border_yes, border_no, strong, top, high_no. All file routes are covered, and 5 use the older template.
+- **Test set:** 29 anonymised submissions: 13 working, 6 held back, and batch 2 of 10 (added 3 Dec, held back) with reviewer scores in `tests/inputs/verdicts.csv`. Groups: fail, border_yes, border_no, strong, top, high_no. All file routes are covered, and 5 use the older template.
 - **How runs work:** `tests/skill-evals/README.md`. Answers are sealed, runs are isolated, and `post_run.py` then `evaluate.py` produce the summaries in `tests/results/`.
 - **The held-back set has been used** (1 Dec). Further iteration should use the working set only.
 - **To add later:** the 2 flagged AI-use cases and Jeremy's 3 hand-graded assessments (K10, K11), from the candidates' original attachments where possible (C13).
