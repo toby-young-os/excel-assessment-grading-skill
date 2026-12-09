@@ -41,6 +41,7 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 | `excel-assessment-grading/` | **The skill** (what ships): `SKILL.md`, `references/` (`answer-key.md`, `exercise-instructions.md`), `scripts/` (`verify.py`, `xlsx_reader.py`, `dump.py`; standard library only) | Yes |
 | `notes/brief.md` | What the skill must do and why; the rules it follows now and the decided changes (§6) | Yes |
 | `notes/knowledge-inventory.md` | Every item needed (K), decisions (D), conflicts (C) | Yes |
+| `notes/build-plan.md` | How to build and test the changes decided on 9 Dec (workstreams A–G) | Yes |
 | `notes/open-questions.md` | Open, deferred and decided questions (P1–P27) and their consequences | Yes |
 | `notes/template-defects.md` | 9 defects in the candidate template (TD-1…TD-9), to send to Joni | Yes |
 | `notes/test-set-plan.md` | How the test set was chosen and anonymised, and how results are judged | Yes |
@@ -93,7 +94,7 @@ We're rebuilding the `excel-assessment-grading` Claude skill. It grades Opensign
 
 ### Open
 
-**Decided on 9 Dec, to build** (details in `notes/open-questions.md` §2 and `notes/brief.md` §6):
+**Decided on 9 Dec, to build.** The full build plan, with order, tests and acceptance criteria, is in `notes/build-plan.md`; details in `notes/open-questions.md` §2 and `notes/brief.md` §6:
 
 - [ ] **Written-answers flag (P26):** an "attention to detail in written answers" flag (low / medium / high, with where and why), at the top of the report when medium or high; the Yes/No stays on the work; writing no longer a tiebreaker. Per Jeremy's note: bullets, shorthand and isolated typos don't count; flag nonsensical or illogical answers, contradictions with the candidate's own numbers, pasted answers and repeated significant mistakes; never judge English proficiency. Move the AI-use flag to the same low / medium / high scale; never state certainty. For both flags, every signal gives its location (question; sheet and cell or text box) and an exact quote, so the reviewer can check the examples.
 - [ ] **Model answers (P11):** download the 2021 key from #excelassessment and confirm it matches the local copy; distill its model answers and draft the missing ones (3a, 4a, updated 4b, 5a data sets) for human review; add the approved ones to `references/answer-key.md`.
