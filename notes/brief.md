@@ -142,9 +142,9 @@ Updated 9 Dec after the human reviewers' answers. `SKILL.md` follows the "Now" c
 | P7 | Sprint-only filter | Dock Q1; score each later question on its own correctness; name one root cause | Resolved 2 Dec |
 | P8 | Correct answer, no work shown | Score the answer; flag the missing work | Resolved 2 Dec |
 | P9 / D3 | Excel vs Google Sheets version | Grade the file given; list route losses under "not verified" | Deferred |
-| P12 | Whole or half points; what a 2 means | Whole points; 2 = partly correct | — |
+| P12 | Whole or half points; what a 2 means | Whole points; 2 = partly correct | Accepted as the working definition (no demo transcript exists) |
 | P21 | Where Q2/Q4 work goes | Accept any Workbook tab | Deferred |
-| P26 | Writing quality | A tiebreaker in the Yes/No only | **Decided 9 Dec:** flag writing like AI use (low / medium / high, with where and why), at the top of the report when medium or high; the Yes/No stays on the work |
+| P26 | Written answers | A tiebreaker in the Yes/No only | **Decided 9 Dec:** an "attention to detail in written answers" flag (low / medium / high, with where and why), at the top of the report when medium or high; the Yes/No stays on the work. Bullets, shorthand and isolated typos don't count; medium/high only for nonsensical or illogical answers, contradictions with the candidate's own numbers, pasted answers, or repeated significant mistakes. Never judge English proficiency (Jeremy, 9 Dec) Every signal, for this flag and AI use, gives the location (question; sheet and cell or text box) and an exact quote, so the reviewer can check it |
 | D7, P26 | AI-use flag | Level none / low / medium / high; never changes scores or the Yes/No | **Decided 9 Dec:** low / medium / high only ("low" may read "no noticeable AI signature"); never state certainty |
 | P11 | Model answers for the written questions | Logical, plausible, consistent with the candidate's own numbers; the 2021 key's one-liners as reference points | **Decided 9 Dec:** distill model answers from the 2021 key and draft the missing ones (3a, 4a, updated 4b, 5a data sets) for human review |
 | P24 / D6 | Anonymise first? | No: the reviewer gives the file and an optional label; the skill doesn't repeat names | Deferred |

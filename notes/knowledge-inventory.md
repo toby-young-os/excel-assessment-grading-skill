@@ -40,7 +40,7 @@ Working file. Lists everything the rebuild needs, where it is, and who owns it. 
 | K14 | How often the exercise changes | Have | Group DM 24 Nov: questions unchanged for 10+ years, instructions slightly reworded since the 2021 key, no changes in at least a year | Joni, Jeremy, Lisette | G7 | No |
 | K15 | Role context: seniority, time allowed | Missing | No time limit found in the K1 instruction text | Joni | G2 | No |
 | K16 | AI-use confirmation for grading applicants | **Confirmed (Toby, 9 Dec)** | Using AI to score and recommend is OK, with the human reviewer always following through on the AI response. Link: *to be added by Toby* | Toby | Scope | No |
-| K17 | Reviewer training material (Allyson's demo, Aug 2026) | Have (transcript) | A transcript of the demo exists (Toby, 2 Dec); not yet in the repo | Allyson | G3 | No |
+| K17 | Reviewer training material (Allyson's demo, Aug 2026) | **None recorded** | Live Google Meet screen shares on 17 Aug (Allyson) and 18 Aug (Nizar), not recorded; no written guide. Training is by pairing. The submission likely graded on 18 Aug is in `private/demo/` (git-ignored) | Allyson | G3 | Submission: yes |
 | K18 | Gina's request sheet (AI Training Workshop Requests) | Linked | [Google Sheet](https://docs.google.com/spreadsheets/d/1dh7KH5LvTy7oXUUmx0VFAPd24eeI6nwLpR_0X247RbM/edit?gid=458942398#gid=458942398) | Gina | Scope (low priority) | No |
 | K19 | Template defects list | Have | `template-defects.md` (9 defects; to report to Joni) | Toby | G1, G7 | No |
 | K20 | Form response statistics, sampling plan, anonymisation procedure and trial results | Have | `test-set-plan.md` | Toby | G3, G5, G9 | No |
