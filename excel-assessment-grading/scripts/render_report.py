@@ -4,7 +4,7 @@
 The page is laid out like the scoring form, so the reviewer can copy across:
 
   1. header (label, date, template version, "AI first pass" note)
-  2. flag lines (only for flags at medium or high)
+  2. the two concern lines (AI use; written answers, attention to detail), always, coloured by level
   3. "For the scoring form": Q1-Q6 score and comment, the phone-screen Yes/No, other thoughts
   4. the two flags in full (level, then each example: question, location, exact quote, why)
   5. root causes and cascades
@@ -32,6 +32,11 @@ FORM = [
     ("q6", "Q6", "Comments on question 6"),
 ]
 LEVELS = ("low", "medium", "high")
+WA_TITLE = "Written answers, attention-to-detail concern"
+DEFAULT_SUMMARY = {
+    ("AI-use concern", "low"): "No noticeable AI signature in the work.",
+    (WA_TITLE, "low"): "No noticeable attention-to-detail problems in the written answers.",
+}
 
 CSS = """
 :root{--fg:#1d2433;--muted:#5a6475;--line:#d6dbe4;--soft:#eef1f6;--card:#ffffff;--bg:#ffffff;
@@ -48,7 +53,10 @@ h2{font-size:12pt;margin:18px 0 6px;border-bottom:2px solid var(--fg);padding-bo
 h3{font-size:10.5pt;margin:10px 0 4px}
 .meta{color:var(--muted);font-size:9.5pt;margin:0 0 10px}
 .note{background:var(--soft);border-radius:6px;padding:6px 10px;font-size:9.5pt;margin:0 0 10px}
-.flag{background:var(--warn-bg);border-left:4px solid var(--warn);padding:6px 10px;margin:0 0 8px;font-size:9.5pt}
+.concern{border-left:5px solid;border-radius:4px;padding:6px 10px;margin:0 0 6px;font-size:10pt}
+.lv-low{background:var(--yes-bg);border-color:var(--yes)}.lv-medium{background:var(--warn-bg);border-color:var(--warn)}
+.lv-high{background:var(--no-bg);border-color:var(--no)}
+.lv-low b{color:var(--yes)}.lv-medium b{color:var(--warn)}.lv-high b{color:var(--no)}
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
 .pill{border-radius:999px;padding:2px 10px;font-size:9pt;font-weight:600;background:var(--soft)}
 .yes{background:var(--yes-bg);color:var(--yes)}.no{background:var(--no-bg);color:var(--no)}
@@ -66,7 +74,7 @@ blockquote{margin:3px 0 3px 0;padding:2px 8px;border-left:3px solid var(--line);
 white-space:pre-wrap;overflow-wrap:anywhere}
 .kind{display:inline-block;background:var(--soft);border-radius:4px;padding:0 5px;font-size:8.5pt;margin-left:4px}
 .small{font-size:9pt;color:var(--muted)}
-@media (max-width:600px){td.prompt{display:none}td.q{white-space:normal}body{padding:8px}}
+@media (max-width:600px){td.prompt,th.prompt{display:none}td.q{white-space:normal}body{padding:8px}}
 @media print{h2{break-after:avoid}table,li{break-inside:avoid}}
 """
 
@@ -118,22 +126,30 @@ def render(r, date):
     out = [f"<div class=wrap><h1>Excel exercise grade: {e(label)}</h1>",
            f"<p class=meta>Generated {e(date)} · template: {e(fc.get('template_variant', 'unknown'))}</p>",
            "<p class=note><b>AI first pass.</b> A suggestion for the human reviewer, who checks it and fills in the "
-           "scoring form. The flags never change the scores or the recommendation.</p>"]
+           "scoring form.</p>"]
 
-    # flag lines at the top (medium or high only), as in the chat report
-    for title, flag, section in (("AI-use concern", ai, "AI use"),
-                                 ("Written answers, attention to detail", wa, "written answers")):
+    # the two concern lines, always, coloured by level (as in the chat report)
+    for title, flag in (("AI-use concern", ai), (WA_TITLE, wa)):
+        if not isinstance(flag, dict):
+            continue
         lv = level_of(flag)
-        if lv in ("medium", "high"):
-            out.append(f"<div class=flag><b>{e(title)}: {e(lv.upper())}.</b> See the {e(section)} section for the "
-                       "examples. Scores and recommendation are not affected; the reviewer decides.</div>")
+        summary = flag.get("summary")
+        if not summary:   # older results have no summary: pick a neutral sentence
+            if lv == "low" and flag.get("signals"):
+                summary = ("Only weak signals, outweighed by counter-signals; see below." if title == "AI-use concern"
+                           else "One isolated slip noted; see the examples below.")
+            else:
+                summary = DEFAULT_SUMMARY.get((title, lv)) or "See the examples below."
+        out.append(f"<div class='concern lv-{e(lv)}'><b>{e(title)}: {e(lv.upper())}</b> · {e(summary)}</div>")
+    if isinstance(ai, dict) or isinstance(wa, dict):
+        out.append("<p class=small>Neither concern changes the scores or the recommendation; the reviewer decides.</p>")
 
     # For the scoring form
     cls = "yes" if rec.lower() == "yes" else ("no" if rec.lower() == "no" else "")
     out.append("<h2>For the scoring form</h2><div class=pills>"
                f"<span class=pill>Total {e(total)} / 18</span>"
                f"<span class='pill {cls}'>Phone screen: {e(rec or 'not given')}</span></div>")
-    out.append("<table><thead><tr><th>Q</th><th>Form question</th><th>Score</th><th>Comment</th></tr></thead><tbody>")
+    out.append("<table><thead><tr><th>Q</th><th class=prompt>Form question</th><th>Score</th><th>Comment</th></tr></thead><tbody>")
     for key, q, prompt in FORM:
         sc = scores.get(key, "")
         out.append(f"<tr><td class=q>{q}</td><td class=prompt>{e(prompt)}</td>"
@@ -148,7 +164,7 @@ def render(r, date):
     # the two flags in full
     if isinstance(wa, dict) or isinstance(ai, dict):
         out.append("<h2>Flags</h2>")
-        out.append(flag_section("Written answers, attention to detail", wa,
+        out.append(flag_section(WA_TITLE, wa,
                                 "No noticeable attention-to-detail problems in the written answers."))
         out.append(flag_section("AI-use concern", ai, "No noticeable AI signature in the work.",
                                 counter=(ai or {}).get("counter_signals") if isinstance(ai, dict) else None))

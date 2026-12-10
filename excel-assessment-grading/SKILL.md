@@ -167,7 +167,7 @@ Use whole points (1, 2 or 3). 2 means partly correct. Reviewers vary, so aim for
 
 Compare each answer with the reference points in `references/model-answers.md`. They're a sanity bar, not a model answer: a different but sensible, data-grounded answer is fine, and never mark an answer down for differing from them. Write about storytelling briefly: did they explain *why* trends happened? The reviewer reads the answers in depth.
 
-### The written-answers flag: attention to detail
+### The written-answers flag: attention-to-detail concern
 
 This flag is about **attention to detail in the written answers**, not writing style or language ability. An assessment says little about how someone writes in emails, slides or client documents, and most "language errors" are carelessness rather than proficiency.
 
@@ -189,7 +189,7 @@ This flag is about **attention to detail in the written answers**, not writing s
 
 **Level:**
 
-- **low**: nothing of note, or one isolated slip (for example one wrong figure, or one part of a question left unanswered). Mention an isolated slip in the written-answers section, but there's no top line. With nothing of note, say so plainly, for example "no noticeable attention-to-detail problems in the written answers";
+- **low**: nothing of note, or one isolated slip (for example one wrong figure, or one part of a question left unanswered). List an isolated slip as an example in the written-answers section. With nothing of note, say so plainly, for example "no noticeable attention-to-detail problems in the written answers";
 - **medium**: two or more clear problems, or one serious one: answers pasted across questions, a nonsensical answer, or a whole required answer missing;
 - **high**: problems across most of the answers.
 
@@ -210,7 +210,7 @@ Missing commentary isn't an error (it's optional), but mention an empty text box
 
 **Flag possible AI use; never decide it.** Give the strongest evidence, or say plainly that there's no noticeable AI signature in the work.
 
-**AI-use concern never changes the scores or the recommendation.** Score every question and make the recommendation exactly as if no concern existed. A suspicion is not evidence of a skills gap, and the decision about AI use belongs to the human reviewer, who reads your evidence and decides. What a concern *does* change is how prominently you show it: a medium or high concern goes at the very top of the report (see "Report format"), so it can't be missed.
+**AI-use concern never changes the scores or the recommendation.** Score every question and make the recommendation exactly as if no concern existed. A suspicion is not evidence of a skills gap, and the decision about AI use belongs to the human reviewer, who reads your evidence and decides. The concern is always shown on the first line of the report with its level (see "Report format"), so a medium or high concern can't be missed.
 
 **Signals:**
 
@@ -265,29 +265,31 @@ A suggestion for the reviewer, reasoned in the order reviewers weigh things: **c
   - many careless errors across questions.
 - **Usually Yes:** sound concepts with one or two recoverable slips, or minor Excel or formatting issues. These are "trainable".
 - **The tiebreaker on borderline work:** sanity checking (impossible values left unchallenged, Q3/Q4 figures that don't match).
-- **Neither flag is a factor.** The recommendation is based on the work alone. The AI-use flag and the written-answers flag are shown separately, at the top of the report when medium or high, for the reviewer to weigh; don't fold them into the Yes/No or its reason.
+- **Neither flag is a factor.** The recommendation is based on the work alone. The AI-use concern and the attention-to-detail concern are shown separately at the top of the report for the reviewer to weigh; don't fold them into the Yes/No or its reason.
 - **Don't aim for a pass rate.** Judge each submission on its own.
 
 ## Report format
 
 Write in plain language, factual and neutral toward the candidate. Be exact with numbers and cell references, and skip anything that didn't need flagging.
 
-**If either flag is medium or high,** open the report with one clearly marked line per flag, before anything else:
+**Always open the report with the two concern lines**, before anything else, whatever their level, each with its one-sentence summary (the `summary` field of the flag):
 
-> **AI-use concern: HIGH** (or MEDIUM). See the AI-use section for the examples. Scores and recommendation are not affected; the reviewer decides.
+> **AI-use concern: LOW** · No noticeable AI signature in the work.
+> **Written answers, attention-to-detail concern: MEDIUM** · 3b and 4b repeat the 5a text; see the written-answers section.
+> Neither concern changes the scores or the recommendation; the reviewer decides.
 
-> **Written answers, attention to detail: MEDIUM** (or HIGH). See the written-answers section for the examples. Scores and recommendation are not affected; the reviewer decides.
-
-When a flag is low, there's no opening line for it; its section covers it.
+Use LOW, MEDIUM or HIGH. The summary says what the level rests on (for low: "no noticeable …", or the one isolated slip), never a certainty about AI use.
 
 1. **Bottom line** (2–4 sentences): the overall picture across the four competencies, and the suggested recommendation with its main reason.
 2. **Scores:** a table with one row per question: score (1–3), and a short note on what went wrong or "Correct". For misses, say whether it's isolated, a knock-on effect, or recurring.
 3. **Root causes and cascades** (only if something went wrong): the first wrong step, how it spread, whether the later logic was sound, whether similar mistakes recur.
-4. **Written answers:** the flag level, then each signal with its question, location, exact quote and why; otherwise one line, for example "no noticeable attention-to-detail problems in the written answers".
-5. **AI-use concern:** the level, then each signal with its question, location, exact quote and why, followed by the counter-signals.
+4. **Written answers, attention-to-detail concern:** the level, then each example with its question, location, exact quote and why; with nothing of note, one line, for example "no noticeable attention-to-detail problems in the written answers".
+5. **AI-use concern:** the level, then each example with its question, location, exact quote and why, followed by the counter-signals.
 6. **Not verified:** everything you couldn't check, with the reason (from `verify.py`, plus your own), and every conclusion that's an inference.
 
-**End with the structured result** as a fenced JSON block, so it can be pasted into the scoring form or compared with reviewers' scores:
+Just before the JSON block, add one line naming the two files you return (see "Files for the reviewer").
+
+**End with the structured result** as a fenced JSON block, so it can be pasted into the scoring form or compared with reviewers' scores. **The JSON block is always the last thing in the report, and it's always the full structured result below**, even if the reviewer asks for a short one: it already holds the scores and the recommendation, and the files are made from it.
 
 ```json
 {
@@ -297,8 +299,8 @@ When a flag is low, there's no opening line for it; its section covers it.
   "recommendation": "Yes",
   "recommendation_reason": "One or two sentences.",
   "root_causes": [{"question": "q2", "first_wrong_step": "...", "cascades_to": ["q6"], "kind": "instruction"}],
-  "ai_use": {"level": "low", "signals": [{"question": "Workbook 2", "location": "Workbook 2!A2", "quote": "=LET(…)", "why": "far more complex than the task needs"}], "counter_signals": ["..."], "instruction_applies": true},
-  "written_answers": {"level": "low", "signals": [{"question": "3b", "location": "text box at Answers (New)!B40", "quote": "...", "why": "same text as 5a"}]},
+  "ai_use": {"level": "low", "summary": "No noticeable AI signature in the work.", "signals": [{"question": "Workbook 2", "location": "Workbook 2!A2", "quote": "=LET(…)", "why": "far more complex than the task needs"}], "counter_signals": ["..."], "instruction_applies": true},
+  "written_answers": {"level": "medium", "summary": "3b and 4b repeat the 5a text.", "signals": [{"question": "3b", "location": "text box at Answers (New)!B40", "quote": "...", "why": "same text as 5a"}]},
   "file_checks": {"pivot_definitions": 0, "pivot_records": 0, "chart_objects": 0, "chart_pictures": 0, "google_markers": false, "template_variant": "current"},
   "not_verified": [{"check": "...", "reason": "..."}]
 }
@@ -311,6 +313,7 @@ When a flag is low, there's no opening line for it; its section covers it.
 - `file_checks`: copy the values from `verify.py`'s `file_checks`.
 - `instruction_applies`: `false` when the file has no AI rule.
 - `ai_use.level` and `written_answers.level`: `low`, `medium` or `high` (never "none").
+- `summary` (both flags): one sentence for the top-of-report line: what the level rests on.
 - `signals` (both flags): one object per example, with `question`, `location`, `quote` (exact) and `why`. Leave the list empty when the level is low and there's nothing to show.
 
 ## Files for the reviewer
@@ -322,6 +325,6 @@ After the chat report, give the reviewer two files. The reviewer reads them and 
    ```bash
    python3 <skill>/scripts/render_report.py <label>-grading.json <label>-grading.html
    ```
-3. Give both files to the reviewer (in an outputs folder, or however the environment shares files), and say in one line what they are: the HTML report starts with a "For the scoring form" section in the form's order, ready to copy across.
+3. Give both files to the reviewer (in an outputs folder, or however the environment shares files). Name them in the one line just before the JSON block (see "Report format"); the HTML report starts with the two concern lines and a "For the scoring form" section in the form's order, ready to copy across.
 
 `<label>` is the label the reviewer supplied (for example `candidate-a`), never a candidate's name; use only letters, digits and hyphens. If the files can't be written, say so: the chat report and its JSON block are complete on their own.
