@@ -98,7 +98,7 @@ Write them as reference points (what a strong answer covers), not text to match.
 
 **B5.** *Done 10 Dec:* the approved points are in their own file, `references/model-answers.md` (one section per written question), linked from `SKILL.md`; `answer-key.md` §4 now points to it. `SKILL.md` keeps treating them as "a sanity bar, not a model answer".
 
-**B6. Test:** a quick run on the working set. Check that written-answer comments get sharper without new marking-down, and that scores are unchanged.
+**B6. Test:** a quick run on the working set. Check that written-answer comments get sharper without new marking-down, and that scores are unchanged. *Done 10 Dec (iteration 6):* 64/64 vs 28/64; scores and Yes/No unchanged from iteration 5b; no new marking-down.
 
 ---
 
