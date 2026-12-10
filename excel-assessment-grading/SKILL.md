@@ -27,6 +27,7 @@ Opensignal screens Market Research Analyst applicants with a six-question Excel 
 - `references/exercise-instructions.md`: the exact candidate-facing wording, with notes on known template defects. Read the relevant part whenever you judge instruction following, or quote the instructions.
 - `scripts/verify.py`: recomputes every expected answer from the candidate's own raw data and checks what they produced. It ends with a "Not verified" list.
 - `scripts/dump.py`: a readable text dump of the workbook, for reading written answers, formulas and captions in context.
+- `scripts/render_report.py`: turns your final JSON result into an HTML report laid out like the scoring form, for the reviewer.
 
 The scripts are in the `scripts/` folder next to this file (in some environments that folder is `${CLAUDE_SKILL_DIR}/scripts`). They use only Python's standard library, so there's nothing to install.
 
@@ -57,6 +58,7 @@ The scripts are in the `scripts/` folder next to this file (in some environments
 6. **Check for AI use**, and set the AI-use flag.
 7. **Decide the recommendation.**
 8. **Write the report**, ending with the structured result.
+9. **Return the files** (see "Files for the reviewer"): the JSON result and an HTML report made from it.
 
 ## Reading what the file can and can't show
 
@@ -310,3 +312,16 @@ When a flag is low, there's no opening line for it; its section covers it.
 - `instruction_applies`: `false` when the file has no AI rule.
 - `ai_use.level` and `written_answers.level`: `low`, `medium` or `high` (never "none").
 - `signals` (both flags): one object per example, with `question`, `location`, `quote` (exact) and `why`. Leave the list empty when the level is low and there's nothing to show.
+
+## Files for the reviewer
+
+After the chat report, give the reviewer two files. The reviewer reads them and fills in the scoring form themselves; never write to the form or its responses sheet.
+
+1. Save the final JSON block, exactly as in the report, as `<label>-grading.json`.
+2. Make the HTML report from it:
+   ```bash
+   python3 <skill>/scripts/render_report.py <label>-grading.json <label>-grading.html
+   ```
+3. Give both files to the reviewer (in an outputs folder, or however the environment shares files), and say in one line what they are: the HTML report starts with a "For the scoring form" section in the form's order, ready to copy across.
+
+`<label>` is the label the reviewer supplied (for example `candidate-a`), never a candidate's name; use only letters, digits and hyphens. If the files can't be written, say so: the chat report and its JSON block are complete on their own.

@@ -137,11 +137,13 @@ Write them as reference points (what a strong answer covers), not text to match.
 2. Give both files to the reviewer alongside the chat report (the chat report stays unchanged).
 3. If the files can't be written, say so; the chat report and its JSON block are the fallback.
 
+*C1–C3 built 10 Dec on branch `html-report` (not yet tested).*
+
 **C4. Tests**
 
 - **Unit:** render the JSON results from the latest runs (iteration 6) and a few synthetic cases (empty signals, missing optional fields, quotes containing HTML characters); check the HTML is well formed and every form field is present.
 - **Look:** screenshot two rendered reports (one Yes, one No with medium flags) for Toby to review.
-- **Skill run:** a quick skill-only sealed run on the 7 working submissions used in iteration 6; check both files are produced, match the chat report's JSON, and contain no candidate name.
+- **Skill run:** a quick skill-only sealed run on the 7 working submissions used in iteration 6; check both files are produced, match the chat report's JSON, and contain no candidate name. (When copying results back from the run folders, copy the `*-grading.json` and `*-grading.html` files too.)
 
 **C5. Later (not now):** a spreadsheet version of the form section, or writing to the responses sheet, if reviewers ask for it. Both can be built from the same JSON.
 
