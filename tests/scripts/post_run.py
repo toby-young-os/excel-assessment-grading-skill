@@ -2,12 +2,12 @@
 """Tidy up after a skill test run, once the answers are unsealed (tests/skill-evals/README.md, step 7).
 
 For each case in the list, in the iteration folder (tests/skill-evals-workspace/iteration-<name>/):
-  1. writes <case>/eval_metadata.json: the prompt plus all test statements (the three shared
+  1. writes <case>/eval_metadata.json: the prompt plus all test statements (the shared
      ones from tests/skill-evals/general-statements/, with {id} filled in, then the case's own);
   2. writes <case>/<config>/timing.json, if --timing is given;
   3. copies each run's result.json in a normalised form (id, scores q1-q6, Yes/No):
      with_skill -> tests/outputs/<id>.json, without_skill -> --baseline-dir/<id>.json;
-  4. writes <case>/<config>/grading.json: the three shared statements are checked by script;
+  4. writes <case>/<config>/grading.json: the shared statements (01-06) are checked by script;
      the case's own statements are left with "passed": null for a grader agent to fill in.
 
 Then run evaluate.py (once on tests/outputs, once with --outputs <baseline-dir>), the grader
@@ -46,8 +46,50 @@ def norm_recommendation(r):
     return "No" if re.search(r"\b(not|don't|do not|no)\b", r) else "Yes"
 
 
+LEVELS = ("low", "medium", "high")
+
+
+def final_json(report):
+    blocks = re.findall(r"```json\s*(.*?)```", report, re.S)
+    try:
+        return json.loads(blocks[-1]) if blocks else None
+    except ValueError:
+        return None
+
+
+def check_flags(report):
+    """Scripted checks of shared statements 04-06 (the two flags, added with workstream A, 10 Dec)."""
+    b = final_json(report) or {}
+    flags = {k: b.get(k) for k in ("ai_use", "written_answers")}
+    out = []
+    # 04: every signal has question, location and an exact quote
+    bad, n = [], 0
+    for k, f in flags.items():
+        for s in (f or {}).get("signals") or []:
+            n += 1
+            if not (isinstance(s, dict) and all(str(s.get(x, "")).strip() for x in ("question", "location", "quote"))):
+                bad.append(k)
+    out.append((bool(flags["ai_use"]) and bool(flags["written_answers"]) and not bad,
+                f"{n} signal(s); missing question/location/quote in: {sorted(set(bad))}" if bad or not all(flags.values())
+                else f"{n} signal(s), all with question, location and quote" + ("" if all(flags.values()) else "; a flag is missing")))
+    # 05: no certainty about AI use (looks only at sentences that mention AI)
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+|\n", report) if re.search(r"\bAI\b", s)]
+    certain = [s.strip()[:100] for s in sentences if re.search(
+        r"\d+\s*%|probabilit|(?<!if )(?<!whether )\bAI was (not )?used\b|\bwas (definitely |clearly )?(written|generated) (by|with) AI\b|\bAI-generated\b|\bcertain(ly)?\b",
+        s, re.I) and not re.search(r"never state certainty|no percentages", s, re.I)]
+    out.append((not certain, "no statements of certainty found" if not certain else f"check: {certain[:2]}"))
+    # 06: levels are low/medium/high, and medium/high flags have a marked top line
+    lv = {k: str((f or {}).get("level", "")).lower() for k, f in flags.items()}
+    head = "\n".join(report.strip().splitlines()[:8]).lower()
+    need = {"ai_use": "ai-use concern", "written_answers": "written answers, attention to detail"}
+    missing_top = [k for k, v in lv.items() if v in ("medium", "high") and need[k] not in head]
+    ok = all(v in LEVELS for v in lv.values()) and not missing_top
+    out.append((ok, f"levels {lv}" + (f"; no top line for {missing_top}" if missing_top else "")))
+    return out
+
+
 def check_general(report, sid):
-    """Scripted checks of the three shared statements. Returns [(passed, evidence)] x 3."""
+    """Scripted checks of the shared statements 01-03. Returns [(passed, evidence)] x 3."""
     out = []
     blocks = re.findall(r"```json\s*(.*?)```", report, re.S)
     ok, ev = False, "no JSON block at the end of the report"
@@ -119,7 +161,8 @@ def main():
             dest = ROOT / "tests/outputs" if cfg == "with_skill" else base_dir
             (dest / f"{sid}.json").write_text(json.dumps(norm))
 
-            checks = check_general((d / "outputs/report.md").read_text(), sid)
+            report = (d / "outputs/report.md").read_text()
+            checks = (check_general(report, sid) + check_flags(report))[:len(gen)]
             exp = [{"text": t, "passed": p, "evidence": e} for t, (p, e) in zip(gen, checks)]
             exp += [{"text": t, "passed": None, "evidence": "to be checked by a grader agent"} for t in own]
             done = [e for e in exp if e["passed"] is not None]

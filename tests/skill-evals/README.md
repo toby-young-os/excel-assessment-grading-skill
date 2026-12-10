@@ -3,7 +3,7 @@
 Test cases for `excel-assessment-grading`. They live outside the skill on purpose: they point at the anonymised submissions in `tests/inputs/submissions/`, which are git-ignored, so they only run on a machine that has those files.
 
 - **`grade-sub-NNN/`**: one folder per submission, holding `prompt.md` (the reviewer's request), `case.yaml` and `graders/` (that case's own test statements).
-- **`general-statements/`**: the three statements checked on every case: the final JSON block, the not-verified section, and no candidate identity. `{id}` is filled in per case, and `post_run.py` checks them by script.
+- **`general-statements/`**: the statements checked on every case: the final JSON block, the not-verified section, no candidate identity, and (added 10 Dec with the two flags) located and quoted flag signals, no certainty about AI use, and flag levels with top lines. `{id}` is filled in per case, and `post_run.py` checks them by script.
 - **Lists:**
   - `quick.txt`: 6 working submissions, one per group.
   - `full.txt`: all 13 working submissions.

@@ -7,6 +7,8 @@ candidate file is needed, then checks verify.py and build_test_set.py on them:
   1. Instructions stored as cells, not text boxes   -> template variant still detected
   2. Full client-scope data pasted, Sprint filter left on   -> NOT reported as "Sprint rows only"
   3. Control: only Sprint's rows pasted   -> still reported as "Sprint rows only"
+  4. Written answers placed awkwardly (side-by-side prompts, an answer above its prompt, 5a without
+     "data sets")   -> assigned to the right prompts, with locations; the 5a gap is signalled
 
 The test workbooks are written to a temporary folder and deleted afterwards.
 
@@ -99,6 +101,28 @@ def main():
         results.append(("3 control: Sprint rows only is still caught",
                         q1.get("sprint_only") is True and not q1.get("filter_left_on"),
                         f"rows={q1.get('data_rows')} sprint_only={q1.get('sprint_only')}"))
+
+        # 4. Written answers placed awkwardly (workstream A, 10 Dec): 3a and 3b prompts side by side in
+        #    different columns, each answer below its own prompt; a 4a answer placed just ABOVE its prompt;
+        #    5a answered without the "data sets" part. Prompts and answers are cells here (openpyxl drops
+        #    the template's text boxes when saving).
+        wb = openpyxl.load_workbook(TEMPLATE)
+        ws = wb["Answers (New)"]
+        text = "The markets with the lowest share all sit in smaller cities where the rival carriers have stronger coverage overall."
+        ws["B36"], ws["E36"] = "3a) Explain the steps you took.", "3b) What factors may explain this?"
+        ws["B39"], ws["E39"] = "A: " + text, "B: " + text.replace("lowest", "weakest")
+        ws["B64"], ws["B66"] = "C: " + text.replace("markets", "five markets"), "4a) Explain the steps you took."
+        ws["B91"], ws["B93"] = "5a) Why was it so successful? What data sets would you add?", "D: " + text.replace("cities", "towns")
+        p4 = tmp / "written_layout.xlsx"; wb.save(p4)
+        w = run_verify(p4)["written_answers"]
+        got = {k: w.get(k, {}).get("rows") for k in ("3a", "3b", "4a", "5a")}
+        sig = [s["signal"] for s in w.get("attention_signals", []) if s["question"] == "5a"]
+        results.append(("4a side-by-side prompts: each answer goes to the prompt in its own column",
+                        got["3a"] == [39] and got["3b"] == [39], f"3a rows {got['3a']}, 3b rows {got['3b']}"))
+        results.append(("4b an answer just above its prompt is assigned to that prompt", got["4a"] == [64], f"4a rows {got['4a']}"))
+        results.append(("4c every assigned answer has a location", all(w.get(k, {}).get("locations") for k in ("3a", "3b", "4a", "5a")),
+                        {k: w.get(k, {}).get("locations") for k in ("3a", "3b", "4a")}))
+        results.append(("4d 5a without the 'data sets' part is signalled", any("data sets" in s for s in sig), sig))
 
     for name, ok, detail in results:
         print(f"{'PASS' if ok else 'FAIL'}  {name}  [{detail}]")
