@@ -36,6 +36,15 @@ ADVANCED_FUNCS = {"LET", "LAMBDA", "FILTER", "CHOOSECOLS", "CHOOSEROWS", "VSTACK
 
 
 # ----------------------------------------------------------------------------- helpers
+def col_letter(n):
+    """1 -> A, 27 -> AA."""
+    s = ""
+    while n:
+        n, r = divmod(n - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
 def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", str(s).lower()).strip()
 
@@ -738,31 +747,57 @@ def check_written(wb, sheet, labels, with_text=True):
     boxes = sorted([o for o in wb.drawing_objects(sheet) if o["type"] == "textbox"], key=lambda o: (o["row"] or 0))
     q6row, q3row = labels.get("6"), labels.get("3")
     prompt_re = re.compile(r"^\s*(3a|3b|4a|4b|5a)\)", re.I)
-    # Prompt positions (from the template's prompt text boxes, or prompt text typed in cells).
-    prompts = [(b["row"] or 0, prompt_re.match(b["text"]).group(1).lower()) for b in boxes if prompt_re.match(b["text"])]
+    # Prompt positions (from the template's prompt text boxes, or prompt text typed in cells): (top row, bottom row, label).
+    prompts = [(b["row"] or 0, b.get("row_to") or b["row"] or 0, prompt_re.match(b["text"]).group(1).lower(), b.get("col"))
+               for b in boxes if prompt_re.match(b["text"])]
     # Written answers can also be typed into cells: long text on the answers tab below Q3's label.
     cell_answers = []
     for c in wb.cells(sheet)["cells"]:
         if isinstance(c.value, str) and not c.formula:
             if prompt_re.match(c.value):
-                prompts.append((c.row, prompt_re.match(c.value).group(1).lower()))
+                prompts.append((c.row, c.row, prompt_re.match(c.value).group(1).lower(), c.col))
             elif len(c.value.strip()) >= 40 and len(c.value.split()) >= 8 and (q3row is None or c.row > q3row) \
                     and not re.match(r"^\s*[1-6]\)", c.value):
-                cell_answers.append({"type": "cell", "row": c.row, "ref": c.ref, "text": c.value.strip()})
+                cell_answers.append({"type": "cell", "row": c.row, "col": c.col, "ref": c.ref, "text": c.value.strip()})
     prompts.sort()
 
-    def slot_for(row):
+    def slot_for(row, row_to=None, col=None):
+        """Assign an answer to the nearest prompt label. Answers normally sit below their prompt, but some
+        candidates put the answer just above it, so a prompt up to 3 rows below the answer wins when it is
+        closer than the prompt above. When prompts sit side by side (e.g. 3a and 3b in different columns),
+        a prompt in the same column (within one column) is preferred. Returns (slot, how)."""
+        row_to = row_to or row
         if q6row and row >= q6row:
-            return "q6_commentary"
-        before = [p for r, p in prompts if r <= row]
-        return before[-1] if before else "unassigned"
+            return "q6_commentary", "below the Q6 label"
+
+        def off(pcol):   # 0 when in the same column (or column unknown), else 1
+            return 0 if col is None or pcol is None or abs(pcol - col) <= 1 else 1
+        def pick(cands):
+            """Nearest by rows; among prompts side by side with the nearest (within 3 rows of it), prefer the
+            same column."""
+            if not cands:
+                return None
+            nearest = min(d for d, _, _ in cands)
+            group = [(off(pc), d, label) for d, label, pc in cands if d - nearest <= 3]
+            o, d, label = min(group)
+            return d, label, o
+        a = pick([(row - bottom, label, pc) for top, bottom, label, pc in prompts if top <= row])
+        b = pick([(top - row_to, label, pc) for top, bottom, label, pc in prompts if top > row_to and top - row_to <= 3])
+        if b and (a is None or b[0] < a[0]):
+            return b[1], f"prompt {b[1]} is {b[0]} row(s) below"
+        if a:
+            return a[1], f"below prompt {a[1]}"
+        return "unassigned", "no prompt label nearby"
 
     slots = defaultdict(list)
     for b in boxes:
         if not prompt_re.match(b["text"]):
-            slots[slot_for(b["row"] or 0)].append(b)
+            slot, how = slot_for(b["row"] or 0, b.get("row_to"), b.get("col"))
+            b = dict(b, how=how, location=f"text box at {sheet}!{col_letter(b.get('col') or 1)}{b['row'] or 0}")
+            slots[slot].append(b)
     for c in cell_answers:
-        slots[slot_for(c["row"])].append(c)
+        slot, how = slot_for(c["row"], None, c.get("col"))
+        slots[slot].append(dict(c, how=how, location=f"{sheet}!{c['ref']}"))
     out = {}
     for slot in ("3a", "3b", "4a", "4b", "5a", "q6_commentary", "unassigned"):
         bs = slots.get(slot, [])
@@ -771,7 +806,9 @@ def check_written(wb, sheet, labels, with_text=True):
         words = len(text.split()) if text and not placeholder else 0
         entry = {"present": bool(words), "placeholder_left": placeholder, "words": words,
                  "rows": [b["row"] for b in bs],
-                 "sources": sorted({("cell " + b["ref"]) if b["type"] == "cell" else "text box" for b in bs})}
+                 "sources": sorted({("cell " + b["ref"]) if b["type"] == "cell" else "text box" for b in bs}),
+                 "locations": [b["location"] for b in bs],
+                 "assigned_by": sorted({b["how"] for b in bs})}
         if with_text and words:
             entry["text"] = text
         if bs or slot not in ("unassigned",):
@@ -784,6 +821,24 @@ def check_written(wb, sheet, labels, with_text=True):
             if difflib.SequenceMatcher(None, texts[a], texts[b]).ratio() > 0.85:
                 dup.append(f"{a}~{b}")
     out["near_identical"] = dup
+    # Mechanical signals for the written-answers flag (attention to detail). Judgement stays with the reviewer
+    # and the model: bullets, shorthand and isolated typos are deliberately NOT detected here.
+    sig = []
+    for k in ("3a", "3b", "4a", "4b", "5a"):
+        e = out.get(k, {})
+        if e.get("placeholder_left"):
+            sig.append({"question": k, "location": ", ".join(e.get("locations", [])) or "Answers tab", "signal": "placeholder text left in"})
+        elif not e.get("present"):
+            sig.append({"question": k, "location": "Answers tab (no answer found near the prompt)", "signal": "answer missing"})
+    for pair in dup:
+        a, b = pair.split("~")
+        sig.append({"question": f"{a}, {b}", "location": "; ".join(out[a]["locations"] + out[b]["locations"]),
+                    "signal": "near-identical text pasted across answers"})
+    e5 = out.get("5a", {})
+    if e5.get("present") and not re.search(r"\bdata", " ".join(b["text"] for b in slots.get("5a", [])), re.I):
+        sig.append({"question": "5a", "location": ", ".join(e5.get("locations", [])),
+                    "signal": "the 'which data sets would you add' part may be unanswered (no mention of data)"})
+    out["attention_signals"] = sig
     alltext = " ".join(b["text"] for b in boxes)
     out["style_counts"] = {
         "transition_words": len(re.findall(r"\b(additionally|furthermore|moreover|overall|in conclusion|notably)\b", alltext, re.I)),
@@ -948,16 +1003,22 @@ def summary(r):
         L.append(f"   longest: {x['sheet']}!{x['cell']} ({x['length']} chars) {x['formula'][:160]}")
     L.append(f"   typed numbers outside pivots (by tab): {f['typed_numbers_outside_pivots']}")
     w = r["written_answers"]
-    L.append(f"\n== Written answers (assigned to a question by position on the Answers tab; read them to confirm)")
+    L.append(f"\n== Written answers (each assigned to the nearest question prompt; read them to confirm)")
     for k in ("3a", "3b", "4a", "4b", "5a", "q6_commentary", "unassigned"):
         e = w.get(k, {})
         if k == "unassigned" and not e.get("present"):
             continue
         L.append(f"   {k}: {'present' if e.get('present') else ('placeholder left' if e.get('placeholder_left') else 'missing')}"
-                 f" ({e.get('words', 0)} words{'; from ' + ', '.join(e['sources']) if e.get('sources') else ''})")
+                 f" ({e.get('words', 0)} words{'; at ' + ', '.join(e['locations']) if e.get('locations') else ''}"
+                 f"{'; ' + ', '.join(e['assigned_by']) if e.get('assigned_by') else ''})")
         if e.get("text"):
             L.append("      " + e["text"].replace("\n", "\n      "))
     L.append(f"   near-identical answers: {w.get('near_identical') or 'none'} | style counts: {w.get('style_counts')}")
+    L.append("   attention-to-detail signals (mechanical only; bullets, shorthand and isolated typos are not counted):")
+    for s in w.get("attention_signals") or []:
+        L.append(f"      - {s['question']}: {s['signal']} ({s['location']})")
+    if not w.get("attention_signals"):
+        L.append("      none found mechanically")
     L.append("\n== Not verified")
     for n in r["not_verified"]:
         L.append(f"   - {n['check']}: {n['reason']}")
