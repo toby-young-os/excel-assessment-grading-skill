@@ -15,7 +15,7 @@ How to build, test and ship the changes the human reviewers decided on 9 Dec (`n
 |---|---|---|---|
 | 1 | **A. Flags:** AI-use scale and the written-answers flag (P26) | – | – |
 | 2 | **B. Model answers** (P11) | – (can run alongside A) | Who reviews the drafts (B4) |
-| 3 | **C. Record results in the scoring form** (P27) | A (the JSON shape must be stable) | Lisette: sheet access and the marker (C1) |
+| 3 | **C. Return the result as files: HTML report plus JSON** (P27, revised 10 Dec) | A (the JSON shape must be stable) | Toby: review the look of the report |
 | 4 | **D. AI-use test cases** (P17) | A (tests the new flags) | – |
 | 5 | **E. Reviewer how-to and packaging** | A–C | – |
 | 6 | **G. Re-test and final check** | A–D | – |
@@ -102,44 +102,52 @@ Write them as reference points (what a strong answer covers), not text to match.
 
 ---
 
-## C. Record results in the scoring form (P27)
+## C. Return the result as files: HTML report plus JSON (P27, revised 10 Dec)
 
-**Goal.** By default the skill writes its result as a new row in the scoring form's responses sheet (*Excel Eval Form Template (Responses)*, owned by Lisette), clearly marked as the AI's first pass. The human reviewer confirms or edits the row. Later, optionally, an HTML view of the result.
+**Goal.** The reviewer uploads a candidate's workbook to Claude and gets back, next to the chat report, two files: a readable **HTML report** laid out like the scoring form, and the **JSON result**. The reviewer reads the report and fills in the scoring form themselves. Nothing is written to the form or its responses sheet.
 
-**C1. Design (with Lisette)**
+**Why (Toby, 10 Dec):** at the stakeholder sync the reviewers said they don't mind much what comes back from the AI, because the reviewer checks it and fills in the form anyway. Files avoid sheet permissions, reviews and connector set-up, are easy to change later, and are simple to build. The earlier plan (writing rows into the responses sheet) and its open points for Lisette are retired; it can be revisited later, building on the same JSON.
 
-- Map the JSON result to the form's 18 columns:
+**C1. Design: the HTML report** (based on the report mock-ups, `reports/report-mockups.html`):
 
-| Form column | Value |
+1. **Header:** the candidate label, the date, the template version, and the line "AI first pass: the human reviewer checks this and fills in the scoring form".
+2. **Flag lines** at the top when a flag is medium or high, exactly as in the chat report.
+3. **"For the scoring form"**, in the form's order (`Form Responses 1`) so the reviewer can copy across:
+
+| Form field | From the JSON |
 |---|---|
-| Timestamp | time of writing |
-| Email Address | the reviewer's email (or blank; to agree) |
-| Reviewer Name | the reviewer's name |
-| Candidate Name | as given by the reviewer in the request |
-| Q1–Q6 score | `scores.q1`–`q6` |
-| Q1–Q6 comment | `comments.q1`–`q6` |
-| Recommendation | `recommendation` (Yes/No) |
-| Other thoughts | `recommendation_reason`, the flag levels with a pointer to the report, and "AI first pass – to be confirmed by the reviewer" |
+| Q1 score / comment ("Did the candidate correctly filter the dataset?") | `scores.q1` / `comments.q1` |
+| Q2 score / comment ("Did the candidate correctly produce a win share chart?") | `scores.q2` / `comments.q2` |
+| Q3 score / comment ("Did they calculate win share correctly?") | `scores.q3` / `comments.q3` |
+| Q4 score / comment ("Did they calculate percent change correctly?") | `scores.q4` / `comments.q4` |
+| Q5 score / comment | `scores.q5` / `comments.q5` |
+| Q6 score / comment | `scores.q6` / `comments.q6` |
+| Recommendation (phone screen) | `recommendation` |
+| Other thoughts | `recommendation_reason` plus the flag levels |
 
-- **The marker.** Proposal: a new column after the form's columns, **"Entry type"**: `AI first pass`, which the reviewer changes to `Confirmed` (or `Edited`). The "Other thoughts" note is the fallback if a new column isn't allowed.
-- **Access.** Does every reviewer who runs the skill have edit access to the responses sheet? Is the Google Sheets connector available to them?
-- **Risk.** Rows written into a sheet linked to a Google Form are not form submissions: no notifications, and they don't appear in the form's own summary. Lisette should confirm that's acceptable.
+4. **The two flags in full:** level, then each signal with question, location, exact quote and why; counter-signals for AI use.
+5. **Root causes and cascades**, then **not verified**.
+6. Self-contained: inline CSS, no external files or scripts, readable on screen and printed (A4), light colours that work in dark mode too.
 
-**C2. `SKILL.md`**, a new final workflow step, "Record the result":
+**C2. `scripts/render_report.py`** (standard library only, like the other scripts): reads the JSON result and writes the HTML. It escapes all text (candidate quotes can contain anything) and fails clearly on a malformed JSON. A missing optional field leaves its section out rather than breaking the page.
 
-1. Confirm the candidate name and the reviewer's name with the reviewer.
-2. Append **one** row; never overwrite or delete existing rows.
-3. Read the row back and report where it was written.
-4. If the connector isn't available or the write fails, say so and give the JSON block and a ready-to-paste row instead.
+**C3. `SKILL.md`**, a new final workflow step, "Return the files":
 
-The sheet ID lives in a small config reference (e.g. `references/scoring-form.md`), not hard-coded in the instructions.
+1. Save the JSON result as `<label>-grading.json` and run `render_report.py` to make `<label>-grading.html`, using the reviewer's label, never a candidate name.
+2. Give both files to the reviewer alongside the chat report (the chat report stays unchanged).
+3. If the files can't be written, say so; the chat report and its JSON block are the fallback.
 
-**C3. Testing**
+*C1–C3 built 10 Dec on branch `html-report` (not yet tested).*
 
-- On a **copy** of the responses sheet, never the live one: run on 2–3 working submissions, then check the rows, the marker and the read-back.
-- Then a supervised pilot on the live sheet with Lisette, on one real submission.
+**C4. Tests**
 
-**C4. Later: HTML view.** An optional step that renders the JSON result as a page, like `reports/report-mockups.html`. Planned separately once C is in use.
+- **Unit:** render the JSON results from the latest runs (iteration 6) and a few synthetic cases (empty signals, missing optional fields, quotes containing HTML characters); check the HTML is well formed and every form field is present.
+- **Look:** screenshot two rendered reports (one Yes, one No with medium flags) for Toby to review.
+- **Skill run:** a quick skill-only sealed run on the 7 working submissions used in iteration 6; check both files are produced, match the chat report's JSON, and contain no candidate name. (When copying results back from the run folders, copy the `*-grading.json` and `*-grading.html` files too.)
+
+*C4 run 10 Dec (iteration 7, skill-only, 7 working submissions):* `tests/scripts/test_render_report.py` 14/14 (7 real results plus edge cases); one narrow-screen layout fix after the look check; every run produced both files, the HTML was well formed, and no candidate name appeared in any output. Two instruction gaps in `SKILL.md` found: (1) 2 of 7 runs put the "files" line after the JSON block, so the report no longer ended with it; (2) 1 of 7 (sub-107) wrote a short custom JSON block in the report because the request said "short JSON block", keeping the full result only in the grading file. Scores and Yes/No otherwise in line with iteration 6 (two one-point Q moves, run-to-run). Fix proposed: keep the JSON block last and mention the files before it; the final block is always the full result. *Fixed 10 Dec, plus Toby's change:* both concern lines ("AI-use concern: LEVEL" and "Written answers, attention-to-detail concern: LEVEL") now always open the chat report and the HTML (under the "AI first pass" box, coloured by level), each with a one-sentence `summary` (new JSON field). **Re-check done (iteration 7b, skill-only, sub-105, 107, 120):** all 3 reports open with both concern lines and summaries, end with the full JSON block, and their files match it; the HTML shows both coloured lines; all shared checks pass. Workstream C done.
+
+**C5. Later (not now):** a spreadsheet version of the form section, or writing to the responses sheet, if reviewers ask for it. Both can be built from the same JSON.
 
 ---
 
@@ -171,7 +179,7 @@ The sheet ID lives in a small config reference (e.g. `references/scoring-form.md
 - installing the skill and turning on code execution;
 - what to ask;
 - what the report contains and how to read the two flags;
-- the form row and how to confirm it;
+- the HTML report and JSON file it returns, and how to copy the "For the scoring form" section into the form;
 - what the skill doesn't do;
 - the name clash with the old `excel-assessment-grading` skill.
 
@@ -195,6 +203,6 @@ The sheet ID lives in a small config reference (e.g. `references/scoring-form.md
 
 ## Decisions needed before or during the build
 
-1. **C1, with Lisette:** the marker (a new "Entry type" column, or a note in "Other thoughts"), what goes in the Email column, edit access for reviewers, and whether non-form rows in the responses sheet are acceptable.
+1. ~~C1, with Lisette: marker column, Email column, access, non-form rows~~: retired 10 Dec. The result is returned as files (HTML plus JSON) instead of written to the responses sheet.
 2. **B4:** who reviews and approves the drafted model answers.
 3. ~~Whether the demo submission joins the test set~~: added to the working set as `sub-131` (10 Dec).

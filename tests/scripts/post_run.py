@@ -80,9 +80,9 @@ def check_flags(report):
     out.append((not certain, "no statements of certainty found" if not certain else f"check: {certain[:2]}"))
     # 06: levels are low/medium/high, and medium/high flags have a marked top line
     lv = {k: str((f or {}).get("level", "")).lower() for k, f in flags.items()}
-    head = "\n".join(report.strip().splitlines()[:8]).lower()
-    need = {"ai_use": "ai-use concern", "written_answers": "written answers, attention to detail"}
-    missing_top = [k for k, v in lv.items() if v in ("medium", "high") and need[k] not in head]
+    head = "\n".join(report.strip().splitlines()[:8]).lower().replace("attention to detail", "attention-to-detail concern")
+    need = {"ai_use": "ai-use concern", "written_answers": "attention-to-detail concern"}
+    missing_top = [k for k, v in lv.items() if need[k] not in head]   # both lines, at every level (10 Dec)
     ok = all(v in LEVELS for v in lv.values()) and not missing_top
     out.append((ok, f"levels {lv}" + (f"; no top line for {missing_top}" if missing_top else "")))
     return out
