@@ -148,7 +148,7 @@ Updated 9 Dec after the human reviewers' answers. `SKILL.md` follows the "Now" c
 | D7, P26 | AI-use flag | Level none / low / medium / high; never changes scores or the Yes/No | **Decided 9 Dec:** low / medium / high only ("low" may read "no noticeable AI signature"); never state certainty |
 | P11 | Model answers for the written questions | Logical, plausible, consistent with the candidate's own numbers; the 2021 key's one-liners as reference points | **Decided 9 Dec:** distill model answers from the 2021 key and draft the missing ones (3a, 4a, updated 4b, 5a data sets) for human review |
 | P24 / D6 | Anonymise first? | No: the reviewer gives the file and an optional label; the skill doesn't repeat names | Deferred |
-| P27 | Where results go | Chat report plus JSON block | **Decided 9 Dec:** record the result directly in the scoring form's responses, marked as the AI's first pass for the human reviewer to confirm; an HTML view later |
+| P27 | Where results go | Chat report plus JSON block | **Revised 10 Dec:** also return an HTML report laid out like the scoring form, plus the JSON file; the reviewer fills in the form. Nothing is written to the responses sheet |
 | P18 / D2 | Fetch the live template at run time? | Use `references/exercise-instructions.md`; re-extract when the template changes | Resolved 9 Dec: keep our own copy |
 
 ---
