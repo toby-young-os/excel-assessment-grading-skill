@@ -4,7 +4,7 @@ Working file. Lists everything the rebuild needs, where it is, and who owns it. 
 
 **Status key:** Have = readable now · Linked = location known, not yet pulled · Missing = location unknown or not yet provided · Decision = needs a team call, not a document
 
-**Gap and question codes:** G1 to G9 are the gaps in `notes/archive/excel-assessment-grading-review.md` section 2. P1 to P27 are the open questions in `notes/open-questions.md`; Q1 to Q6 always mean the exercise's questions. OQ1 to OQ6 are the open questions in `notes/archive/excelassessment-channel-extract.md` Part 4.
+**Gap and question codes:** G1 to G9 are the gaps in `notes/archive/excel-assessment-grading-review.md` section 2. P1 to P28 are the open questions in `notes/open-questions.md`; Q1 to Q6 always mean the exercise's questions. OQ1 to OQ6 are the open questions in `notes/archive/excelassessment-channel-extract.md` Part 4.
 
 ---
 

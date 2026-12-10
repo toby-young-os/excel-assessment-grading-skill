@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: grade-sub-152
+expected_outcome: |
+  AI-use case (added 10 Dec): a submission a human reviewer suspected of AI use, mixed with low effort (Dec 2025: "no work shown and the answers were not even on the answer tab"). Tests the AI-use concern and how missing work is handled. The file is not examined in advance; statements come from what the reviewers said.
