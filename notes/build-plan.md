@@ -82,7 +82,7 @@ How to build, test and ship the changes the human reviewers decided on 9 Dec (`n
 
 ## B. Model answers (P11)
 
-**B1.** Download the 2021 key from #excelassessment (Slack file `F066XEAM62U`). Compare it with `resources/answer-key-2021-05-31.xlsx` by checksum and content. Record the result.
+**B1.** *Done 10 Dec:* the Slack file is byte-identical to the local copy (same SHA-256).  Download the 2021 key from #excelassessment (Slack file `F066XEAM62U`). Compare it with `resources/answer-key-2021-05-31.xlsx` by checksum and content. Record the result.
 
 **B2.** Distill the written-answer content in the key: 3b, 4b (old "worse" wording), 5a and the Q6 commentary. Most of this is already summarised in `references/answer-key.md` §4; check it against the source.
 
@@ -94,11 +94,11 @@ How to build, test and ship the changes the human reviewers decided on 9 Dec (`n
 
 Write them as reference points (what a strong answer covers), not text to match.
 
-**B4. Review gate.** A human reviewer (Joni or someone she names) approves or edits the drafts. Nothing unapproved goes into the skill.
+**B4. Review gate.** *Done 10 Dec:* approved by Toby (provisional); Jeremy reviewing.  A human reviewer (Joni or someone she names) approves or edits the drafts. Nothing unapproved goes into the skill.
 
-**B5.** Add the approved points to `references/answer-key.md` §4. `SKILL.md` keeps treating them as "a sanity bar, not a model answer".
+**B5.** *Done 10 Dec:* the approved points are in their own file, `references/model-answers.md` (one section per written question), linked from `SKILL.md`; `answer-key.md` §4 now points to it. `SKILL.md` keeps treating them as "a sanity bar, not a model answer".
 
-**B6. Test:** a quick run on the working set. Check that written-answer comments get sharper without new marking-down, and that scores are unchanged.
+**B6. Test:** a quick run on the working set. Check that written-answer comments get sharper without new marking-down, and that scores are unchanged. *Done 10 Dec (iteration 6):* 64/64 vs 28/64; scores and Yes/No unchanged from iteration 5b; no new marking-down.
 
 ---
 
@@ -160,7 +160,7 @@ The sheet ID lives in a small config reference (e.g. `references/scoring-form.md
 
 **D4.** One sealed, isolated run, with and without the skill.
 
-**Optional:** the demo submission in `private/demo/` could be added the same way (as `sub-153`, standby). Its human verdict is Nizar's review from 18 Aug.
+**Done 10 Dec:** the demo submission was added to the working set as `sub-131` (not as standby), with three case statements.
 
 ---
 
@@ -183,7 +183,7 @@ The sheet ID lives in a small config reference (e.g. `references/scoring-form.md
 
 ## G. Re-test and final check
 
-**G1.** A full sealed run on the 13 working submissions, with and without the skill. Compare with iteration 4 on report checks, scores and Yes/No, and check the new flags.
+**G1.** A full sealed run on the 14 working submissions, with and without the skill. Compare with iteration 4 on report checks, scores and Yes/No, and check the new flags.
 
 **G2.** One final check on the held-back 6 and batch 2, once only: are the 19/10/29 figures still in line?
 
@@ -197,4 +197,4 @@ The sheet ID lives in a small config reference (e.g. `references/scoring-form.md
 
 1. **C1, with Lisette:** the marker (a new "Entry type" column, or a note in "Other thoughts"), what goes in the Email column, edit access for reviewers, and whether non-form rows in the responses sheet are acceptable.
 2. **B4:** who reviews and approves the drafted model answers.
-3. **D/E:** whether the demo submission joins the test set (standby).
+3. ~~Whether the demo submission joins the test set~~: added to the working set as `sub-131` (10 Dec).

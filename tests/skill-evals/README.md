@@ -6,7 +6,7 @@ Test cases for `excel-assessment-grading`. They live outside the skill on purpos
 - **`general-statements/`**: the statements checked on every case: the final JSON block, the not-verified section, no candidate identity, and (added 10 Dec with the two flags) located and quoted flag signals, no certainty about AI use, and flag levels with top lines. `{id}` is filled in per case, and `post_run.py` checks them by script.
 - **Lists:**
   - `quick.txt`: 6 working submissions, one per group.
-  - `full.txt`: all 13 working submissions.
+  - `full.txt`: all 14 working submissions (`sub-131` added 10 Dec).
   - `batch2.txt`: batch 2 (`sub-121` to `sub-130`, added 3 Dec). Like the held-back set, only the shared statements apply. Run once on 3 Dec (`tests/results/20261203-1028-batch2.md`).
   - `holdout.txt`: the 6 held-back submissions. They have no statements of their own, so the files weren't examined in advance. They were run **once**, on 1 Dec (`tests/results/20261201-1251-held-back.md`). Don't tune the skill on their results, and don't rerun them as if they were unseen.
 
@@ -25,9 +25,9 @@ What remains: a determined run could still search the whole machine. Isolation p
 
 1. Commit the test statements to git, so a lost key can't lose anything.
 2. Generate a key in the session that runs the tests: `SEAL_KEY=$(openssl rand -hex 24)`. Keep it in that session only.
-3. `tests/scripts/prepare_isolated_runs.sh /tmp/xrun-<random> tests/skill-evals/<quick|full>.txt <iteration>`
+3. `tests/scripts/prepare_isolated_runs.sh /tmp/xrun-<random> tests/skill-evals/<quick|full>.txt <iteration> [--skill-only]`. **Routine runs use `--skill-only`** (decided 10 Dec): compare with the human reviewers and the previous skill version. Run with and without the skill only at milestones: the final check, or when the Claude model changes.
 4. `SEAL_KEY=… tests/scripts/seal_eval_answers.sh seal`, then check with `… status`.
-5. Launch two agents per case (with the skill and without), giving each only its isolated folder. Use the prompt below. Note each agent's token count and duration from its usage line.
+5. Launch one agent per case with the skill (plus one without, at milestones), giving each only its isolated folder. Use the prompt below. Note each agent's token count and duration from its usage line.
 6. When all runs are done:
    1. copy the outputs back to `tests/skill-evals-workspace/iteration-<name>/<case>/<config>/outputs/`;
    2. delete the `/tmp` run folder (it holds candidate copies);

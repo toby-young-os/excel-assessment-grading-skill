@@ -22,7 +22,8 @@ Opensignal screens Market Research Analyst applicants with a six-question Excel 
 
 ## Files in this skill
 
-- `references/answer-key.md`: expected answers, the figures that identify common wrong paths, reference points for written answers, and the workbook layout. **Read it at the start of every run.**
+- `references/answer-key.md`: expected answers, the figures that identify common wrong paths, and the workbook layout. **Read it at the start of every run.**
+- `references/model-answers.md`: reference points for the written answers (3a, 3b, 4a, 4b, 5a, Q6 commentary). Read it when you check the written answers.
 - `references/exercise-instructions.md`: the exact candidate-facing wording, with notes on known template defects. Read the relevant part whenever you judge instruction following, or quote the instructions.
 - `scripts/verify.py`: recomputes every expected answer from the candidate's own raw data and checks what they produced. It ends with a "Not verified" list.
 - `scripts/dump.py`: a readable text dump of the workbook, for reading written answers, formulas and captions in context.
@@ -162,7 +163,7 @@ Use whole points (1, 2 or 3). 2 means partly correct. Reviewers vary, so aim for
 - is logical and directionally plausible;
 - agrees with the candidate's own numbers and workbook. 3a and 4a should describe what the workbook actually does, and 4b and 5a should fit the direction in the candidate's own data.
 
-The reference points in `answer-key.md` §4 are a sanity bar, not a model answer. Write about storytelling briefly: did they explain *why* trends happened? The reviewer reads the answers in depth.
+Compare each answer with the reference points in `references/model-answers.md`. They're a sanity bar, not a model answer: a different but sensible, data-grounded answer is fine, and never mark an answer down for differing from them. Write about storytelling briefly: did they explain *why* trends happened? The reviewer reads the answers in depth.
 
 ### The written-answers flag: attention to detail
 

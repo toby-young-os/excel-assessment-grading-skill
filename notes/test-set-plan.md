@@ -147,6 +147,14 @@ Ten more submissions, `sub-121` to `sub-130`, added to check that the results on
 
 ---
 
+## 2d. sub-131 (added 10 Dec 2026)
+
+One more submission, added to the **working set** (not held back, because it was examined before being added). Toby supplied the file; it is most likely the submission graded in the 18 Aug reviewer demo session (P16). Review: `reviewer-03`, Aug 2026, scores 3, 3, 3, 2, 3, 3, Yes (strong group). Older template (no AI rule), native Excel, two pivot definitions without data.
+
+What makes it useful: the client scope was applied by hiding rows, so the later sum formulas still count every row and the Q2 chart and Q6 baseline are nationwide, while Q3–Q5 (via pivots) are correct. And 3b, 4b and 5a are near-identical pasted text: the first real case for the written-answers flag. Three case statements in `tests/skill-evals/grade-sub-131/graders/`. Anonymised 10 Dec: PASS, no names in the verdict row, no new reviewer codes.
+
+---
+
 ## 2b. How results will be judged (added 30 Nov)
 
 **Reviewer scores are noisy ground truth:**
