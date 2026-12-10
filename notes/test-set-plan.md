@@ -155,6 +155,12 @@ What makes it useful: the client scope was applied by hiding rows, so the later 
 
 ---
 
+## 2e. AI-use cases (added 10 Dec 2026)
+
+Two submissions flagged for AI use by human reviewers (permission P17): `sub-151` (Aug 2026, spotted by a reviewer and shared by the coordinator as an example; older template) and `sub-152` (Dec 2025, suspected, with no work shown and answers not on the Answers tab; template version not detected). Group `ai_use` (`held_back` = `ai_use`; `evaluate.py --set ai_use`); neither is in the working set or batch 2. Downloaded from Google Drive (the Slack attachments were a Drive preview and a 0-byte file); both contain the full raw data. Reviews: `reviewer-03`, 3,2,3,2,2,3, No; `reviewer-02`, 3,2,2,2,2,1, No. Anonymised: PASS, no names in the verdict rows. Case statements were written from the reviewers' Slack comments, without opening the files.
+
+---
+
 ## 2b. How results will be judged (added 30 Nov)
 
 **Reviewer scores are noisy ground truth:**

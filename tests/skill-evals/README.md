@@ -8,6 +8,7 @@ Test cases for `excel-assessment-grading`. They live outside the skill on purpos
   - `quick.txt`: 6 working submissions, one per group.
   - `full.txt`: all 14 working submissions (`sub-131` added 10 Dec).
   - `batch2.txt`: batch 2 (`sub-121` to `sub-130`, added 3 Dec). Like the held-back set, only the shared statements apply. Run once on 3 Dec (`tests/results/20261203-1028-batch2.md`).
+  - `ai-use.txt`: the two flagged AI-use cases (`sub-151`, `sub-152`, added 10 Dec); tests the AI-use concern.
   - `holdout.txt`: the 6 held-back submissions. They have no statements of their own, so the files weren't examined in advance. They were run **once**, on 1 Dec (`tests/results/20261201-1251-held-back.md`). Don't tune the skill on their results, and don't rerun them as if they were unseen.
 
 Run results go to `tests/skill-evals-workspace/iteration-<name>/` (git-ignored, because the reports quote candidates' answers). Evaluation summaries go to `tests/results/` (IDs and numbers only; committed).

@@ -4,7 +4,7 @@ A Claude skill that grades a candidate's completed Opensignal Excel exercise (Pa
 
 **Start here:** `PLAN.md` has what's done and what's open, the working rules, and a prompt to resume in a new AI session.
 
-**Status:** built and tested on 29 real submissions: 19 in the first set (including a one-time check on 6 held back) and a second batch of 10 added on 3 Dec. A 30th (`sub-131`) joined the working set on 10 Dec. Open decisions and packaging remain; see `PLAN.md`.
+**Status:** built and tested on 29 real submissions: 19 in the first set (including a one-time check on 6 held back) and a second batch of 10 added on 3 Dec. A 30th (`sub-131`) joined the working set on 10 Dec, and two AI-use cases (`sub-151`, `sub-152`) were added as a separate group. Open decisions and packaging remain; see `PLAN.md`.
 
 ## Layout
 

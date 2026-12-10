@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: grade-sub-151
+expected_outcome: |
+  AI-use case (added 10 Dec): a submission a human reviewer spotted as AI-assisted (Aug 2026; Slack thread, endorsed by the coordinator). Tests the AI-use concern: medium or high with located examples, no certainty, scores and Yes/No on the work alone. The file is not examined in advance; statements come from what the reviewers said.

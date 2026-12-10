@@ -15,7 +15,7 @@ tolerances: exact, within 0.5 and within 1 point. Disagreements of more than 1 p
 recommendation mismatches, are listed for a human to look at.
 
 Usage:
-    python3 -I evaluate.py [--set working|held-back|batch2|original|all] [--outputs DIR] [--verdicts CSV] [--save]
+    python3 -I evaluate.py [--set working|held-back|batch2|ai_use|original|all] [--outputs DIR] [--verdicts CSV] [--save]
 """
 import argparse
 import csv
@@ -42,7 +42,7 @@ def pct(a, b):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", choices=["working", "held-back", "batch2", "original", "all"], default="working")
+    ap.add_argument("--set", choices=["working", "held-back", "batch2", "ai_use", "original", "all"], default="working")
     ap.add_argument("--outputs", default=str(ROOT / "tests/outputs"))
     ap.add_argument("--verdicts", default=str(ROOT / "tests/inputs/verdicts.csv"))
     ap.add_argument("--save", action="store_true")
@@ -55,6 +55,8 @@ def main():
         verdicts = [v for v in verdicts if v["held_back"] == "yes"]
     elif a.set == "batch2":
         verdicts = [v for v in verdicts if v["held_back"] == "batch2"]
+    elif a.set == "ai_use":     # the two flagged AI-use cases (added 10 Dec)
+        verdicts = [v for v in verdicts if v["held_back"] == "ai_use"]
     elif a.set == "original":   # the first 19 (working + held back)
         verdicts = [v for v in verdicts if v["held_back"] in ("no", "yes")]
 
