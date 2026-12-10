@@ -25,9 +25,9 @@ What remains: a determined run could still search the whole machine. Isolation p
 
 1. Commit the test statements to git, so a lost key can't lose anything.
 2. Generate a key in the session that runs the tests: `SEAL_KEY=$(openssl rand -hex 24)`. Keep it in that session only.
-3. `tests/scripts/prepare_isolated_runs.sh /tmp/xrun-<random> tests/skill-evals/<quick|full>.txt <iteration>`
+3. `tests/scripts/prepare_isolated_runs.sh /tmp/xrun-<random> tests/skill-evals/<quick|full>.txt <iteration> [--skill-only]`. **Routine runs use `--skill-only`** (decided 10 Dec): compare with the human reviewers and the previous skill version. Run with and without the skill only at milestones: the final check, or when the Claude model changes.
 4. `SEAL_KEY=… tests/scripts/seal_eval_answers.sh seal`, then check with `… status`.
-5. Launch two agents per case (with the skill and without), giving each only its isolated folder. Use the prompt below. Note each agent's token count and duration from its usage line.
+5. Launch one agent per case with the skill (plus one without, at milestones), giving each only its isolated folder. Use the prompt below. Note each agent's token count and duration from its usage line.
 6. When all runs are done:
    1. copy the outputs back to `tests/skill-evals-workspace/iteration-<name>/<case>/<config>/outputs/`;
    2. delete the `/tmp` run folder (it holds candidate copies);
