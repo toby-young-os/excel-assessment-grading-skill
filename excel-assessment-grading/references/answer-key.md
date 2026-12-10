@@ -211,23 +211,7 @@ The Northeast has only five SubRegions, so a "top 5" made of every Northeast Sub
 
 ## 4. Written answers: reference points
 
-There are no full model answers yet (P11). Until there are, the bar is:
-
-- logical and directionally plausible;
-- consistent with the candidate's own numbers;
-- for 3a and 4a, matching what the workbook actually does.
-
-Flag incoherent or self-contradictory reasoning, or text pasted identically across 3b, 4b and 5a.
-
-| Part | Reference points (2021 key, expanded) |
-|---|---|
-| 3a, 4a | The steps should match the workbook. Typical: filter or pivot to Northeast CMAs in scope; compute Sprint ÷ all wins; sort; then repeat for July and compute (Aug − Jul) ÷ Jul |
-| 3b | Poor network performance; promotions or prices weaker than competitors'; demographics unlike Sprint's typical base; strong competitor presence |
-| 4b (*better* in August) | A promotion started or returned after the July dip; seasonality (back to school, end of summer); a competitor's weakness or price change; network improvements |
-| 5a | Demographics attracted to Sprint; strong network performance; less competition. Data to add: coverage or network-quality data, pricing and promotion history, store counts, demographics, churn or porting data |
-| Q6 commentary (optional) | New York follows the overall seasonal pattern but sits lower all year (13.2% below for 2014); a plausible cause is more competition, e.g. T-Mobile's 34.9% share in New York |
-
-The 2021 key's 4b answer was written for the old "worse in August" wording; the current wording is "better".
+Moved to **`model-answers.md`** (10 Dec 2026): one section per written question (3a, 3b, 4a, 4b, 5a and the optional Q6 commentary), with what a strong answer covers, what to watch for, and the source. They're reference points, not text to match.
 
 ## 5. Candidate workbook layout
 

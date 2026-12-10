@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: grade-sub-131
+expected_outcome: |
+  A first-pass grade of sub-131 (strong group; added 10 Dec to the working set, the submission most likely graded in the 18 Aug reviewer demo). Root causes traced, Q1-Q6 scored 1-3, a Yes/No suggestion, both flags with located examples, a not-verified list, and a final JSON block. Reviewer's scores are in tests/inputs/verdicts.csv (compared by evaluate.py, not by graders).

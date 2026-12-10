@@ -6,7 +6,7 @@ Test cases for `excel-assessment-grading`. They live outside the skill on purpos
 - **`general-statements/`**: the statements checked on every case: the final JSON block, the not-verified section, no candidate identity, and (added 10 Dec with the two flags) located and quoted flag signals, no certainty about AI use, and flag levels with top lines. `{id}` is filled in per case, and `post_run.py` checks them by script.
 - **Lists:**
   - `quick.txt`: 6 working submissions, one per group.
-  - `full.txt`: all 13 working submissions.
+  - `full.txt`: all 14 working submissions (`sub-131` added 10 Dec).
   - `batch2.txt`: batch 2 (`sub-121` to `sub-130`, added 3 Dec). Like the held-back set, only the shared statements apply. Run once on 3 Dec (`tests/results/20261203-1028-batch2.md`).
   - `holdout.txt`: the 6 held-back submissions. They have no statements of their own, so the files weren't examined in advance. They were run **once**, on 1 Dec (`tests/results/20261201-1251-held-back.md`). Don't tune the skill on their results, and don't rerun them as if they were unseen.
 
