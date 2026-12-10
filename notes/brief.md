@@ -23,7 +23,6 @@ Written 1 December 2026 and condensed the same day, once the skill was built and
   - deciding whether a candidate used AI (it only flags);
   - other exercises.
 
-**Policy constraint (open, P1):** the internal AI policy for applicant assessment hasn't been seen. It may limit how scores and recommendations are worded or rolled out, and may make "anonymise before grading" (D6) mandatory. Don't roll out before it's seen.
 
 ---
 
@@ -132,21 +131,25 @@ From the 19-file test set (`notes/test-set-plan.md` §4):
 
 ---
 
-## 6. Defaults until open questions are answered
+## 6. Rules the skill follows, and what changes next
 
-`SKILL.md` follows these; replace them as Joni and Toby rule.
+Updated 9 Dec after the human reviewers' answers. `SKILL.md` follows the "Now" column; the "Next" column is decided work not yet built.
 
-| Q | Question | Default |
-|---|---|---|
-| P1 | AI policy | Build as specified; keep D6 possible; don't roll out before it's seen |
-| P5 | Percentage-point difference vs percent change, while the formula is missing (TD-1) | Score the calculation as done, without docking for the definition; note it |
-| P6 | Are 2+ Q6 comparisons required? | Note a single comparison; don't dock. Judge Q6 on the comparison, not on numbers inherited from earlier mistakes |
-| P9 / D3 | Excel vs Google Sheets version | Grade the file given; list route losses under "not verified" |
-| P12 | Whole or half points; what a 2 means (question dropped 2 Dec; check the demo transcript) | Whole points; 2 = partly correct |
-| P21 | Where Q2/Q4 work goes | Accept any Workbook tab |
-| P24 / D6 | Where results go; anonymise first? | Chat report plus JSON block. If D6 is adopted, reuse `tests/scripts/anonymise_xlsx.py` as step 0 |
-| P26 | Should writing quality affect Yes/No? | Tiebreaker only, for now. Proposed (Toby, 2 Dec): flag the writing level at the top of the report like AI use; Yes/No stays on the work |
-| D2 | Fetch the live template at run time? | Use `references/exercise-instructions.md`; re-extract when the template changes |
+| Q | Topic | Now | Next |
+|---|---|---|---|
+| P5 | Percentage-point difference vs percent change, while the formula is missing (TD-1) | Score the calculation as done, without docking for the definition; note it | Deferred until human reviewers have tried the skill |
+| P6 | Are 2+ Q6 comparisons required? | Note a single comparison; don't dock. Judge Q6 on the comparison, not on numbers inherited from earlier mistakes | Deferred |
+| P7 | Sprint-only filter | Dock Q1; score each later question on its own correctness; name one root cause | Resolved 2 Dec |
+| P8 | Correct answer, no work shown | Score the answer; flag the missing work | Resolved 2 Dec |
+| P9 / D3 | Excel vs Google Sheets version | Grade the file given; list route losses under "not verified" | Deferred |
+| P12 | Whole or half points; what a 2 means | Whole points; 2 = partly correct | Accepted as the working definition (no demo transcript exists) |
+| P21 | Where Q2/Q4 work goes | Accept any Workbook tab | Deferred |
+| P26 | Written answers | A tiebreaker in the Yes/No only | **Decided 9 Dec:** an "attention to detail in written answers" flag (low / medium / high, with where and why), at the top of the report when medium or high; the Yes/No stays on the work. Bullets, shorthand and isolated typos don't count; medium/high only for nonsensical or illogical answers, contradictions with the candidate's own numbers, pasted answers, or repeated significant mistakes. Never judge English proficiency (Jeremy, 9 Dec) Every signal, for this flag and AI use, gives the location (question; sheet and cell or text box) and an exact quote, so the reviewer can check it |
+| D7, P26 | AI-use flag | Level none / low / medium / high; never changes scores or the Yes/No | **Decided 9 Dec:** low / medium / high only ("low" may read "no noticeable AI signature"); never state certainty |
+| P11 | Model answers for the written questions | Logical, plausible, consistent with the candidate's own numbers; the 2021 key's one-liners as reference points | **Decided 9 Dec:** distill model answers from the 2021 key and draft the missing ones (3a, 4a, updated 4b, 5a data sets) for human review |
+| P24 / D6 | Anonymise first? | No: the reviewer gives the file and an optional label; the skill doesn't repeat names | Deferred |
+| P27 | Where results go | Chat report plus JSON block | **Decided 9 Dec:** record the result directly in the scoring form's responses, marked as the AI's first pass for the human reviewer to confirm; an HTML view later |
+| P18 / D2 | Fetch the live template at run time? | Use `references/exercise-instructions.md`; re-extract when the template changes | Resolved 9 Dec: keep our own copy |
 
 ---
 
