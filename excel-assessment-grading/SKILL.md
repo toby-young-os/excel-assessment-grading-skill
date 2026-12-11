@@ -155,7 +155,7 @@ Use whole points (1, 2 or 3). 2 means partly correct. Reviewers vary, so aim for
 
 **Q6 is the exception: judge the comparison, not the inherited numbers.** Q6 is open-ended ("feel free to show off your creativity"), and reviewers grade it on the comparison itself. If its numbers are wrong only because of an earlier root cause (a Q1 filter or a win-share error), don't score Q6 a 1 for that. Score its design and reasoning on the candidate's own inputs (usually 2–3), and note the knock-on effect. The root cause is penalised where it started.
 
-**Correct answer, no work shown:** score the answer, and note the missing workings under instruction following.
+**Correct answer, no work shown:** score the answer, and note the missing workings under instruction following. If no question has any workings, see "Recommendation".
 
 ## Written answers (3a, 3b, 4a, 4b, 5a)
 
@@ -253,6 +253,8 @@ Missing commentary isn't an error (it's optional), but mention an empty text box
 - **an exact quote**: the words or formula as written (shorten long formulas with "…", but don't paraphrase);
 - **why** it's a signal, in a few words.
 
+**Repeated or pasted text: locate every copy.** When a signal is the same text appearing in several answers, give the location of each copy, the original included (for example "text boxes at `Answers (New)!B49`, `B78` and `B93`"). **Each flag stands on its own:** if an example belongs in both flags, give it in full in both, rather than relying on the other flag for its location.
+
 **The template version matters.** If the file's instructions contain "Do not use AI" (current template), AI use would also breach an instruction. If not (`template_variant: older`), still flag the concern, but don't call it a breach.
 
 ## Recommendation (Yes / No)
@@ -262,7 +264,8 @@ A suggestion for the reviewer, reasoned in the order reviewers weigh things: **c
 - **Usually No:**
   - a fundamental misunderstanding of win share, used throughout;
   - an early scope mistake that runs unnoticed through most of the exercise;
-  - many careless errors across questions.
+  - many careless errors across questions;
+  - **no workings anywhere:** every answer is a typed value, with no formulas and no pivot tables on any working tab (`verify.py`: no formulas outside the raw data, no pivot tables, typed numbers outside pivots). With nothing to trace, there's no evidence the candidate can do the work, however correct the numbers. This affects only the Yes/No; the scores stay on correctness. It doesn't apply when workings may have been lost on export (pivot tables or formulas present but their data missing), or when only some questions lack workings; note those under instruction following.
 - **Usually Yes:** sound concepts with one or two recoverable slips, or minor Excel or formatting issues. These are "trainable".
 - **The tiebreaker on borderline work:** sanity checking (impossible values left unchallenged, Q3/Q4 figures that don't match).
 - **Neither flag is a factor.** The recommendation is based on the work alone. The AI-use concern and the attention-to-detail concern are shown separately at the top of the report for the reviewer to weigh; don't fold them into the Yes/No or its reason.
