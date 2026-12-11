@@ -199,6 +199,8 @@ Write them as reference points (what a strong answer covers), not text to match.
 
 **G4.** Update `tests/results/`, PLAN and, if useful, an amendment to the analysts' report.
 
+**Done 10 Dec (iteration 9), replacing G1 and G2:** one sealed, skill-only run on all 32 submissions (working 14, held back 6, batch 2 10, AI cases 2); Toby asked for no run without the skill. Report checks 242/244; scores 128/192 exact and 189/192 within one point; Yes/No 19/32. On the 29 earlier submissions, the results are in line with the previous version (121 vs 120 exact, 18 vs 17 Yes/No). The one-page report is in `reports/report-excel-skill-final-check.md`. G3 (repeat-run test) is still optional. The held-back and batch 2 sets have now been used for a final check, so the next unseen test needs fresh submissions.
+
 ---
 
 ## Decisions needed before or during the build
